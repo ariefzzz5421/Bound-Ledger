@@ -14,7 +14,7 @@
 
 <header class="topbar">
   <div class="topbar-left">
-    <a class="box lbl" href="https://frontend-frames.vercel.app/">BACK / 戻る</a>
+    <span aria-hidden="true"></span>
   </div>
   <div class="logo" aria-label="Bound Ledger">
     <span class="han" lang="zh">台帳</span>
@@ -58,8 +58,7 @@
 </button>
 
 <footer class="site-foot">
-  <span class="lbl">&copy; BOUND LEDGER &middot; DESIGN REFERENCE: <a href="https://motionsites.ai/">MOTIONSITES AI</a></span>
-  <span class="lbl foot-share"><a id="shareFb" href="#" target="_blank" rel="noopener">FB</a> / <a id="shareTw" href="#" target="_blank" rel="noopener">TW</a></span>
+  <span class="lbl">&copy; BOUND LEDGER</span>
 </footer>
 
 <div class="detail" id="detail" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Filing details">
@@ -81,6 +80,7 @@
     </div>
     <div class="detail-poster" id="detailPoster"><!-- poster rendered by app.js --></div>
   </div>
+  <section class="statements" id="statements" aria-label="Financial statements"><!-- statements rendered by app.js --></section>
 </div>
 
 <div class="cursor" id="cursor" aria-hidden="true">
@@ -91,6 +91,7 @@
 
 <div class="grain" aria-hidden="true"></div>
 
+<script src="financials.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -75,11 +75,11 @@
       logo: "msft", logoFill: null,
       blurb: "Microsoft Corporation — Azure cloud, Microsoft 365, Windows and LinkedIn; FY2026 growth was driven by cloud and AI services." },
     { ticker: "NVDA", name: "NVIDIA", exchange: "NASDAQ", sector: "semiconductors", sectorLabel: "SEMICONDUCTORS",
-      rev: 215.9, ni: null, fiscal: null, brand: "#76B900", accent: null,
+      rev: 215.9, ni: 120.1, fiscal: null, brand: "#76B900", accent: null,
       logo: "nvidia", logoFill: "#76B900",
       blurb: "NVIDIA Corporation — designer of the GPUs and accelerated-computing platforms that power most large-scale AI training and inference." },
     { ticker: "META", name: "Meta Platforms", exchange: "NASDAQ", sector: "bigtech", sectorLabel: "BIG TECH",
-      rev: 201.0, ni: null, fiscal: null, brand: "#0082FB", accent: null,
+      rev: 201.0, ni: 60.5, fiscal: null, brand: "#0082FB", accent: null,
       logo: "meta", logoFill: "#0082FB",
       blurb: "Meta Platforms, Inc. — operator of Facebook, Instagram, WhatsApp and Messenger; nearly all revenue comes from advertising." },
     { ticker: "JPM", name: "JPMorgan Chase", exchange: "NYSE", sector: "financials", sectorLabel: "FINANCIALS",
@@ -87,7 +87,7 @@
       logo: "chase", logoFill: "#117ACA",
       blurb: "JPMorgan Chase & Co. — the largest U.S. bank by assets and deposits, spanning consumer banking, investment banking, markets and asset management." },
     { ticker: "TSLA", name: "Tesla", exchange: "NASDAQ", sector: "automotive", sectorLabel: "AUTOMOTIVE",
-      rev: 94.8, ni: null, fiscal: "FY2025", brand: "#CC0000", accent: null,
+      rev: 94.8, ni: 3.8, fiscal: "FY2025", brand: "#CC0000", accent: null,
       logo: "tesla", logoFill: "#CC0000",
       blurb: "Tesla, Inc. — electric vehicles, energy storage and generation, plus AI programmes spanning self-driving and the Optimus humanoid robot." }
   ];
@@ -123,6 +123,7 @@
   var detailSynopsis = document.getElementById("detailSynopsis");
   var filingLink = document.getElementById("filingLink");
   var detailPoster = document.getElementById("detailPoster");
+  var statementsEl = document.getElementById("statements");
 
   /* ---------------- state ---------------- */
 
@@ -172,11 +173,8 @@
   function coverInner(stock) {
     var titleCls = stock.name.length > 12 ? "cover-title cover-title-long" : "cover-title";
     return '<span class="cover-inner">' +
-      '<span class="cover-kicker lbl">SEC FORM 10-K &middot; ' + stock.exchange + "</span>" +
       '<span class="' + titleCls + '">' + stock.name + "</span>" +
       '<span class="cover-logo">' + logoMarkup(stock, stock.logoFill) + "</span>" +
-      '<span class="cover-foot"><span class="cover-rev lbl">Revenue ' + money(stock.rev) + "</span>" +
-      '<span class="cover-tag">10-K</span></span>' +
       "</span>";
   }
 
@@ -388,6 +386,86 @@
     }
   });
 
+  /* ---------------- financial statements archive ---------------- */
+
+  var MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN",
+                "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+
+  function humanDate(iso) {
+    var parts = String(iso).split("-");
+    return MONTHS[parseInt(parts[1], 10) - 1] + " " +
+      parseInt(parts[2], 10) + ", " + parts[0];
+  }
+
+  function groupThousands(intStr) {
+    return intStr.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  function fmtInt(v) {
+    if (v === null || v === undefined) return "—";
+    var neg = v < 0;
+    var str = groupThousands(String(Math.abs(Math.round(v))));
+    return neg ? "(" + str + ")" : str;
+  }
+
+  function fmtEps(v) {
+    if (v === null || v === undefined) return "—";
+    var neg = v < 0;
+    var fixed = Math.abs(v).toFixed(2);
+    var dot = fixed.indexOf(".");
+    var str = groupThousands(fixed.slice(0, dot)) + fixed.slice(dot);
+    return neg ? "(" + str + ")" : str;
+  }
+
+  var EMPHASIS_ROWS = {
+    grossProfit: true, operatingIncome: true, netIncome: true,
+    totalAssets: true, totalLiabilities: true, totalEquity: true,
+    operatingCashFlow: true, freeCashFlow: true
+  };
+
+  function sheetCard(num, title, rows, years, footNote) {
+    var html = '<article class="sheet-card">' +
+      '<header class="sheet-head"><span class="sheet-num lbl">SHEET ' + num + "</span>" +
+      '<h3 class="sheet-title">' + title + "</h3></header>" +
+      '<table class="sheet-table"><thead><tr><th scope="col"></th>';
+    years.forEach(function (y) {
+      html += '<th scope="col" class="sheet-year lbl">' + y + "</th>";
+    });
+    html += "</tr></thead><tbody>";
+    rows.forEach(function (row) {
+      var allNull = row.values.every(function (v) { return v === null || v === undefined; });
+      if (allNull) return;
+      html += '<tr' + (EMPHASIS_ROWS[row.key] ? ' class="sheet-row-em"' : "") + ">" +
+        '<td class="sheet-label">' + row.label + "</td>";
+      row.values.forEach(function (v) {
+        html += '<td class="sheet-val">' +
+          (row.key === "epsDiluted" ? fmtEps(v) : fmtInt(v)) + "</td>";
+      });
+      html += "</tr>";
+    });
+    html += "</tbody></table>" +
+      '<footer class="sheet-note lbl">' + footNote + "</footer></article>";
+    return html;
+  }
+
+  function renderStatements(st) {
+    var data = window.FINANCIALS ? window.FINANCIALS[st.ticker] : null;
+    if (!data) { statementsEl.innerHTML = ""; return; }
+    var years = data.fiscalYears;
+    var latestEnd = data.periodEnds[data.periodEnds.length - 1];
+    statementsEl.innerHTML =
+      '<div class="statements-head">' +
+        '<span class="lbl muted">FINANCIAL STATEMENTS</span>' +
+        '<span class="lbl muted statements-period">FORM 10-K &middot; FY ENDED ' +
+          humanDate(latestEnd) + "</span>" +
+      "</div>" +
+      '<div class="sheets">' +
+        sheetCard("01", "Income Statement", data.income, years, "USD MILLIONS &middot; EPS IN USD") +
+        sheetCard("02", "Balance Sheet", data.balance, years, "USD MILLIONS") +
+        sheetCard("03", "Cash Flow Statement", data.cashflow, years, "USD MILLIONS") +
+      "</div>";
+  }
+
   /* ---------------- detail ---------------- */
 
   function centeredTape() {
@@ -444,6 +522,8 @@
     poster.style.color = "#141414";
     poster.innerHTML = coverInner(st);
     detailPoster.appendChild(poster);
+
+    renderStatements(st);
 
     var info = coverInset();
     detail.style.visibility = "visible";
@@ -517,15 +597,6 @@
   }
 
   closeBtn.addEventListener("click", closeDetail);
-
-  /* ---------------- share links ---------------- */
-
-  var shareUrl = encodeURIComponent(window.location.href);
-  document.getElementById("shareFb").href =
-    "https://www.facebook.com/sharer/sharer.php?u=" + shareUrl;
-  document.getElementById("shareTw").href =
-    "https://twitter.com/intent/tweet?text=" +
-    encodeURIComponent("Bound Ledger — Top 10 U.S. Stocks") + "&url=" + shareUrl;
 
   /* ---------------- frame loop ---------------- */
 
