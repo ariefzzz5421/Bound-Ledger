@@ -111,7 +111,7 @@ export default async function FilingPage({ params }: PageProps) {
   const { prev, next } = adjacentFilings(filing);
 
   return (
-    <div className="min-w-0">
+    <div className="mx-auto w-full max-w-[1240px] min-w-0 px-4 py-8 sm:px-8 sm:py-10">
       <Link
         href="/"
         className="inline-flex items-center gap-2 text-sm font-medium text-ink-soft transition-colors hover:text-accent"

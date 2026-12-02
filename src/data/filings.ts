@@ -41,7 +41,7 @@ export interface Filing {
   name: string;
   spineName: string;
   sector: Sector;
-  /** Mark flag printed above the book spine, e.g. "US · RETAIL". */
+  /** Mark flag shown on the featured cover and caption, e.g. "US · RETAIL". */
   flag: string;
   filterGroup: FilterGroup;
   /** Month-day the fiscal year ends, e.g. "12-31". */

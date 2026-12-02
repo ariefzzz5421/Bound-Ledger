@@ -2,21 +2,22 @@ import Link from 'next/link';
 import { FILINGS, latestNetIncome, latestRevenue, latestYear } from '@/data/filings';
 import { fmtUsdCompact, toRoman } from '@/lib/format';
 import { BoundLedgerShelf } from '@/components/BoundLedgerShelf';
+import { LogoMark } from '@/components/Logo';
 
 export default function HomePage() {
   return (
     <div className="min-w-0">
-      {/* Editorial head */}
-      <div className="max-w-3xl min-w-0">
-        <p className="font-mono text-[11px] tracking-[0.24em] text-accent uppercase">
-          Archive of Record — Form 10-K
-        </p>
-        <h1 className="mt-3 font-serif text-4xl leading-[1.05] font-bold tracking-tight text-ink sm:text-5xl">
-          The ten largest U.S. corporate filings, bound in one ledger.
+      {/* Centered director-style mark */}
+      <div className="px-4 pt-10 text-center sm:pt-14">
+        <LogoMark className="mx-auto h-12 w-12" />
+        <h1 className="mt-4 font-serif text-[22px] font-black tracking-[0.32em] text-ink uppercase sm:text-2xl">
+          Bound Ledger
         </h1>
-        <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ink-soft">
-          Each volume holds one issuer&rsquo;s latest Form 10-K — income statement, balance sheet, and
-          cash flow statement, as filed. Pull a book from the shelf to open its ledger.
+        <p className="mt-3 font-serif text-2xl font-semibold tracking-tight text-ink sm:text-[28px]">
+          Top 10 U.S. Corporate Financial Filings
+        </p>
+        <p className="mt-3 font-mono text-[10px] tracking-[0.24em] text-ink-soft uppercase">
+          Form 10-K · Income statement · Balance sheet · Cash flow — as filed
         </p>
       </div>
 
@@ -25,7 +26,11 @@ export default function HomePage() {
       </div>
 
       {/* Index of volumes */}
-      <section id="index" className="mt-16 min-w-0" aria-label="Index of volumes">
+      <section
+        id="index"
+        className="mx-auto mt-20 w-full max-w-[1240px] scroll-mt-6 px-4 sm:px-8"
+        aria-label="Index of volumes"
+      >
         <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-serif text-2xl font-bold tracking-tight text-ink">Index of Volumes</h2>
           <span className="font-mono text-[10px] tracking-[0.2em] text-ink-soft uppercase">

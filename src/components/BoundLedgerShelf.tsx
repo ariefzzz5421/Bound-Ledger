@@ -1,9 +1,9 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Check, Copy, ExternalLink, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Copy, ExternalLink } from 'lucide-react';
 import {
   FILTERS,
   FILINGS,
@@ -25,74 +25,184 @@ const SPRING = { type: 'spring', stiffness: 320, damping: 28 } as const;
 
 type FilterId = FilterGroup | 'ALL';
 
+/** Deterministic per-book spine height (px): 404 base, ±8 by rank. */
+function spineHeight(f: Filing): number {
+  return 404 + ((f.rank * 37) % 17) - 8;
+}
+
+/** Deterministic in-plane tilt for the featured cover, by rank parity. */
+function tiltFor(f: Filing): number {
+  return f.rank % 2 === 0 ? -2.4 : 2.4;
+}
+
 /* ------------------------------------------------------------------ */
 /*  Book spine                                                         */
 /* ------------------------------------------------------------------ */
 
 function BookSpine({
   filing,
-  isOpen,
+  isFeatured,
   reduce,
-  onOpen,
+  onFeature,
   registerRef,
 }: {
   filing: Filing;
-  isOpen: boolean;
+  isFeatured: boolean;
   reduce: boolean;
-  onOpen: (f: Filing) => void;
+  onFeature: (f: Filing) => void;
   registerRef: (ticker: string, el: HTMLButtonElement | null) => void;
 }) {
   return (
-    <div className="flex shrink-0 flex-col items-center gap-2">
-      {/* Mark flag above the spine */}
-      <span className="flex items-center gap-1.5 border border-ink/25 bg-sheet px-1.5 py-0.5 font-mono text-[9px] font-medium tracking-[0.14em] whitespace-nowrap text-ink-soft">
-        <span className="h-1 w-1 rounded-full bg-accent" aria-hidden="true" />
-        {filing.flag}
+    <motion.button
+      type="button"
+      ref={(el) => registerRef(filing.ticker, el)}
+      onClick={() => onFeature(filing)}
+      aria-label={`Feature the ${filing.name} volume`}
+      aria-current={isFeatured || undefined}
+      tabIndex={isFeatured ? -1 : 0}
+      style={{ backgroundColor: filing.spineTone, height: spineHeight(filing) }}
+      whileHover={reduce || isFeatured ? undefined : { y: -8 }}
+      transition={SPRING}
+      className={cn(
+        'worn relative flex w-16 shrink-0 cursor-pointer flex-col overflow-hidden rounded-md pr-[10px] text-left',
+        'shadow-[0_10px_18px_rgba(28,25,23,0.25)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent',
+        'sm:w-[72px]',
+        isFeatured && 'invisible',
+      )}
+    >
+      {/* thickness strip down the right edge */}
+      <span className="absolute inset-y-0 right-0 w-[10px] bg-black/30" aria-hidden="true" />
+      <span className="absolute inset-y-0 right-[10px] w-px bg-white/15" aria-hidden="true" />
+      {/* top-third artwork: ivory label holding the company logo */}
+      <span className="mx-2 mt-2.5 block bg-sheet p-1 shadow-[0_1px_2px_rgba(28,25,23,0.3)]">
+        <CompanyLogo
+          filing={filing}
+          className="h-8 w-full border-0 bg-transparent p-0"
+          imgClassName="max-h-7"
+        />
       </span>
-      <motion.button
-        type="button"
-        ref={(el) => registerRef(filing.ticker, el)}
-        onClick={() => onOpen(filing)}
-        aria-label={`Open the ${filing.name} ledger`}
-        aria-pressed={isOpen}
-        className={cn(
-          'relative block h-[330px] w-[68px] shrink-0 cursor-pointer overflow-hidden rounded-[3px] text-left',
-          'shadow-[0_10px_18px_rgba(28,25,23,0.28)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent',
-          isOpen && 'ring-2 ring-accent ring-offset-2 ring-offset-stage',
-        )}
-        style={{ backgroundColor: filing.spineTone }}
-        whileHover={reduce ? undefined : { y: -10 }}
-        animate={{ y: isOpen && !reduce ? -14 : 0 }}
-        transition={SPRING}
-      >
-        {/* binding ridge */}
-        <span className="absolute inset-y-0 left-0 w-[7px] bg-black/30" aria-hidden="true" />
-        <span className="absolute inset-y-0 left-[7px] w-px bg-white/15" aria-hidden="true" />
-        {/* raised bands */}
-        <span className="absolute inset-x-0 top-7 h-[3px] bg-white/15" aria-hidden="true" />
-        <span className="absolute inset-x-0 bottom-7 h-[3px] bg-white/15" aria-hidden="true" />
-        {/* volume */}
-        <span className="absolute inset-x-0 top-2.5 text-center font-mono text-[9px] tracking-[0.2em] text-white/60">
-          VOL. {toRoman(filing.rank)}
+      {/* vertical serif title */}
+      <span className="flex flex-1 items-center justify-center py-3">
+        <span className="rotate-180 font-serif text-[15px] font-semibold tracking-wide whitespace-nowrap text-[#F2EDE3] [writing-mode:vertical-rl]">
+          {filing.spineName}
         </span>
-        {/* vertical title */}
-        <span className="absolute inset-0 flex items-center justify-center">
-          <span className="rotate-180 font-serif text-[15px] font-semibold tracking-wide whitespace-nowrap text-[#F2EDE3] [writing-mode:vertical-rl]">
-            {filing.spineName}
-          </span>
+      </span>
+      {/* maker mark + boxed label */}
+      <span className="flex flex-col items-center gap-1.5 pb-3">
+        <span className="font-mono text-[9px] font-bold tracking-[0.14em] text-white/85">
+          {filing.ticker}
         </span>
-        {/* ticker + latest fiscal year */}
-        <span className="absolute inset-x-0 bottom-2.5 flex flex-col items-center gap-0.5">
-          <span className="font-mono text-[10px] font-bold tracking-wider text-white/95">{filing.ticker}</span>
-          <span className="font-mono text-[9px] text-white/60">{latestYear(filing)}</span>
+        <span className="border border-white/45 px-1 py-px font-mono text-[8px] tracking-[0.18em] text-white/75">
+          10-K
         </span>
-      </motion.button>
+      </span>
+    </motion.button>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Featured book — front cover in front of the shelf                  */
+/* ------------------------------------------------------------------ */
+
+function FeaturedBook({ filing, reduce }: { filing: Filing; reduce: boolean }) {
+  const tilt = tiltFor(filing);
+
+  const scrollToLedger = () => {
+    document
+      .getElementById('ledger')
+      ?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  };
+
+  return (
+    <div className="pointer-events-none absolute inset-x-0 bottom-3 z-10 flex justify-center [perspective:1200px]">
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={filing.ticker}
+          initial={
+            reduce
+              ? { opacity: 0 }
+              : { opacity: 0, y: 16, rotate: tilt * 1.6, rotateY: -16 }
+          }
+          animate={
+            reduce ? { opacity: 1 } : { opacity: 1, y: 0, rotate: tilt, rotateY: -9 }
+          }
+          exit={
+            reduce
+              ? { opacity: 0, transition: { duration: 0.12 } }
+              : {
+                  opacity: 0,
+                  y: 10,
+                  rotate: 0,
+                  rotateY: 0,
+                  transition: { duration: 0.18, ease: 'easeIn' },
+                }
+          }
+          transition={reduce ? { duration: 0.15 } : SPRING}
+          className="pointer-events-auto relative w-[210px] sm:w-[250px]"
+          style={{ height: spineHeight(filing) + 14 }}
+        >
+          {/* soft ground shadow */}
+          <span
+            className="absolute -bottom-5 left-1/2 h-6 w-[72%] -translate-x-1/2 rounded-full bg-[rgba(28,25,23,0.35)] blur-xl"
+            aria-hidden="true"
+          />
+          <div
+            className="worn relative flex h-full flex-col overflow-hidden rounded-md shadow-[24px_32px_48px_rgba(28,25,23,0.35)]"
+            style={{ backgroundColor: filing.spineTone }}
+          >
+            {/* spine edge down the left */}
+            <span className="absolute inset-y-0 left-0 w-[12px] bg-black/35" aria-hidden="true" />
+            <span className="absolute inset-y-0 left-[12px] w-px bg-white/15" aria-hidden="true" />
+            {/* inner hairline frame */}
+            <span
+              className="pointer-events-none absolute inset-3 left-[22px] border border-white/25"
+              aria-hidden="true"
+            />
+            <div className="relative flex h-full flex-col pl-[12px]">
+              <p className="px-4 pt-5 text-center font-mono text-[10px] tracking-[0.22em] text-white/75 uppercase">
+                Form 10-K · {latestYear(filing)}
+              </p>
+              <h3 className="px-4 pt-3 text-center font-serif text-[26px] leading-tight font-bold text-[#F2EDE3]">
+                {filing.name}
+              </h3>
+              {/* artwork plate */}
+              <div className="flex justify-center px-6 pt-5">
+                <span className="flex items-center justify-center bg-sheet px-4 py-3 shadow-[0_2px_6px_rgba(28,25,23,0.3)]">
+                  <CompanyLogo
+                    filing={filing}
+                    className="h-14 w-[120px] border-0 bg-transparent p-0"
+                    imgClassName="max-h-12"
+                  />
+                </span>
+              </div>
+              {/* bottom row: volume left, boxed label right */}
+              <div className="mt-auto flex items-end justify-between px-5 pb-5">
+                <span className="font-mono text-[10px] tracking-[0.2em] text-white/70">
+                  VOL. {toRoman(filing.rank)}
+                </span>
+                <span className="border border-white/50 px-1.5 py-0.5 font-mono text-[9px] tracking-[0.18em] text-white/85">
+                  10-K
+                </span>
+              </div>
+            </div>
+            {/* circular OPEN button */}
+            <button
+              type="button"
+              onClick={scrollToLedger}
+              aria-label={`Open the ${filing.name} ledger`}
+              className="absolute top-[58%] left-1/2 flex h-[84px] w-[84px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent pr-0 pl-[0.24em] font-mono text-[11px] font-semibold tracking-[0.24em] text-white shadow-[0_14px_28px_rgba(28,25,23,0.4)] ring-1 ring-white/25 transition-colors hover:bg-accent-deep focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+            >
+              OPEN
+            </button>
+          </div>
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/*  Open ledger spread                                                 */
+/*  Open ledger spread (always shows the featured book)                */
 /* ------------------------------------------------------------------ */
 
 function LedgerBrief({ filing }: { filing: Filing }) {
@@ -146,23 +256,14 @@ function LedgerBrief({ filing }: { filing: Filing }) {
   );
 }
 
-function Spread({ filing, onClose }: { filing: Filing; onClose: () => void }) {
+function Spread({ filing }: { filing: Filing }) {
   const eps = epsRow(filing);
   const fcf = freeCashFlowRow(filing);
   const ni = latestNetIncome(filing);
 
   return (
     <div className="relative border border-hairline bg-sheet p-4 shadow-[0_18px_36px_rgba(28,25,23,0.14)] sm:p-6">
-      <button
-        type="button"
-        onClick={onClose}
-        aria-label="Close the open ledger"
-        className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center text-ink-soft transition-colors hover:text-accent"
-      >
-        <X className="h-4 w-4" aria-hidden="true" />
-      </button>
-
-      <div className="flex min-w-0 flex-wrap items-start gap-4 pr-8">
+      <div className="flex min-w-0 flex-wrap items-start gap-4">
         <CompanyLogo filing={filing} className="h-14 w-14" />
         <div className="min-w-0">
           <h3 className="font-serif text-2xl font-bold tracking-tight text-ink">{filing.name}</h3>
@@ -239,53 +340,96 @@ function Spread({ filing, onClose }: { filing: Filing; onClose: () => void }) {
 }
 
 /* ------------------------------------------------------------------ */
+/*  Bare prev / next arrow                                             */
+/* ------------------------------------------------------------------ */
+
+function StepButton({
+  dir,
+  onClick,
+  label,
+}: {
+  dir: 1 | -1;
+  onClick: () => void;
+  label: string;
+}) {
+  const Icon = dir === 1 ? ArrowRight : ArrowLeft;
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      className="flex h-11 w-11 items-center justify-center text-ink transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
+    >
+      <Icon className="h-6 w-6" aria-hidden="true" />
+    </button>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /*  The shelf                                                          */
 /* ------------------------------------------------------------------ */
 
 export function BoundLedgerShelf() {
   const reduce = useReducedMotion() ?? false;
   const [filter, setFilter] = useState<FilterId>('ALL');
-  const [openTicker, setOpenTicker] = useState<string | null>(null);
-  const [focusIdx, setFocusIdx] = useState(0);
+  const [featuredTicker, setFeaturedTicker] = useState<string>(FILINGS[0].ticker);
 
   const trackRef = useRef<HTMLDivElement | null>(null);
+  const shelfWrapRef = useRef<HTMLDivElement | null>(null);
   const spineRefs = useRef(new Map<string, HTMLButtonElement>());
   const dragRef = useRef({ active: false, startX: 0, startLeft: 0, moved: false });
   const suppressClickRef = useRef(false);
 
-  const visible = FILINGS.filter((f) => filter === 'ALL' || f.filterGroup === filter);
-  const openFiling = openTicker ? FILINGS.find((f) => f.ticker === openTicker) : undefined;
+  const visible = useMemo(
+    () => FILINGS.filter((f) => filter === 'ALL' || f.filterGroup === filter),
+    [filter],
+  );
+  const featured = FILINGS.find((f) => f.ticker === featuredTicker) ?? visible[0];
+  const featuredNi = latestNetIncome(featured);
 
   const registerRef = useCallback((ticker: string, el: HTMLButtonElement | null) => {
     if (el) spineRefs.current.set(ticker, el);
     else spineRefs.current.delete(ticker);
   }, []);
 
-  const focusBook = useCallback(
-    (idx: number, list: Filing[]) => {
-      const clamped = Math.max(0, Math.min(idx, list.length - 1));
-      setFocusIdx(clamped);
-      const el = spineRefs.current.get(list[clamped].ticker);
-      if (el) {
-        el.focus({ preventScroll: true });
-        el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
-      }
+  const centerSpine = useCallback(
+    (ticker: string) => {
+      const track = trackRef.current;
+      const el = spineRefs.current.get(ticker);
+      if (!track || !el) return;
+      const left = el.offsetLeft - (track.clientWidth - el.clientWidth) / 2;
+      track.scrollTo({ left, behavior: reduce ? 'auto' : 'smooth' });
     },
     [reduce],
   );
 
-  const openBook = useCallback(
-    (f: Filing) => {
-      if (suppressClickRef.current) {
-        suppressClickRef.current = false;
-        return;
-      }
-      setOpenTicker(f.ticker);
-      const el = spineRefs.current.get(f.ticker);
-      el?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+  /* Keep the featured book's (hidden) slot centered in the track. */
+  useEffect(() => {
+    centerSpine(featuredTicker);
+  }, [featuredTicker, filter, centerSpine]);
+
+  const feature = useCallback((f: Filing) => {
+    if (suppressClickRef.current) {
+      suppressClickRef.current = false;
+      return;
+    }
+    setFeaturedTicker(f.ticker);
+  }, []);
+
+  const step = useCallback(
+    (dir: 1 | -1) => {
+      const idx = visible.findIndex((f) => f.ticker === featuredTicker);
+      const next = visible[(idx + dir + visible.length) % visible.length];
+      if (next) setFeaturedTicker(next.ticker);
     },
-    [reduce],
+    [visible, featuredTicker],
   );
+
+  const applyFilter = useCallback((id: FilterId) => {
+    setFilter(id);
+    const list = id === 'ALL' ? FILINGS : FILINGS.filter((f) => f.filterGroup === id);
+    if (list[0]) setFeaturedTicker(list[0].ticker);
+  }, []);
 
   /* Drag-to-pan (mouse) + wheel-to-horizontal, both on the shelf track. */
   useEffect(() => {
@@ -333,97 +477,57 @@ export function BoundLedgerShelf() {
     };
   }, []);
 
-  /* Escape closes the spread from anywhere. */
-  useEffect(() => {
-    if (!openTicker) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpenTicker(null);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [openTicker]);
-
   const onShelfKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowRight') {
       e.preventDefault();
-      focusBook(focusIdx + 1, visible);
+      step(1);
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      focusBook(focusIdx - 1, visible);
-    } else if (e.key === 'Enter' && e.target === e.currentTarget) {
+      step(-1);
+    } else if (e.key === 'Escape') {
       e.preventDefault();
-      const f = visible[focusIdx];
-      if (f) setOpenTicker(f.ticker);
+      shelfWrapRef.current?.focus();
     }
-  };
-
-  const scrollShelf = (dir: 1 | -1) => {
-    const track = trackRef.current;
-    if (!track) return;
-    track.scrollBy({ left: dir * track.clientWidth * 0.7, behavior: reduce ? 'auto' : 'smooth' });
-  };
-
-  const applyFilter = (id: FilterId) => {
-    setFilter(id);
-    setFocusIdx(0);
   };
 
   return (
     <section aria-label="The Bound Ledger shelf" className="min-w-0">
-      {/* Sector filter */}
-      <div className="flex min-w-0 flex-wrap items-center gap-2" role="group" aria-label="Filter by sector">
-        {FILTERS.map((f) => {
-          const active = filter === f.id;
-          return (
-            <button
-              key={f.id}
-              type="button"
-              onClick={() => applyFilter(f.id)}
-              aria-pressed={active}
-              className={cn(
-                'relative border px-3 py-1.5 font-mono text-[11px] tracking-[0.14em] transition-colors',
-                active
-                  ? 'border-accent text-accent'
-                  : 'border-ink/25 text-ink-soft hover:border-ink/50 hover:text-ink',
-              )}
-            >
-              {f.label}
-              {active && (
-                <motion.span
-                  layoutId="filter-underline"
-                  className="absolute inset-x-2 -bottom-px h-0.5 bg-accent"
-                  transition={SPRING}
-                />
-              )}
-            </button>
-          );
-        })}
-        <div className="ml-auto flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => scrollShelf(-1)}
-            aria-label="Scroll the shelf back"
-            className="flex h-8 w-8 items-center justify-center border border-ink/25 text-ink transition-colors hover:border-accent hover:text-accent"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollShelf(1)}
-            aria-label="Scroll the shelf forward"
-            className="flex h-8 w-8 items-center justify-center border border-ink/25 text-ink transition-colors hover:border-accent hover:text-accent"
-          >
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
+      {/* Segmented sector filter — one fused control, centered */}
+      <div className="flex justify-center px-4">
+        <div
+          role="group"
+          aria-label="Filter by sector"
+          className="inline-flex max-w-full overflow-x-auto border border-ink/60 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {FILTERS.map((f) => {
+            const active = filter === f.id;
+            return (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => applyFilter(f.id)}
+                aria-pressed={active}
+                className={cn(
+                  'shrink-0 border-l border-ink/25 px-3 py-2 font-mono text-[11px] tracking-[0.12em] whitespace-nowrap uppercase transition-colors first:border-l-0',
+                  active
+                    ? 'bg-accent text-white'
+                    : 'text-ink-soft hover:bg-ink/5 hover:text-ink',
+                )}
+              >
+                {f.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Shelf track */}
+      {/* Shelf + featured cover */}
       <div
+        ref={shelfWrapRef}
         tabIndex={0}
         onKeyDown={onShelfKeyDown}
-        aria-label="Book shelf. Use the left and right arrow keys to move between volumes, Enter to open."
-        className="mt-6 min-w-0 focus-visible:outline-2 focus-visible:outline-accent"
+        aria-label="Book shelf. Use the left and right arrow keys to move between volumes."
+        className="relative mt-6 min-w-0 focus-visible:outline-2 focus-visible:outline-accent"
       >
         <div
           ref={trackRef}
@@ -436,7 +540,7 @@ export function BoundLedgerShelf() {
               moved: false,
             };
           }}
-          className="shelf-track flex min-w-0 cursor-grab items-end gap-5 overflow-x-auto px-1 pt-4 active:cursor-grabbing [scrollbar-width:thin]"
+          className="shelf-track flex min-w-0 cursor-grab items-end gap-[3px] overflow-x-auto px-1 pt-8 active:cursor-grabbing [scrollbar-width:thin]"
         >
           <AnimatePresence mode="popLayout">
             {visible.map((f) => (
@@ -449,35 +553,76 @@ export function BoundLedgerShelf() {
                 transition={{ duration: reduce ? 0.1 : 0.25 }}
                 className="shrink-0"
               >
-                <BookSpine filing={f} isOpen={openTicker === f.ticker} reduce={reduce} onOpen={openBook} registerRef={registerRef} />
+                <BookSpine
+                  filing={f}
+                  isFeatured={featuredTicker === f.ticker}
+                  reduce={reduce}
+                  onFeature={feature}
+                  registerRef={registerRef}
+                />
               </motion.div>
             ))}
           </AnimatePresence>
         </div>
-        {/* shelf plank */}
-        <div className="h-[14px] bg-[#3A2C22] shadow-[0_14px_24px_rgba(28,25,23,0.30)]" aria-hidden="true" />
-        <div className="h-[6px] bg-[#2C211A]" aria-hidden="true" />
+        {/* soft contact shadow under the spines — no plank */}
+        <div
+          className="mx-6 h-[12px] bg-[radial-gradient(60%_100%_at_50%_0%,rgba(28,25,23,0.35),transparent_75%)]"
+          aria-hidden="true"
+        />
+        <FeaturedBook filing={featured} reduce={reduce} />
       </div>
 
-      <p className="mt-3 font-mono text-[10px] tracking-[0.18em] text-ink-soft uppercase">
-        {visible.length} of 10 volumes · ranked by latest fiscal-year revenue
-      </p>
+      {/* Caption — exactly one, swapped with the featured book */}
+      <div className="relative mt-3 w-full px-4 sm:px-8">
+        <div className="absolute top-1/2 left-4 hidden -translate-y-1/2 sm:block lg:left-10">
+          <StepButton dir={-1} onClick={() => step(-1)} label="Previous volume" />
+        </div>
+        <div className="absolute top-1/2 right-4 hidden -translate-y-1/2 sm:block lg:right-10">
+          <StepButton dir={1} onClick={() => step(1)} label="Next volume" />
+        </div>
+        <div className="mx-auto max-w-2xl min-w-0 text-center">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={featured.ticker}
+              initial={{ opacity: 0, y: reduce ? 0 : 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: reduce ? 0 : -8 }}
+              transition={{ duration: reduce ? 0.1 : 0.2 }}
+            >
+              <h2 className="font-serif text-[28px] font-bold tracking-tight text-ink sm:text-[32px]">
+                {featured.name}
+              </h2>
+              <p className="mt-2 font-mono text-[11px] tracking-[0.24em] text-accent uppercase">
+                {featured.flag} · Revenue {fmtUsdCompact(latestRevenue(featured))} · Net income{' '}
+                {featuredNi !== undefined ? fmtUsdCompact(featuredNi) : '—'}
+              </p>
+              <p className="mt-1.5 text-xs text-ink-soft">
+                {latestYear(featured)} · Filed {fmtDate(featured.filingDate)}
+              </p>
+            </motion.div>
+          </AnimatePresence>
+          {/* mobile arrows flank the caption inline */}
+          <div className="mt-2 flex items-center justify-center gap-8 sm:hidden">
+            <StepButton dir={-1} onClick={() => step(-1)} label="Previous volume" />
+            <StepButton dir={1} onClick={() => step(1)} label="Next volume" />
+          </div>
+        </div>
+      </div>
 
-      {/* Open ledger spread */}
-      <AnimatePresence initial={false}>
-        {openFiling && (
+      {/* Ledger spread for the featured book */}
+      <div id="ledger" className="mx-auto mt-12 w-full max-w-[1240px] scroll-mt-6 px-4 sm:px-8">
+        <AnimatePresence mode="wait">
           <motion.div
-            key="spread"
-            initial={{ opacity: 0, y: reduce ? 0 : 24 }}
+            key={featured.ticker}
+            initial={{ opacity: 0, y: reduce ? 0 : 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: reduce ? 0 : 16 }}
-            transition={SPRING}
-            className="mt-8 min-w-0"
+            exit={{ opacity: 0, y: reduce ? 0 : -8 }}
+            transition={{ duration: reduce ? 0.1 : 0.25 }}
           >
-            <Spread filing={openFiling} onClose={() => setOpenTicker(null)} />
+            <Spread filing={featured} />
           </motion.div>
-        )}
-      </AnimatePresence>
+        </AnimatePresence>
+      </div>
     </section>
   );
 }
