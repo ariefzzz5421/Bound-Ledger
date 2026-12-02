@@ -1,5 +1,5 @@
 /* ============================================================
-   Leon Vasari — Filmography
+   Bound Ledger — Top 10 U.S. Stocks
    Fixed composition driven by a JS physics loop: each tape is a
    3D box that morphs between its spine face and its cover face.
    ============================================================ */
@@ -177,7 +177,6 @@ a { color: inherit; }
     linear-gradient(rgba(0, 0, 0, .07), transparent 28%, transparent 72%, rgba(0, 0, 0, .16));
   box-shadow: 0 4px 10px -4px rgba(20, 16, 10, .45);
 }
-.face.on-light { color: #1A1A18; }
 .face::after {
   content: "";
   position: absolute;
@@ -208,8 +207,15 @@ a { color: inherit; }
   display: flex;
   flex-direction: column;
 }
-.spine-art { flex: none; height: 34%; overflow: hidden; }
-.spine-art svg { display: block; width: 100%; height: 100%; }
+.spine-logo {
+  flex: none;
+  height: 30%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: calc(var(--H) * .035);
+}
+.spine-logo svg { display: block; width: 58%; height: auto; }
 .spine-title {
   flex: 1;
   display: flex;
@@ -232,18 +238,9 @@ a { color: inherit; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
   padding-bottom: calc(var(--H) * .022);
 }
-.spine-maker {
-  font-family: "Inter Tight", sans-serif;
-  font-size: 6.5px;
-  font-weight: 600;
-  letter-spacing: .28em;
-  padding-left: .28em;
-  opacity: .85;
-}
-.spine-vhs {
+.spine-tag {
   border: 1px solid currentColor;
   padding: 1px 4px 1px 5px;
   font-family: "Inter Tight", sans-serif;
@@ -277,16 +274,26 @@ a { color: inherit; }
   text-transform: uppercase;
 }
 .cover-title { display: block; }
-.cover-art { flex: 1; min-height: 0; margin-top: calc(var(--u) * 4); display: block; }
-.cover-art svg { display: block; width: 100%; height: 100%; }
+.cover-title-long { font-size: calc(var(--u) * 6.9); }
+.cover-logo {
+  flex: 1;
+  min-height: 0;
+  margin-top: calc(var(--u) * 4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cover-logo svg { display: block; width: 60%; height: auto; max-height: 100%; }
 .cover-foot {
   margin-top: calc(var(--u) * 4);
   padding-top: calc(var(--u) * 2.6);
   border-top: calc(var(--u) * .7) solid var(--cobalt);
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
 }
-.cover-vhs {
+.cover-rev { font-size: calc(var(--u) * 2.6); }
+.cover-tag {
   border: 1.5px solid currentColor;
   padding: calc(var(--u) * .7) calc(var(--u) * 2);
   font-family: "Inter Tight", sans-serif;
@@ -445,7 +452,7 @@ a { color: inherit; }
   line-height: 1;
   letter-spacing: -.025em;
 }
-.detail-meta { color: var(--muted); }
+.detail-meta { color: var(--muted); white-space: normal; }
 .detail-synopsis {
   font-family: "Newsreader", Georgia, serif;
   font-size: 17px;
@@ -463,10 +470,10 @@ a { color: inherit; }
   cursor: pointer;
   display: inline-flex;
   align-items: center;
+  text-decoration: none;
   transition: background .3s, color .3s;
 }
 .watch:hover { background: var(--cobalt); color: #fff; }
-.watch-status { font-size: 12px; color: var(--muted); min-height: 1em; }
 
 .detail-poster { container-type: inline-size; }
 .poster {
@@ -483,7 +490,6 @@ a { color: inherit; }
     linear-gradient(rgba(0, 0, 0, .07), transparent 28%, transparent 72%, rgba(0, 0, 0, .16));
   box-shadow: 0 30px 60px -28px rgba(20, 16, 10, .55);
 }
-.poster.on-light { color: #1A1A18; }
 
 /* ---------- custom cursor ---------- */
 
@@ -564,6 +570,7 @@ a { color: inherit; }
   .topbar-right .lbl { font-size: 9px; }
   .decades { top: calc(50% - var(--H) / 2 - 70px); }
   .tab { padding: 0 7px; font-size: 9px; }
+  .decades button { padding: 0 5px; font-size: 8.5px; letter-spacing: .04em; }
   .caption { top: calc(50% + var(--H) / 2 + 20px); gap: 5px; }
   .caption-title-mask > span { font-size: 24px; }
   .arrow { top: calc(50% + var(--H) / 2 + 27px); }

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Leon Vasari — Filmography 1958–1989</title>
-<meta name="description" content="A cinematic filmography archive for the fictional director Leon Vasari. Twelve films, 1958–1989, presented as a morphing VHS shelf.">
+<title>Bound Ledger — Top 10 U.S. Stocks</title>
+<meta name="description" content="Bound Ledger: the top 10 U.S. stocks by revenue, presented as a morphing shelf of SEC Form 10-K filings.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter+Tight:wght@500;600&family=Noto+Serif+SC:wght@700&family=Noto+Sans+JP:wght@500;600&display=swap" rel="stylesheet">
@@ -16,29 +16,31 @@
   <div class="topbar-left">
     <a class="box lbl" href="https://frontend-frames.vercel.app/">BACK / 戻る</a>
   </div>
-  <div class="logo" aria-label="Leon Vasari">
-    <span class="han" lang="zh">莱昂·瓦萨里</span>
-    <span class="latin">LEON VASARI</span>
+  <div class="logo" aria-label="Bound Ledger">
+    <span class="han" lang="zh">台帳</span>
+    <span class="latin">BOUND LEDGER</span>
   </div>
   <div class="topbar-right">
-    <span class="lbl">CAREER 1958年〜1989年</span>
+    <span class="lbl">TOP 10 &middot; U.S. STOCKS</span>
   </div>
 </header>
 
-<nav class="decades" aria-label="Filter by decade">
+<nav class="decades" aria-label="Sectors">
   <span class="indicator" aria-hidden="true"></span>
-  <button type="button" class="tab lbl" data-decade="all">All / すべて</button>
-  <button type="button" class="tab lbl" data-decade="1950">1950s</button>
-  <button type="button" class="tab lbl" data-decade="1960">1960s</button>
-  <button type="button" class="tab lbl" data-decade="1970">1970s</button>
-  <button type="button" class="tab lbl" data-decade="1980">1980s</button>
+  <button type="button" class="tab lbl" data-sector="all">ALL</button>
+  <button type="button" class="tab lbl" data-sector="bigtech">BIG TECH</button>
+  <button type="button" class="tab lbl" data-sector="cloudai">CLOUD &amp; AI</button>
+  <button type="button" class="tab lbl" data-sector="retail">RETAIL</button>
+  <button type="button" class="tab lbl" data-sector="financials">FINANCE</button>
+  <button type="button" class="tab lbl" data-sector="semiconductors">SEMI</button>
+  <button type="button" class="tab lbl" data-sector="automotive">AUTO</button>
 </nav>
 
-<main class="shelf" id="shelf" tabindex="-1" aria-label="VHS shelf. Use the arrow keys or drag to browse the tapes.">
+<main class="shelf" id="shelf" tabindex="-1" aria-label="Top 10 U.S. stocks shelf">
   <div class="stage" id="stage"><!-- tapes rendered by app.js --></div>
 </main>
 
-<button type="button" class="play" id="playBtn" aria-label="Open film details">
+<button type="button" class="play" id="playBtn" aria-label="Open filing">
   <svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true" focusable="false"><path d="M1 1.2v12.6L12 7.5z" fill="#1F3FB0"/></svg>
 </button>
 
@@ -48,24 +50,24 @@
   <span class="caption-mask caption-year-mask" id="capYearMask"><span></span></span>
 </div>
 
-<button type="button" class="arrow arrow-prev" id="prevBtn" aria-label="Previous film">
+<button type="button" class="arrow arrow-prev" id="prevBtn" aria-label="Previous stock">
   <svg width="36" height="12" viewBox="0 0 36 12" aria-hidden="true" focusable="false"><path d="M35 6H2M7 1L2 6l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
 </button>
-<button type="button" class="arrow arrow-next" id="nextBtn" aria-label="Next film">
+<button type="button" class="arrow arrow-next" id="nextBtn" aria-label="Next stock">
   <svg width="36" height="12" viewBox="0 0 36 12" aria-hidden="true" focusable="false"><path d="M1 6h33M29 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
 </button>
 
 <footer class="site-foot">
-  <span class="lbl">&copy; LEON VASARI &middot; DESIGN REFERENCE: <a href="https://motionsites.ai/">MOTIONSITES AI</a></span>
+  <span class="lbl">&copy; BOUND LEDGER &middot; DESIGN REFERENCE: <a href="https://motionsites.ai/">MOTIONSITES AI</a></span>
   <span class="lbl foot-share"><a id="shareFb" href="#" target="_blank" rel="noopener">FB</a> / <a id="shareTw" href="#" target="_blank" rel="noopener">TW</a></span>
 </footer>
 
-<div class="detail" id="detail" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="detailTitle">
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Filing details">
   <button type="button" class="close box lbl" id="detailClose">CLOSE / 閉じる</button>
   <div class="detail-top" aria-hidden="true">
     <div class="logo">
-      <span class="han" lang="zh">莱昂·瓦萨里</span>
-      <span class="latin">LEON VASARI</span>
+      <span class="han" lang="zh">台帳</span>
+      <span class="latin">BOUND LEDGER</span>
     </div>
   </div>
   <div class="detail-grid">
@@ -74,9 +76,8 @@
       <div class="reveal"><h1 class="detail-title" id="detailTitle"></h1></div>
       <div class="reveal"><p class="detail-meta lbl" id="detailMeta"></p></div>
       <div class="reveal"><p class="detail-synopsis" id="detailSynopsis"></p></div>
-      <div class="reveal"><p class="detail-credit lbl">Written and directed by Leon Vasari. 監督作品</p></div>
-      <div class="reveal"><button type="button" class="watch lbl" id="watchBtn">WATCH THE FILM / 映画を見る</button></div>
-      <div class="reveal"><p class="watch-status" id="watchStatus" role="status"></p></div>
+      <div class="reveal"><p class="detail-credit lbl">Source: SEC EDGAR (Form 10-K)</p></div>
+      <div class="reveal"><a class="watch lbl" id="filingLink" href="#" target="_blank" rel="noopener">OPEN FULL FILING &#8599;</a></div>
     </div>
     <div class="detail-poster" id="detailPoster"><!-- poster rendered by app.js --></div>
   </div>

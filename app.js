@@ -1,8 +1,9 @@
 /* ============================================================
-   Leon Vasari — Filmography
+   Bound Ledger — Top 10 U.S. Stocks
    A continuous requestAnimationFrame physics loop drives a row
-   of 36 tapes (12 films × 3 loops). Each tape is a 3D box whose
-   spine face morphs into its cover face as it nears the centre.
+   of 30 "filing" tapes (10 stocks × 3 loops). Each tape is a 3D
+   box whose spine face morphs into its cover face as it nears
+   the centre.
    ============================================================ */
 (function () {
   "use strict";
@@ -13,191 +14,91 @@
     motionMq.addEventListener("change", function (e) { reduced = e.matches; });
   }
 
-  /* ---------------- original SVG artwork ----------------
-     One bold 1970s-poster scene per film. Each returns a full
-     <svg> that paints its own background, reused on the spine
-     (mini), the cover face and the detail poster. */
+  /* ---------------- official brand logos (Simple Icons) ----------------
+     Inline SVG paths, viewBox 0 0 24 24. Microsoft is drawn as
+     its four squares; Berkshire Hathaway as a serif monogram,
+     matching its real wordmark. */
 
-  function svgWrap(inner, bg) {
-    return '<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
-      '<rect width="200" height="240" fill="' + bg + '"/>' + inner + "</svg>";
-  }
-
-  var ART = {
-    valley: function () {
-      return svgWrap(
-        '<circle cx="142" cy="58" r="27" fill="#EFE6CF"/>' +
-        '<polygon points="0,240 62,104 118,240" fill="#33302A"/>' +
-        '<polygon points="52,240 128,84 200,240" fill="#EFE6CF"/>' +
-        '<polygon points="112,112 128,84 145,112 136,104 128,114 120,104" fill="#1C1C1A"/>' +
-        '<polygon points="0,240 40,168 84,240" fill="#1C1C1A"/>',
-        "#1C1C1A");
-    },
-    blueHour: function () {
-      return svgWrap(
-        '<circle cx="148" cy="52" r="22" fill="#EFE6CF"/>' +
-        '<path d="M84 226 L84 158 C84 128 70 118 70 92 C70 68 88 52 106 55 C122 58 130 72 128 88 C127 96 131 100 136 105 L127 110 C129 118 127 124 122 128 L124 140 C118 148 110 152 106 160 L108 226 Z" fill="#10182E"/>' +
-        '<g stroke="#9DB4E8" stroke-width="3" stroke-linecap="round" opacity="0.8">' +
-        '<path d="M14 190 h44 M70 204 h52 M140 192 h46 M22 218 h60 M128 220 h52" fill="none"/></g>',
-        "#2246A8");
-    },
-    riverSalt: function () {
-      return svgWrap(
-        '<circle cx="100" cy="86" r="42" fill="#C0392B"/>' +
-        '<g fill="none" stroke="#1A1A18" stroke-width="4" stroke-linecap="round">' +
-        '<path d="M8 156 q16 -10 32 0 t32 0 t32 0 t32 0 t32 0 t24 0"/>' +
-        '<path d="M8 182 q16 -10 32 0 t32 0 t32 0 t32 0 t32 0 t24 0"/></g>' +
-        '<path d="M8 208 q16 -10 32 0 t32 0 t32 0 t32 0 t32 0 t24 0" fill="none" stroke="#C0392B" stroke-width="4" stroke-linecap="round"/>',
-        "#EFE6CF");
-    },
-    lastSummer: function () {
-      return svgWrap(
-        '<path d="M100 226 C64 196 58 158 74 122 C82 104 92 92 94 66 C95 56 90 44 100 26 C104 46 122 62 130 88 C140 120 134 158 118 184 C110 197 106 210 100 226 Z" fill="#C93A2B"/>' +
-        '<path d="M100 214 C82 192 80 166 90 142 C95 130 100 122 101 106 C106 118 116 128 118 148 C120 172 112 196 100 214 Z" fill="#E07B39"/>' +
-        '<path d="M100 196 C92 182 92 164 99 150 C104 162 108 168 107 180 C106 188 104 192 100 196 Z" fill="#EFE6CF"/>',
-        "#1C1C1A");
-    },
-    greenRoad: function () {
-      return svgWrap(
-        '<polygon points="0,240 0,120 84,58 200,150 200,240" fill="#0F5C46"/>' +
-        '<polygon points="0,240 0,168 110,96 200,196 200,240" fill="#14594A"/>' +
-        '<path d="M64 240 C86 200 128 186 118 148 C110 118 76 108 84 74" fill="none" stroke="#EFE6CF" stroke-width="13" stroke-linecap="round"/>' +
-        '<circle cx="168" cy="42" r="17" fill="#EFE6CF"/>',
-        "#0B3D2E");
-    },
-    noonAshes: function () {
-      /* Bold horse-and-rider side silhouette: barrel body, raised
-         neck and head, four straight legs in stride, swept tail,
-         rider with hat and reins, sun disc top-right, ground line. */
-      return svgWrap(
-        '<circle cx="160" cy="42" r="19" fill="#2246A8"/>' +
-        '<g fill="#1A1A18">' +
-        '<polygon points="58,110 42,128 48,170 60,148 63,122"/>' +              /* tail */
-        '<polygon points="62,138 71,138 69,202 60,202"/>' +                     /* rear leg, back */
-        '<polygon points="76,140 85,140 95,202 86,202"/>' +                     /* rear leg, forward stride */
-        '<polygon points="118,140 127,140 121,202 112,202"/>' +                 /* front leg, back stride */
-        '<polygon points="131,138 140,138 144,202 135,202"/>' +                 /* front leg, front */
-        '<path d="M56 114 Q100 102 142 112 L147 138 Q102 152 60 142 Z"/>' +    /* barrel */
-        '<polygon points="133,116 155,82 171,89 151,124"/>' +                   /* neck */
-        '<polygon points="155,84 159,72 165,83"/>' +                            /* ear */
-        '<polygon points="152,80 178,82 186,93 170,101 154,95"/>' +            /* head + muzzle */
-        '</g>' +
-        '<polygon points="90,100 121,98 125,114 94,116" fill="#2246A8"/>' +     /* saddle blanket */
-        '<g fill="#1A1A18">' +
-        '<polygon points="97,98 108,96 125,120 119,148 110,148 104,123 95,111"/>' + /* rider leg */
-        '<polygon points="92,62 109,60 113,102 94,104"/>' +                     /* rider torso */
-        '<polygon points="106,70 130,90 125,97 101,79"/>' +                     /* rider arm */
-        '<circle cx="100" cy="50" r="8.5"/>' +                                  /* rider head */
-        '<polygon points="93,40 95,29 107,28 109,39"/>' +                       /* hat crown */
-        '<polygon points="84,42 114,38 115,43 85,47"/>' +                       /* hat brim */
-        '</g>' +
-        '<path d="M127 93 L160 90" stroke="#1A1A18" stroke-width="2.5" fill="none"/>' + /* reins */
-        '<rect x="14" y="202" width="172" height="4" fill="#1A1A18"/>' +        /* ground line */
-        '<rect x="30" y="214" width="52" height="3" fill="#2246A8"/>',
-        "#EFE6CF");
-    },
-    observer: function () {
-      return svgWrap(
-        '<path d="M112 226 L112 168 C112 146 100 138 98 118 L84 122 C80 123 77 119 79 115 L86 104 C81 100 79 94 81 88 L74 80 C71 76 74 71 78 71 L86 71 C84 46 100 26 124 26 C150 26 166 48 166 76 L166 226 Z" fill="#1A1A18"/>' +
-        '<polygon points="86,168 112,168 104,196 92,196" fill="#EFE6CF"/>' +
-        '<circle cx="128" cy="86" r="5" fill="#EFE6CF"/>',
-        "#EFE6CF");
-    },
-    fallenBirds: function () {
-      return svgWrap(
-        '<g stroke="#1A1A18" stroke-width="5" stroke-linecap="round" fill="none">' +
-        '<path d="M100 240 L100 108"/>' +
-        '<path d="M100 150 C80 138 66 124 60 104"/>' +
-        '<path d="M100 132 C120 118 132 104 138 84"/>' +
-        '<path d="M100 108 C88 92 84 78 86 62"/>' +
-        '<path d="M100 108 C114 94 124 84 134 78"/></g>' +
-        '<g stroke="#1A1A18" stroke-width="3.4" stroke-linecap="round" fill="none">' +
-        '<path d="M38 60 q6 -7 12 0 q6 -7 12 0"/>' +
-        '<path d="M140 130 q6 -7 12 0 q6 -7 12 0"/>' +
-        '<path d="M58 148 q6 -7 12 0 q6 -7 12 0"/>' +
-        '<path d="M120 40 q6 -7 12 0 q6 -7 12 0"/></g>',
-        "#EFE6CF");
-    },
-    lightStorm: function () {
-      return svgWrap(
-        '<polygon points="128,96 196,66 196,116" fill="#F4E9C8" opacity="0.85"/>' +
-        '<g stroke="#8FA3B8" stroke-width="2.4" stroke-linecap="round" opacity="0.8">' +
-        '<path d="M22 30 l-8 16 M52 22 l-8 16 M84 34 l-8 16 M30 74 l-8 16 M64 82 l-8 16"/></g>' +
-        '<polygon points="86,226 96,96 116,96 126,226" fill="#F2EFE8"/>' +
-        '<polygon points="91,168 121,168 119,146 93,146" fill="#C0392B"/>' +
-        '<polygon points="94,122 118,122 117,104 95,104" fill="#C0392B"/>' +
-        '<rect x="94" y="78" width="24" height="18" fill="#1A1A18"/>' +
-        '<rect x="90" y="72" width="32" height="6" fill="#1A1A18"/>' +
-        '<polygon points="52,240 84,214 132,214 168,240" fill="#1A1A18"/>' +
-        '<g fill="none" stroke="#2246A8" stroke-width="3.4" stroke-linecap="round">' +
-        '<path d="M8 226 q14 -8 28 0 t28 0 M140 230 q14 -8 28 0 t24 0"/></g>',
-        "#DDD6C4");
-    },
-    longTide: function () {
-      return svgWrap(
-        '<path d="M138 26 a30 30 0 1 0 12 56 a24 24 0 1 1 -12 -56 Z" fill="#EFE6CF"/>' +
-        '<g fill="none" stroke="#9DB4E8" stroke-width="3.4" stroke-linecap="round">' +
-        '<path d="M10 138 q18 -9 36 0 t36 0 t36 0 t36 0 t36 0"/>' +
-        '<path d="M10 168 q18 -9 36 0 t36 0 t36 0 t36 0 t36 0" opacity="0.75"/>' +
-        '<path d="M10 198 q18 -9 36 0 t36 0 t36 0 t36 0 t36 0" opacity="0.5"/></g>',
-        "#1D3A6E");
-    },
-    quietWar: function () {
-      return svgWrap(
-        '<path d="M100 8 C56 8 40 44 40 84 L40 150 C40 168 52 176 60 164 L60 96 C60 62 76 44 100 44 C124 44 140 62 140 96 L140 164 C148 176 160 168 160 150 L160 84 C160 44 144 8 100 8 Z" fill="#141412"/>' +
-        '<ellipse cx="100" cy="118" rx="41" ry="56" fill="#C9BBA6"/>' +
-        '<path d="M100 62 C72 62 60 84 59 104 C72 84 84 78 100 78 C116 78 128 84 141 104 C140 84 128 62 100 62 Z" fill="#141412"/>' +
-        '<g stroke="#1A1A18" stroke-width="3.6" stroke-linecap="round" fill="none">' +
-        '<path d="M72 118 q9 6 18 0"/><path d="M110 118 q9 6 18 0"/></g>' +
-        '<path d="M100 122 L96 140 q4 3 8 0" fill="none" stroke="#1A1A18" stroke-width="2.6" stroke-linecap="round"/>' +
-        '<path d="M86 158 q14 7 28 0" fill="none" stroke="#7A2A24" stroke-width="4" stroke-linecap="round"/>',
-        "#2A2A28");
-    },
-    redDoor: function () {
-      return svgWrap(
-        '<rect x="58" y="30" width="84" height="180" fill="#3A1214"/>' +
-        '<rect x="66" y="38" width="68" height="164" fill="#B3312A"/>' +
-        '<rect x="76" y="50" width="48" height="58" fill="none" stroke="#5E1B1B" stroke-width="4"/>' +
-        '<rect x="76" y="122" width="48" height="58" fill="none" stroke="#5E1B1B" stroke-width="4"/>' +
-        '<circle cx="126" cy="122" r="4.5" fill="#EFE6CF"/>' +
-        '<g fill="#100D0D"><circle cx="164" cy="96" r="10"/>' +
-        '<path d="M164 106 C154 106 150 116 150 130 L150 210 L158 210 L160 156 L164 210 L172 210 L174 130 C174 116 172 106 164 106 Z"/></g>',
-        "#5E1B1B");
-    }
+  var LOGOS = {
+    amazon: "M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.12.48-.256.19-.6.41-1.006.654-1.244.743-2.64 1.316-4.185 1.726a17.617 17.617 0 01-10.951-.577 17.88 17.88 0 01-5.43-3.35c-.1-.074-.151-.15-.151-.22 0-.047.021-.09.051-.13zm6.565-6.218c0-1.005.247-1.863.743-2.577.495-.71 1.17-1.25 2.04-1.615.796-.335 1.756-.575 2.912-.72.39-.046 1.033-.103 1.92-.174v-.37c0-.93-.105-1.558-.3-1.875-.302-.43-.78-.65-1.44-.65h-.182c-.48.046-.896.196-1.246.46-.35.27-.575.63-.675 1.096-.06.3-.206.465-.435.51l-2.52-.315c-.248-.06-.372-.18-.372-.39 0-.046.007-.09.022-.15.247-1.29.855-2.25 1.82-2.88.976-.616 2.1-.975 3.39-1.05h.54c1.65 0 2.957.434 3.888 1.29.135.15.27.3.405.48.12.165.224.314.283.45.075.134.15.33.195.57.06.254.105.42.135.51.03.104.062.3.076.615.01.313.02.493.02.553v5.28c0 .376.06.72.165 1.036.105.313.21.54.315.674l.51.674c.09.136.136.256.136.36 0 .12-.06.226-.18.314-1.2 1.05-1.86 1.62-1.963 1.71-.165.135-.375.15-.63.045a6.062 6.062 0 01-.526-.496l-.31-.347a9.391 9.391 0 01-.317-.42l-.3-.435c-.81.886-1.603 1.44-2.4 1.665-.494.15-1.093.227-1.83.227-1.11 0-2.04-.343-2.76-1.034-.72-.69-1.08-1.665-1.08-2.94l-.05-.076zm3.753-.438c0 .566.14 1.02.425 1.364.285.34.675.512 1.155.512.045 0 .106-.007.195-.02.09-.016.134-.023.166-.023.614-.16 1.08-.553 1.424-1.178.165-.28.285-.58.36-.91.09-.32.12-.59.135-.8.015-.195.015-.54.015-1.005v-.54c-.84 0-1.484.06-1.92.18-1.275.36-1.92 1.17-1.92 2.43l-.035-.02zm9.162 7.027c.03-.06.075-.11.132-.17.362-.243.714-.41 1.05-.5a8.094 8.094 0 011.612-.24c.14-.012.28 0 .41.03.65.06 1.05.168 1.172.33.063.09.099.228.099.39v.15c0 .51-.149 1.11-.424 1.8-.278.69-.664 1.248-1.156 1.68-.073.06-.14.09-.197.09-.03 0-.06 0-.09-.012-.09-.044-.107-.12-.064-.24.54-1.26.806-2.143.806-2.64 0-.15-.03-.27-.087-.344-.145-.166-.55-.257-1.224-.257-.243 0-.533.016-.87.046-.363.045-.7.09-1 .135-.09 0-.148-.014-.18-.044-.03-.03-.036-.047-.02-.077 0-.017.006-.03.02-.063v-.06z",
+    walmart: "M21.41818 9.10219c-.22048 0-.39583.12308-.39583.27297l.13393 1.51627c.01478.09132.12669.16185.26197.16185.13555-.00017.24705-.07065.26214-.16185l.13424-1.51627c0-.1499-.17555-.27297-.39645-.27297zM-.00002 10.3184s.59713 2.44699.69242 2.84417c.11123.46362.3117.63419.88954.51913l.37291-1.51718c.0945-.37683.1579-.64553.21866-1.02883h.01065c.04269.3871.10354.65314.18131 1.03017 0 0 .15176.68869.22949 1.05042.07795.36163.29482.5895.86083.46542l.88851-3.3633h-.71735l-.30339 1.45411c-.08155.42325-.15544.75396-.21251 1.14117h-.01022c-.05189-.38347-.11777-.70096-.20072-1.11331l-.31586-1.48197h-.7474l-.3378 1.44462c-.09569.43899-.18528.79337-.2422 1.16745h-.01023c-.05832-.35224-.13599-.7977-.22006-1.22261 0 0-.20074-1.03328-.27115-1.38946zm6.83845 0v3.3633h.68299v-3.3633zm9.6188 0v2.48118c0 .34202.0644.5817.20213.72811.12033.12806.31854.21094.55604.21094.20193 0 .40062-.0383.49426-.07317l-.0088-.53367c-.06968.01711-.1498.03078-.25942.03078-.23265 0-.31068-.149-.31068-.45611v-.94921h.59479v-.64351h-.59481v-.79533zm2.77885 0c-.11446.0027-.24452.08936-.32723.23277-.11062.19096-.09105.40434.03838.47923l1.3799.64254c.0862.03205.20323-.02912.27103-.14597.06814-.11745.0629-.2496-.0088-.3082l-1.24635-.8741c-.03237-.01874-.06877-.02717-.10693-.02627zm4.36427 0c-.03815-.0009-.0745.0075-.1068.02628l-1.2464.8741c-.07112.05846-.07653.1901-.0092.30734.00006.00013.00015.00023.00025.00036.00009.00016.00015.00033.00024.00049.06804.11686.18472.17803.27091.14598l1.38004-.64254c.12997-.0749.14861-.28827.03874-.47923-.08309-.1434-.21333-.23006-.32777-.23277zM5.312 11.0981c-.42444 0-.76136.11916-.94501.22529l.13442.46019c.16808-.10595.43566-.19366.68907-.19366.41954-.0011.48817.23728.48817.39012v.03613c-.9142-.0014-1.49164.31493-1.49164.9598 0 .3937.29399.76266.80512.76266.31466 0 .57778-.12554.73548-.32662h.01545s.10445.4367.67982.26969c-.03022-.18174-.04002-.37546-.04002-.60884v-.89849c0-.57263-.24452-1.07627-1.07086-1.07627zm4.08552 0c-.42739 0-.61944.2166-.7359.40034h-.01016v-.34335h-.65173v2.5266h.68658V12.2c0-.06945.00799-.1429.03223-.2068.05689-.1492.19565-.3237.41725-.3237.27704 0 .40667.2342.40667.57222v1.44h.68585v-1.4996c0-.06636.0091-.14622.02859-.20486.05639-.16969.20602-.30776.41201-.30776.28086 0 .41567.23012.41567.62788v1.38434h.68633v-1.48805c0-.78478-.39845-1.09555-.8483-1.09555-.19922 0-.35646.04996-.49863.13722-.1195.07334-.22655.17753-.32006.3147h-.0101c-.10853-.27228-.36375-.45192-.6963-.45192zm3.7702 0c-.42435 0-.76113.11916-.94495.22529l.13454.46019c.16792-.10595.43572-.19366.689-.19366.41926-.0011.48806.23728.48806.39012v.03613c-.91407-.0014-1.49164.31494-1.49164.9598 0 .3937.29418.76266.8056.76266.31441 0 .57759-.12554.735-.32662h.01557s.10437.4367.67982.26969c-.03027-.18174-.03996-.37546-.03996-.60884v-.89849c0-.57263-.24458-1.07627-1.07104-1.07627zm2.85129 0c-.26292 0-.56205.1697-.68761.53354h-.0191v-.47655h-.6181v2.5266h.70453V12.388c0-.06985.0042-.1307.01527-.1865.0521-.27102.25945-.44425.55696-.44425.08167 0 .1401.0088.20333.018v-.66151c-.05302-.0107-.0893-.01563-.15528-.01563zm4.35946 1.22067c-.01785-.00025-.03513.0026-.05134.0087l-1.3799.6418c-.12943.07519-.149.28868-.03838.47984.11028.1906.30469.28118.43415.20644l1.24634-.87349c.0717-.05929.07696-.19127.0088-.30862l.0006.00025c-.05507-.09558-.14292-.15388-.22027-.15492zm2.07955 0c-.07727.001-.1649.05934-.22012.15491l.00049-.00025c-.06781.11735-.06254.24934.0088.30862l1.2464.87349c.12921.07474.3238-.01584.43458-.20644.10986-.19116.09122-.40466-.03875-.47983l-1.38012-.64181c-.0162-.0061-.03344-.0089-.05128-.0087zm-16.75741.14518v.31519c0 .0466-.00406.09467-.01697.13673-.05286.17506-.23415.32303-.46086.32303-.18901 0-.33916-.1073-.33916-.33422 0-.34707.38204-.443.81699-.44073zm7.85577 0v.31519c0 .0466-.0041.09467-.0169.13673-.05287.17506-.23421.32303-.46093.32303-.18905 0-.3392-.1073-.3392-.33422 0-.34707.38209-.443.81703-.44073zm7.86138.48324c-.13506.00016-.24672.07024-.26148.16137l-.13393 1.5162c0 .15015.17535.27304.39583.27304.2209 0 .39645-.12289.39645-.27303l-.13424-1.51621c-.01509-.09113-.12659-.1612-.26214-.16137z",
+    apple: "M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701",
+    google: "M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z",
+    nvidia: "M8.948 8.798v-1.43a6.7 6.7 0 0 1 .424-.018c3.922-.124 6.493 3.374 6.493 3.374s-2.774 3.851-5.75 3.851c-.398 0-.787-.062-1.158-.185v-4.346c1.528.185 1.837.857 2.747 2.385l2.04-1.714s-1.492-1.952-4-1.952a6.016 6.016 0 0 0-.796.035m0-4.735v2.138l.424-.027c5.45-.185 9.01 4.47 9.01 4.47s-4.08 4.964-8.33 4.964c-.37 0-.733-.035-1.095-.097v1.325c.3.035.61.062.91.062 3.957 0 6.82-2.023 9.593-4.408.459.371 2.34 1.263 2.73 1.652-2.633 2.208-8.772 3.984-12.253 3.984-.335 0-.653-.018-.971-.053v1.864H24V4.063zm0 10.326v1.131c-3.657-.654-4.673-4.46-4.673-4.46s1.758-1.944 4.673-2.262v1.237H8.94c-1.528-.186-2.73 1.245-2.73 1.245s.68 2.412 2.739 3.11M2.456 10.9s2.164-3.197 6.5-3.533V6.201C4.153 6.59 0 10.653 0 10.653s2.35 6.802 8.948 7.42v-1.237c-4.84-.6-6.492-5.936-6.492-5.936z",
+    meta: "M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z",
+    tesla: "M12 5.362l2.475-3.026s4.245.09 8.471 2.054c-1.082 1.636-3.231 2.438-3.231 2.438-.146-1.439-1.154-1.79-4.354-1.79L12 24 8.619 5.034c-3.18 0-4.188.354-4.335 1.792 0 0-2.146-.795-3.229-2.43C5.28 2.431 9.525 2.34 9.525 2.34L12 5.362l-.004.002H12v-.002zm0-3.899c3.415-.03 7.326.528 11.328 2.28.535-.968.672-1.395.672-1.395C19.625.612 15.528.015 12 0 8.472.015 4.375.61 0 2.349c0 0 .195.525.672 1.396C4.674 1.989 8.585 1.435 12 1.46v.003z",
+    chase: "M0 15.415c0 .468.38.85.848.85h5.937V.575L0 7.72v7.695m15.416 8.582c.467 0 .846-.38.846-.849v-5.937H.573l7.146 6.785h7.697M24 8.587a.844.844 0 0 0-.847-.846h-5.938V23.43l6.782-7.148L24 8.586M8.585.003a.847.847 0 0 0-.847.847v5.94h15.688L16.282.003H8.585Z"
   };
 
-  /* ---------------- film data (unchanged from v1) ---------------- */
+  function logoMarkup(stock, color) {
+    if (stock.logo === "msft") {
+      return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+        '<rect x="1.5" y="1.5" width="10" height="10" fill="#F25022"/>' +
+        '<rect x="12.5" y="1.5" width="10" height="10" fill="#7FBA00"/>' +
+        '<rect x="1.5" y="12.5" width="10" height="10" fill="#00A4EF"/>' +
+        '<rect x="12.5" y="12.5" width="10" height="10" fill="#FFB900"/></svg>';
+    }
+    if (stock.logo === "brk") {
+      return '<svg viewBox="0 0 48 24" aria-hidden="true" focusable="false">' +
+        '<text x="24" y="18.5" text-anchor="middle" font-family="Newsreader, Georgia, serif" ' +
+        'font-size="17" letter-spacing="1" fill="' + color + '">BH</text></svg>';
+    }
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="' + LOGOS[stock.logo] + '" fill="' + color + '"/></svg>';
+  }
 
-  var FILMS = [
-    { year: 1958, title: "The Silent Valley", genre: "Drama", jp: "静かな谷", romaji: "Shizukana Tani", runtime: 118, stream: false, bg: "#232320", light: false, art: "valley",
-      synopsis: "A widowed surveyor returns to the mountain valley that took his brother, hired to map a road the village does not want. Vasari shoots the peaks like indifferent gods, and the silence between father and son becomes the loudest sound in the film." },
-    { year: 1962, title: "The Blue Hour", genre: "Romance", jp: "青い時間", romaji: "Aoi Jikan", runtime: 104, stream: false, bg: "#2246A8", light: false, art: "blueHour",
-      synopsis: "A lighthouse keeper's daughter and a cartographer who only visits at dusk meet for one summer in the twenty minutes when the sea turns cobalt. Their affair exists entirely inside that blue hour, and ends the day he finally arrives at noon." },
-    { year: 1964, title: "River of Salt", genre: "Drama", jp: "塩の川", romaji: "Shio no Kawa", runtime: 121, stream: true, bg: "#E8DFC8", light: true, art: "riverSalt",
-      synopsis: "Three generations of salt farmers fight over a river that is slowly turning their fields white and worthless. When the youngest sells his share to a coastal company, the family must decide what a river is worth once it stops feeding anyone." },
-    { year: 1966, title: "The Last Summer", genre: "Drama", jp: "最後の夏", romaji: "Saigo no Natsu", runtime: 99, stream: false, bg: "#26221E", light: false, art: "lastSummer",
-      synopsis: "On the last August before the factory closes, four friends promise to burn their school uniforms on the hill above town. A small film about heat, petrol, and the exact moment childhood becomes evidence." },
-    { year: 1969, title: "The Green Road", genre: "Adventure", jp: "緑の道", romaji: "Midori no Michi", runtime: 112, stream: false, bg: "#14594A", light: false, art: "greenRoad",
-      synopsis: "A postal rider takes a decommissioned mountain route to deliver one final letter: a pardon that arrives thirty years late. Vasari's only true adventure film, shot on real switchback roads with the camera bolted to the motorcycle." },
-    { year: 1971, title: "Noon in Ashes", genre: "Western", jp: "灰の正午", romaji: "Hai no Shōgo", runtime: 108, stream: true, bg: "#E3D9BE", light: true, art: "noonAshes",
-      synopsis: "A retired gunfighter turned schoolteacher must hold a dust-choked town's only well against the railroad's men until the noon train brings a judge. The duel, when it comes, lasts eleven seconds and settles nothing." },
-    { year: 1973, title: "The Observer", genre: "Thriller", jp: "観察者", romaji: "Kansatsusha", runtime: 96, stream: false, bg: "#DCD2B8", light: true, art: "observer",
-      synopsis: "A census taker in a port city becomes convinced that the man in apartment 4B does not exist on any register, yet watches him through a curtain every night. A cold, elegant thriller about the violence of being counted, and of not being." },
-    { year: 1975, title: "The Fallen Birds", genre: "Drama", jp: "落ちた鳥", romaji: "Ochita Tori", runtime: 115, stream: false, bg: "#EFE7D3", light: true, art: "fallenBirds",
-      synopsis: "An orchard family watches its swallows fail to return for the third spring, while the youngest daughter keeps a notebook of every bird that falls. Vasari's quietest film, and the one he refused to explain for the rest of his life." },
-    { year: 1978, title: "Light in the Storm", genre: "Drama", jp: "嵐の灯", romaji: "Arashi no Hi", runtime: 107, stream: false, bg: "#D8CFB4", light: true, art: "lightStorm",
-      synopsis: "During the worst storm of the century, a lighthouse keeper climbs the tower with a broken leg to keep the lamp turning by hand. Below him, the village argues about whether the light is a promise or a debt." },
-    { year: 1981, title: "The Long Tide", genre: "Romance", jp: "長い潮", romaji: "Nagai Shio", runtime: 123, stream: true, bg: "#1D3A6E", light: false, art: "longTide",
-      synopsis: "Two tidal-flat fishermen, married to other people for thirty years, have shared the same stretch of shore every dawn without ever speaking. When the flats are sold for a marina, they finally have one conversation, at low tide, in the mud." },
-    { year: 1985, title: "A Quiet War", genre: "War Drama", jp: "静かな戦争", romaji: "Shizukana Sensō", runtime: 131, stream: false, bg: "#33322E", light: false, art: "quietWar",
-      synopsis: "A military nurse keeps a ward of soldiers who are forbidden to speak about the battle that injured them, and begins writing their stories on the backs of supply lists. The war is never shown; only its paperwork, and its silences." },
-    { year: 1989, title: "Red Door", genre: "Mystery", jp: "赤い扉", romaji: "Akai Tobira", runtime: 101, stream: false, bg: "#7A1F1F", light: false, art: "redDoor",
-      synopsis: "A locksmith is hired to open a red door in a house where every other door stands open, and is told only that he must not look inside. Vasari's final film ends, famously, one frame before the door swings wide." }
+  /* ---------------- stock data (EDGAR-verified, ranked by 10-K revenue) ---------------- */
+
+  var STOCKS = [
+    { ticker: "AMZN", name: "Amazon", exchange: "NASDAQ", sector: "retail", sectorLabel: "RETAIL",
+      rev: 716.9, ni: 77.7, fiscal: null, brand: "#131A22", accent: "#FF9900",
+      logo: "amazon", logoFill: "#131A22",
+      blurb: "Amazon.com, Inc. — the largest U.S. retailer by revenue, spanning e-commerce, Amazon Web Services cloud infrastructure, advertising and subscription services." },
+    { ticker: "WMT", name: "Walmart", exchange: "NYSE", sector: "retail", sectorLabel: "RETAIL",
+      rev: 713.2, ni: 21.9, fiscal: null, brand: "#0071CE", accent: "#FFC220",
+      logo: "walmart", logoFill: "#0071CE",
+      blurb: "Walmart Inc. — the largest U.S. grocery and general-merchandise retailer, operating supercenters, discount stores and Sam's Club warehouses nationwide." },
+    { ticker: "AAPL", name: "Apple", exchange: "NASDAQ", sector: "bigtech", sectorLabel: "BIG TECH",
+      rev: 478.8, ni: 132.2, fiscal: null, brand: "#000000", accent: null,
+      logo: "apple", logoFill: "#000000",
+      blurb: "Apple Inc. — designer of the iPhone, Mac and Apple Watch, with a growing services segment spanning the App Store, iCloud and Apple TV+." },
+    { ticker: "GOOGL", name: "Alphabet", exchange: "NASDAQ", sector: "cloudai", sectorLabel: "CLOUD & AI",
+      rev: 402.8, ni: 132.2, fiscal: null, brand: "#4285F4", accent: null,
+      logo: "google", logoFill: "#4285F4",
+      blurb: "Alphabet Inc. — parent company of Google; revenue is led by Search and YouTube advertising, with Google Cloud its fastest-growing segment." },
+    { ticker: "BRK.B", name: "Berkshire Hathaway", exchange: "NYSE", sector: "financials", sectorLabel: "FINANCIALS",
+      rev: 371.4, ni: 67.0, fiscal: null, brand: "#0A1F44", accent: null,
+      logo: "brk", logoFill: "#0A1F44",
+      blurb: "Berkshire Hathaway Inc. — the Omaha conglomerate built by Warren Buffett: insurance, BNSF rail, energy, manufacturing and a large public-equity portfolio." },
+    { ticker: "MSFT", name: "Microsoft", exchange: "NASDAQ", sector: "cloudai", sectorLabel: "CLOUD & AI",
+      rev: 331.8, ni: 133.7, fiscal: "FY2026", brand: "#00A4EF", accent: null,
+      logo: "msft", logoFill: null,
+      blurb: "Microsoft Corporation — Azure cloud, Microsoft 365, Windows and LinkedIn; FY2026 growth was driven by cloud and AI services." },
+    { ticker: "NVDA", name: "NVIDIA", exchange: "NASDAQ", sector: "semiconductors", sectorLabel: "SEMICONDUCTORS",
+      rev: 215.9, ni: null, fiscal: null, brand: "#76B900", accent: null,
+      logo: "nvidia", logoFill: "#76B900",
+      blurb: "NVIDIA Corporation — designer of the GPUs and accelerated-computing platforms that power most large-scale AI training and inference." },
+    { ticker: "META", name: "Meta Platforms", exchange: "NASDAQ", sector: "bigtech", sectorLabel: "BIG TECH",
+      rev: 201.0, ni: null, fiscal: null, brand: "#0082FB", accent: null,
+      logo: "meta", logoFill: "#0082FB",
+      blurb: "Meta Platforms, Inc. — operator of Facebook, Instagram, WhatsApp and Messenger; nearly all revenue comes from advertising." },
+    { ticker: "JPM", name: "JPMorgan Chase", exchange: "NYSE", sector: "financials", sectorLabel: "FINANCIALS",
+      rev: 182.4, ni: 57.0, fiscal: null, brand: "#2B2118", accent: null,
+      logo: "chase", logoFill: "#117ACA",
+      blurb: "JPMorgan Chase & Co. — the largest U.S. bank by assets and deposits, spanning consumer banking, investment banking, markets and asset management." },
+    { ticker: "TSLA", name: "Tesla", exchange: "NASDAQ", sector: "automotive", sectorLabel: "AUTOMOTIVE",
+      rev: 94.8, ni: null, fiscal: "FY2025", brand: "#CC0000", accent: null,
+      logo: "tesla", logoFill: "#CC0000",
+      blurb: "Tesla, Inc. — electric vehicles, energy storage and generation, plus AI programmes spanning self-driving and the Optimus humanoid robot." }
   ];
 
-  var N = FILMS.length;      /* 12 */
-  var LOOPS = 3;             /* 36 virtual tapes */
+  var N = STOCKS.length;     /* 10 */
+  var LOOPS = 3;             /* 30 virtual tapes */
   var TOTAL = N * LOOPS;
+
+  function sectorOf(stock) { return stock.sector; }
+  function money(v) { return "$" + v.toFixed(1) + "B"; }
+  function rankLabel(i) { return "RANK " + ("0" + (i + 1)).slice(-2); }
 
   /* ---------------- elements ---------------- */
 
@@ -220,14 +121,13 @@
   var detailTitle = document.getElementById("detailTitle");
   var detailMeta = document.getElementById("detailMeta");
   var detailSynopsis = document.getElementById("detailSynopsis");
-  var watchBtn = document.getElementById("watchBtn");
-  var watchStatus = document.getElementById("watchStatus");
+  var filingLink = document.getElementById("filingLink");
   var detailPoster = document.getElementById("detailPoster");
 
   /* ---------------- state ---------------- */
 
   var W = window.innerWidth, H = 0, ws = 0, d = 0, gap = 0;
-  var s = 5, T = 5;               /* scroll position / target (Noon in Ashes) */
+  var s = 0, T = 0;               /* scroll position / target (AMZN) */
   var active = -1;
   var isOpen = false, closing = false;
   var dragging = false;
@@ -257,22 +157,26 @@
 
   /* ---------------- face content builders ---------------- */
 
-  function spineInner(film) {
+  function spineColor(stock) { return stock.accent ? stock.accent : "#FFFFFF"; }
+
+  function spineInner(stock) {
+    var color = spineColor(stock);
     return '<span class="spine-inner">' +
-      '<span class="spine-art">' + ART[film.art]() + "</span>" +
-      '<span class="spine-title"><span>' + film.title + "</span></span>" +
-      '<span class="spine-foot"><span class="spine-maker">VASARI</span>' +
-      '<span class="spine-vhs">VHS</span></span>' +
+      '<span class="spine-logo">' + logoMarkup(stock, color) + "</span>" +
+      '<span class="spine-title"><span>' + stock.ticker + "</span></span>" +
+      '<span class="spine-foot"><span class="spine-tag">10-K</span></span>' +
       '<span class="spine-edge" aria-hidden="true"></span>' +
       "</span>";
   }
 
-  function coverInner(film) {
+  function coverInner(stock) {
+    var titleCls = stock.name.length > 12 ? "cover-title cover-title-long" : "cover-title";
     return '<span class="cover-inner">' +
-      '<span class="cover-kicker lbl">A LEON VASARI FILM</span>' +
-      '<span class="cover-title">' + film.title + "</span>" +
-      '<span class="cover-art">' + ART[film.art]() + "</span>" +
-      '<span class="cover-foot"><span class="cover-vhs">VHS</span></span>' +
+      '<span class="cover-kicker lbl">SEC FORM 10-K &middot; ' + stock.exchange + "</span>" +
+      '<span class="' + titleCls + '">' + stock.name + "</span>" +
+      '<span class="cover-logo">' + logoMarkup(stock, stock.logoFill) + "</span>" +
+      '<span class="cover-foot"><span class="cover-rev lbl">Revenue ' + money(stock.rev) + "</span>" +
+      '<span class="cover-tag">10-K</span></span>' +
       "</span>";
   }
 
@@ -280,21 +184,23 @@
 
   for (var v = 0; v < TOTAL; v++) {
     (function (v) {
-      var film = FILMS[v % N];
+      var stock = STOCKS[v % N];
       var el = document.createElement("button");
       el.type = "button";
       el.className = "tape";
-      el.setAttribute("aria-label", film.title + " (" + film.year + ")");
+      el.setAttribute("aria-label", stock.name + " (" + stock.ticker + ")");
 
       var sp = document.createElement("span");
-      sp.className = "face sp" + (film.light ? " on-light" : "");
-      sp.style.backgroundColor = film.bg;
-      sp.innerHTML = spineInner(film);
+      sp.className = "face sp";
+      sp.style.backgroundColor = stock.brand;
+      sp.style.color = spineColor(stock);
+      sp.innerHTML = spineInner(stock);
 
       var cv = document.createElement("span");
-      cv.className = "face cv" + (film.light ? " on-light" : "");
-      cv.style.backgroundColor = film.bg;
-      cv.innerHTML = coverInner(film);
+      cv.className = "face cv";
+      cv.style.backgroundColor = "#F4F2ED";
+      cv.style.color = "#141414";
+      cv.innerHTML = coverInner(stock);
 
       el.appendChild(sp);
       el.appendChild(cv);
@@ -388,13 +294,13 @@
 
   function setActive(i, dir, initial) {
     active = mod(i, N);
-    var f = FILMS[active];
-    captionLine(masks.title, f.title, dir, initial);
-    captionLine(masks.sub, f.romaji + " / " + f.jp, dir, initial);
-    captionLine(masks.year, String(f.year), dir, initial);
-    var dec = String(Math.floor(f.year / 10) * 10);
+    var st = STOCKS[active];
+    captionLine(masks.title, st.name, dir, initial);
+    captionLine(masks.sub, st.ticker + " · " + st.exchange, dir, initial);
+    captionLine(masks.year, rankLabel(active) + " · REVENUE " + money(st.rev), dir, initial);
+    var sec = sectorOf(st);
     tabs.forEach(function (t) {
-      if (t.getAttribute("data-decade") === dec) t.setAttribute("aria-current", "true");
+      if (t.getAttribute("data-sector") === sec) t.setAttribute("aria-current", "true");
       else t.removeAttribute("aria-current");
     });
     updateIndicator();
@@ -414,16 +320,15 @@
   tabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
       if (isOpen) return;
-      var decade = tab.getAttribute("data-decade");
+      var sector = tab.getAttribute("data-sector");
       var idx = 0;
-      if (decade !== "all") {
-        var target = parseInt(decade, 10);
+      if (sector !== "all") {
         for (var i = 0; i < N; i++) {
-          if (Math.floor(FILMS[i].year / 10) * 10 === target) { idx = i; break; }
+          if (sectorOf(STOCKS[i]) === sector) { idx = i; break; }
         }
       }
       var current = mod(Math.round(T), N);
-      var delta = mod(idx - current + 6, N) - 6;
+      var delta = mod(idx - current + N / 2, N) - N / 2;
       T = Math.round(T) + delta;
     });
   });
@@ -519,18 +424,25 @@
     isOpen = true;
     T = Math.round(s);
     s = T;
-    var f = FILMS[mod(Math.round(s), N)];
-    detailKicker.textContent = f.romaji + " / " + f.jp;
-    detailTitle.textContent = f.title;
-    detailMeta.textContent = f.year + " / " + f.genre + " / " + f.runtime + " MIN";
-    detailSynopsis.textContent = f.synopsis;
-    watchStatus.textContent = "";
+    var idx = mod(Math.round(s), N);
+    var st = STOCKS[idx];
+    detailKicker.textContent = st.ticker + " · " + st.exchange + " · " + st.sectorLabel;
+    detailTitle.textContent = st.name;
+    var formLabel = st.fiscal ? st.fiscal + " FORM 10-K" : "FORM 10-K";
+    detailMeta.textContent = rankLabel(idx) + " / " + formLabel + " / REVENUE " + money(st.rev) +
+      (st.ni !== null ? " · NET INCOME " + money(st.ni) : "");
+    detailSynopsis.textContent = st.blurb + " Its latest Form 10-K reports revenue of " +
+      money(st.rev) + (st.ni !== null ? " and net income of " + money(st.ni) + "." : ".");
+    var cik = st.ticker === "BRK.B" ? "BRK" : st.ticker;
+    filingLink.href = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=" +
+      cik + "&type=10-K";
 
     detailPoster.innerHTML = "";
     var poster = document.createElement("div");
-    poster.className = "poster" + (f.light ? " on-light" : "");
-    poster.style.backgroundColor = f.bg;
-    poster.innerHTML = coverInner(f);
+    poster.className = "poster";
+    poster.style.backgroundColor = "#F4F2ED";
+    poster.style.color = "#141414";
+    poster.innerHTML = coverInner(st);
     detailPoster.appendChild(poster);
 
     var info = coverInset();
@@ -605,9 +517,6 @@
   }
 
   closeBtn.addEventListener("click", closeDetail);
-  watchBtn.addEventListener("click", function () {
-    watchStatus.textContent = "This fictional film is not available to stream.";
-  });
 
   /* ---------------- share links ---------------- */
 
@@ -615,7 +524,8 @@
   document.getElementById("shareFb").href =
     "https://www.facebook.com/sharer/sharer.php?u=" + shareUrl;
   document.getElementById("shareTw").href =
-    "https://twitter.com/intent/tweet?url=" + shareUrl;
+    "https://twitter.com/intent/tweet?text=" +
+    encodeURIComponent("Bound Ledger — Top 10 U.S. Stocks") + "&url=" + shareUrl;
 
   /* ---------------- frame loop ---------------- */
 
@@ -627,9 +537,9 @@
     /* damped scroll toward target */
     var k = reduced ? 1000 : dragging ? 18 : 5.2;
     s += (T - s) * (1 - Math.exp(-k * dt));
-    if (Math.abs(s) > 48) {
+    if (Math.abs(s) > N * 4) {
       var shift = 0;
-      while (Math.abs(s) > 48) { var step = Math.sign(s) * N; s -= step; shift += step; }
+      while (Math.abs(s) > N * 4) { var step = Math.sign(s) * N; s -= step; shift += step; }
       T -= shift;
     }
 
@@ -703,7 +613,7 @@
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(updateIndicator);
   }
-  setActive(5, 1, true);
+  setActive(0, 1, true);
   window.requestAnimationFrame(function (now) {
     last = now;
     window.requestAnimationFrame(frame);
