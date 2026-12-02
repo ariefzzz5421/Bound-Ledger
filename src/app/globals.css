@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SF Mono", monospace;
+
+  /* Mode B — Warm Editorial & Physical Archive */
+  --color-obsidian: #0b0d10;
+  --color-stage: #f4f2ec;
+  --color-sheet: #faf9f5;
+  --color-hairline: #e7e5e4;
+  --color-ink: #211d19;
+  --color-ink-soft: #6f675e;
+
+  /* Single accent: oxblood, reserved for CTA + active indicators */
+  --color-accent: #7c2d26;
+  --color-accent-deep: #5f211c;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-obsidian);
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-sheet);
+}
+
+/* Thin archival scrollbar for the shelf track */
+.shelf-track {
+  scrollbar-color: rgba(33, 29, 25, 0.35) transparent;
+}

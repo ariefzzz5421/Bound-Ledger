@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+build/
+dist/
+.env
+.env.local
+.env.*.local
+*.db
+*.sqlite
+*.pem
+*.key
+.DS_Store
+*.log
+.vercel
