@@ -1,0 +1,591 @@
+/* ============================================================
+   Leon Vasari — Filmography
+   Warm paper artboard · worn VHS shelf · featured front cover
+   ============================================================ */
+
+:root {
+  --paper: #f2efe8;
+  --paper-deep: #e9e4d6;
+  --ink: #1a1a18;
+  --ink-soft: #55534b;
+  --cobalt: #1e40c8;
+  --cobalt-deep: #17339f;
+  --cream: #efe6cf;
+  --hairline: rgba(26, 26, 24, 0.55);
+  --spine-w: 82px;
+  --spine-h: min(500px, 52vh);
+  --featured-w: 285px;
+  --serif: "Playfair Display", "Didot", Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* paper grain over the whole artboard */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: var(--noise);
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 60;
+}
+
+::selection { background: var(--cobalt); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+button { font-family: inherit; }
+
+/* ---------------- header / editorial nav ---------------- */
+
+.site-head { position: relative; padding: 26px 28px 0; }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.back-link {
+  display: inline-block;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 8px 12px;
+  background: transparent;
+}
+.back-link:hover { background: var(--ink); color: var(--paper); }
+
+.career {
+  margin: 4px 0 0;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-align: right;
+}
+
+.mark {
+  text-align: center;
+  margin-top: 6px;
+  pointer-events: none;
+}
+.mark-jp {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--cobalt);
+  letter-spacing: 0.08em;
+}
+.mark-en {
+  margin: 2px 0 0;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.55em;
+  text-indent: 0.55em; /* optically recenter tracked text */
+  text-transform: uppercase;
+  color: var(--cobalt);
+}
+
+/* ---------------- decade filter ---------------- */
+
+.filters {
+  display: flex;
+  justify-content: center;
+  margin: 30px 16px 0;
+}
+.filter-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--ink);
+  border-left: none;
+  color: var(--ink);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  min-height: 34px;
+  cursor: pointer;
+}
+.filter-btn:first-child { border-left: 1px solid var(--ink); }
+.filter-btn:hover { background: rgba(26, 26, 24, 0.07); }
+.filter-btn.is-active {
+  background: var(--cobalt);
+  border-color: var(--cobalt);
+  color: #fff;
+}
+
+/* ---------------- shelf ---------------- */
+
+.shelf-zone { margin-top: 26px; }
+
+.shelf-viewport {
+  position: relative;
+  height: calc(var(--spine-h) + 26px);
+  overflow: hidden;
+}
+
+.shelf-scroller {
+  position: absolute;
+  inset: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  cursor: grab;
+}
+.shelf-scroller::-webkit-scrollbar { display: none; }
+.shelf-scroller.is-dragging { cursor: grabbing; }
+
+.shelf-track {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 100%;
+  width: max-content;
+  padding: 0 calc(50vw - var(--spine-w) / 2) 14px;
+}
+
+/* --- spines --- */
+
+.spine {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--spine-w);
+  border: none;
+  border-radius: 7px;
+  padding: 0;
+  cursor: pointer;
+  color: var(--cream);
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(26, 26, 24, 0.25);
+}
+.spine::after { /* worn paper texture */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--noise);
+  background-size: 90px 90px;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  box-shadow: inset 0 0 34px rgba(0, 0, 0, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+}
+.spine-edge { /* thickness strip, right edge */
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 10px;
+  background: rgba(0, 0, 0, 0.34);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+.spine-art {
+  position: absolute;
+  top: 10px; left: 9px; right: 19px;
+  height: 31%;
+  overflow: hidden;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.spine-art svg { width: 100%; height: 100%; display: block; }
+.spine-title {
+  position: absolute;
+  top: 36%; bottom: 52px; left: 0; right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.spine-title span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg); /* read bottom-to-top */
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  max-height: 100%;
+  overflow: hidden;
+}
+.spine-foot {
+  position: absolute;
+  left: 0; right: 10px; bottom: 9px;
+  pointer-events: none;
+}
+.spine-maker {
+  display: block;
+  font-size: 6.5px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin-bottom: 5px;
+}
+.spine-vhs {
+  display: inline-block;
+  border: 1px solid currentColor;
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+  padding: 2px 4px 2px 5px;
+}
+.spine.is-featured { visibility: hidden; }
+.spine:hover { filter: brightness(1.1); }
+
+/* text colour on light spines */
+.spine.on-light { color: var(--ink); }
+.spine.on-light::after { box-shadow: inset 0 0 34px rgba(90, 70, 30, 0.22), inset 0 2px 3px rgba(255, 255, 255, 0.4); }
+
+/* soft contact shadow under the shelf (no plank) */
+.contact-shadow {
+  height: 18px;
+  margin: -6px 4vw 0;
+  background: radial-gradient(ellipse 60% 100% at 50% 0%, rgba(26, 26, 24, 0.34), rgba(26, 26, 24, 0) 70%);
+  pointer-events: none;
+}
+
+/* --- featured tape --- */
+
+.featured {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  width: var(--featured-w);
+  height: calc(var(--spine-h) + 12px);
+  transform: translateX(-50%);
+  z-index: 5;
+  pointer-events: none;
+}
+.cover {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  overflow: visible;
+  box-shadow: 26px 34px 44px rgba(26, 26, 24, 0.38), 4px 8px 18px rgba(26, 26, 24, 0.25);
+  pointer-events: auto;
+}
+.cover::after { /* wear */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background-image: var(--noise);
+  background-size: 110px 110px;
+  opacity: 0.13;
+  mix-blend-mode: overlay;
+  box-shadow: inset 0 0 44px rgba(0, 0, 0, 0.32), inset 0 2px 3px rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+.cover-edge { /* spine edge revealed by the rotateY, left side */
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 12px;
+  border-radius: 8px 0 0 8px;
+  background: rgba(0, 0, 0, 0.38);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.15);
+  z-index: 2;
+}
+.cover-inner {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 18px 18px 16px 26px;
+  display: flex;
+  flex-direction: column;
+  color: var(--cream);
+}
+.cover.on-light .cover-inner { color: var(--ink); }
+.cover-kicker {
+  margin: 0;
+  font-size: 9px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+.cover-title {
+  margin: 8px 0 12px;
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1.04;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.cover-art {
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.cover-art svg { width: 100%; height: 100%; display: block; }
+.cover-vhs {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  margin: 0;
+  border: 1.5px solid currentColor;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-indent: 0.26em;
+  padding: 3px 6px 3px 7px;
+}
+.open-btn {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  transform: translate(-50%, -50%);
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: none;
+  background: var(--cobalt);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(23, 51, 159, 0.45);
+  z-index: 3;
+}
+.open-btn:hover { background: var(--cobalt-deep); }
+
+/* cover + caption swap transitions */
+.cover-inner.leaving, .caption.leaving { opacity: 0; transform: translateY(8px); }
+.cover-inner, .caption { transition: opacity 0.16s ease, transform 0.16s ease; }
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.cover-inner.enter, .caption.enter { animation: rise-in 0.28s ease both; }
+
+/* ---------------- caption + arrows ---------------- */
+
+.caption-zone {
+  position: relative;
+  text-align: center;
+  padding: 20px 64px 6px;
+  min-height: 118px;
+}
+.caption { display: inline-block; max-width: 620px; }
+.caption-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 31px;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.caption-jp {
+  margin: 7px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+}
+.caption-year {
+  margin: 6px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+.arrow {
+  position: absolute;
+  top: 38px;
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1;
+  padding: 10px 14px;
+  min-width: 48px;
+  min-height: 48px;
+  cursor: pointer;
+}
+.arrow:hover { color: var(--cobalt); }
+.arrow-prev { left: 10px; }
+.arrow-next { right: 10px; }
+
+/* ---------------- footer ---------------- */
+
+.site-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 26px 28px 24px;
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.site-foot p { margin: 0; }
+
+/* ---------------- detail dialog ---------------- */
+
+.detail {
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: min(720px, calc(100vw - 32px));
+  width: 100%;
+}
+.detail::backdrop { background: rgba(26, 26, 24, 0.55); }
+.detail-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 0;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow: 18px 24px 48px rgba(26, 26, 24, 0.4);
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+}
+.detail-art { min-height: 320px; }
+.detail-art svg { width: 100%; height: 100%; display: block; }
+.detail-body { padding: 30px 30px 28px 26px; }
+.detail-title {
+  margin: 0 34px 0 0;
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+.detail-meta {
+  margin: 10px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.detail-jp {
+  margin: 6px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+}
+.detail-synopsis {
+  margin: 16px 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.detail-stream { margin-top: 22px; }
+.watch-btn {
+  appearance: none;
+  border: none;
+  background: var(--cobalt);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  padding: 13px 20px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.watch-btn:hover { background: var(--cobalt-deep); }
+.watch-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.no-stream {
+  border: 1px solid var(--ink);
+  padding: 13px 16px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  background: rgba(26, 26, 24, 0.04);
+}
+.detail-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 40px;
+  height: 40px;
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+}
+.detail-close:hover { background: var(--ink); color: var(--paper); }
+
+/* ---------------- responsive ---------------- */
+
+@media (max-width: 720px) {
+  :root {
+    --spine-w: 62px;
+    --spine-h: 340px;
+    --featured-w: 215px;
+  }
+  .site-head { padding: 18px 16px 0; }
+  .mark { margin-top: 14px; }
+  .mark-jp { font-size: 19px; }
+  .filters { margin-top: 22px; flex-wrap: wrap; padding: 0 8px; }
+  .filter-btn { padding: 8px 11px; min-height: 40px; }
+  .cover-title { font-size: 23px; }
+  .cover-inner { padding: 14px 14px 12px 22px; }
+  .open-btn { width: 76px; height: 76px; font-size: 11px; }
+  .caption-zone { padding: 16px 52px 4px; min-height: 108px; }
+  .caption-title { font-size: 25px; }
+  .arrow { top: 30px; padding: 10px 6px; min-width: 44px; min-height: 44px; }
+  .arrow-prev { left: 2px; }
+  .arrow-next { right: 2px; }
+  .spine-title span { font-size: 12px; }
+  .detail-panel { grid-template-columns: 1fr; }
+  .detail-art { min-height: 210px; max-height: 240px; }
+  .detail-body { padding: 22px 20px 22px; }
+  .site-foot { padding: 20px 16px; }
+}
+
+@media (max-width: 380px) {
+  .career { display: none; }
+}
+
+/* ---------------- reduced motion ---------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

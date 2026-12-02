@@ -1,21 +1,33 @@
-# Bound Ledger
+# Leon Vasari — Filmography
 
-**Top 10 U.S. Corporate Financial Filings** — an interactive financial-filings archive styled as a physical editorial reading room: ten cloth-bound volumes on a shelf, each opening into a three-sheet ledger spread (Income Statement, Balance Sheet, Cash Flow Statement) drawn from the company's latest Form 10-K.
+A self-contained static recreation of the **Leon Vasari** cinematic filmography page (a Frontend Frames design; visual inspiration credited to [MotionSites AI](https://motionsites.ai/)).
 
-## Features
-
-- **Interactive bookshelf** — 10 book spines with Mark Flags (`US · RETAIL`, `US · TECH`, `US · CLOUD/AI`, `US · FINANCE`, `US · AI/SEMI`, `US · AUTO`), sector filters, horizontal drag/wheel/swipe, Prev/Next arrows, and full keyboard control (ArrowLeft/Right, Enter, Escape).
-- **Open ledger spread** — official company logo (with Lucide fallback), reactive SpeedCounter headline revenue, and three statement sheets whose rows expand into 3-year mini bar charts. Includes `OPEN FULL FILING ↗` (SEC EDGAR) and `COPY LEDGER BRIEF`.
-- **Filing pages** — `/filings/[ticker]` for all 10 companies: headline metrics, business-segment revenue breakdown, full three-year statement tables, and Prev/Next volume navigation.
-- **Data** — every figure comes from the company's latest Form 10-K via SEC EDGAR, structured in `src/data/filings.ts`. No database. Source: SEC EDGAR (Form 10-K) — https://www.sec.gov/edgar
+Twelve fictional films, 1958–1989, presented as a worn VHS shelf on a warm paper artboard: a featured tape stands in front of the shelf showing its front cover, decade filters jump to the first film of each era, and every tape opens a detail view with an original synopsis and its archive streaming state.
 
 ## Running
 
+No build step, no framework — plain HTML, CSS, and vanilla JavaScript.
+
 ```bash
-npm install
-npm run dev
+python3 -m http.server 8000
+# open http://localhost:8000
 ```
 
-## Technology
+Or deploy the folder as-is to any static host (Vercel config included, `framework: null`).
 
-Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Motion · Lucide
+## Files
+
+- `index.html` — semantic page shell (header/nav/main/footer + detail `<dialog>`)
+- `styles.css` — the full visual system (paper grain, shelf, spines, featured cover, caption, dialog)
+- `app.js` — the film data, original inline-SVG cover artwork, and all interactions
+
+## Interactions
+
+- Click a spine to feature it (click again, or press the circular **Open** button, to inspect)
+- Prev/next arrows step through all twelve films, wrapping at the ends
+- Decade filter jumps to the first film of the decade; the active pill follows the featured film
+- Drag or scroll-wheel to browse the shelf; the featured tape stays centered
+- Keyboard: `←` / `→` step films, `Enter` inspects, `Escape` closes
+- `prefers-reduced-motion` is respected throughout
+
+All artwork is original inline SVG drawn for this page; the only external asset is the Playfair Display webfont.
