@@ -110,6 +110,8 @@
   var nextBtn = document.getElementById("nextBtn");
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
   var indicator = document.querySelector(".decades .indicator");
+  var marketBtns = Array.prototype.slice.call(document.querySelectorAll(".market-btn"));
+  var topbarRight = document.querySelector(".topbar-right .lbl");
   var masks = {
     title: document.getElementById("capTitleMask"),
     sub: document.getElementById("capSubMask"),
@@ -128,6 +130,7 @@
   /* ---------------- state ---------------- */
 
   var W = window.innerWidth, H = 0, ws = 0, d = 0, gap = 0;
+  var market = "us";              /* "us" | "indo" (indo is an empty state) */
   var s = 0, T = 0;               /* scroll position / target (AMZN) */
   var active = -1;
   var isOpen = false, closing = false;
@@ -171,7 +174,7 @@
   }
 
   function coverInner(stock) {
-    var titleCls = stock.name.length > 12 ? "cover-title cover-title-long" : "cover-title";
+    var titleCls = stock.name.length >= 9 ? "cover-title cover-title-long" : "cover-title";
     return '<span class="cover-inner">' +
       '<span class="' + titleCls + '">' + stock.name + "</span>" +
       '<span class="cover-logo">' + logoMarkup(stock, stock.logoFill) + "</span>" +
@@ -209,7 +212,7 @@
 
       el.addEventListener("click", function () {
         if (suppressClick) { suppressClick = false; return; }
-        if (isOpen) return;
+        if (isOpen || market !== "us") return;
         var r = tp.r;
         if (Math.abs(r) < 0.5) openDetail();
         else T = Math.round(T + r);
@@ -307,7 +310,7 @@
   /* ---------------- navigation ---------------- */
 
   function move(n) {
-    if (isOpen) return;
+    if (isOpen || market !== "us") return;
     T = Math.round(T) + n;
   }
 
@@ -317,7 +320,7 @@
 
   tabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
-      if (isOpen) return;
+      if (isOpen || market !== "us") return;
       var sector = tab.getAttribute("data-sector");
       var idx = 0;
       if (sector !== "all") {
@@ -331,10 +334,44 @@
     });
   });
 
+  /* ---------------- market switch ----------------
+     "indo" is an empty state for now (the owner will add IDX
+     stocks later): the stage, arrows and sector nav are parked
+     via body[data-market="indo"] CSS, every shelf input is
+     guarded on market !== "us", and the caption shows a
+     coming-soon card. Switching back restores the US shelf and
+     re-sets the caption to the featured stock instantly. */
+
+  function setMarket(m) {
+    if (m === market) return;
+    market = m;
+    document.body.setAttribute("data-market", m);
+    marketBtns.forEach(function (b) {
+      var on = b.getAttribute("data-market") === m;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (m === "indo") {
+      topbarRight.textContent = "INDO STOCK · IDX";
+      captionLine(masks.title, "Indonesian Stocks", 1, true);
+      captionLine(masks.sub, "INDO · IDX", 1, true);
+      captionLine(masks.year, "COMING SOON", 1, true);
+    } else {
+      topbarRight.textContent = "TOP 10 · U.S. STOCKS";
+      setActive(active, 1, true);
+    }
+  }
+
+  marketBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      setMarket(b.getAttribute("data-market"));
+    });
+  });
+
   /* ---------------- wheel + drag on the shelf ---------------- */
 
   shelf.addEventListener("wheel", function (e) {
-    if (isOpen) return;
+    if (isOpen || market !== "us") return;
     e.preventDefault();
     var delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
     T += delta / (ws + gap) * 0.5;
@@ -343,7 +380,7 @@
   }, { passive: false });
 
   shelf.addEventListener("pointerdown", function (e) {
-    if (isOpen) return;
+    if (isOpen || market !== "us") return;
     dragState = { x: e.clientX, target: T };
     dragging = false;
     try { shelf.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
@@ -498,7 +535,7 @@
   }
 
   function openDetail() {
-    if (isOpen) return;
+    if (isOpen || market !== "us") return;
     isOpen = true;
     T = Math.round(s);
     s = T;
@@ -615,11 +652,13 @@
     }
 
     var nextActive = mod(Math.round(s), N);
-    if (nextActive !== active) setActive(nextActive, Math.sign(T - s) || 1);
+    if (nextActive !== active && market === "us") {
+      setActive(nextActive, Math.sign(T - s) || 1);
+    }
 
     /* mouse tilt */
     var cyShelf = window.innerHeight / 2;
-    var inCover = !isOpen &&
+    var inCover = market === "us" && !isOpen &&
       Math.abs(mx - W / 2) < 0.55 * d &&
       Math.abs(my - cyShelf) < 0.55 * H &&
       Math.abs(T - s) < 0.3;
@@ -656,10 +695,11 @@
       tp.el.tabIndex = Math.abs(r) < 7 ? 0 : -1;
     }
 
-    /* play button */
+    /* play button (parked while the INDO empty state is showing) */
     var p = smooth(clamp(1 - Math.abs(T - s) * 3, 0, 1));
-    playBtn.style.transform = "scale(" + (isOpen ? 0 : p) + ")";
-    playBtn.style.pointerEvents = (isOpen || p < 0.5) ? "none" : "auto";
+    var playOff = isOpen || market !== "us";
+    playBtn.style.transform = "scale(" + (playOff ? 0 : p) + ")";
+    playBtn.style.pointerEvents = (playOff || p < 0.5) ? "none" : "auto";
 
     /* custom cursor */
     var cf = 1 - Math.exp(-16 * dt);

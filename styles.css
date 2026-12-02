@@ -127,6 +127,46 @@ a { color: inherit; }
 .tab:first-of-type { margin-left: 0; }
 .tab[aria-current="true"] { color: #fff; }
 
+/* ---------- market switch ---------- */
+
+.markets {
+  position: fixed;
+  left: 50%;
+  top: calc(50% - var(--H) / 2 - 122px);
+  transform: translateX(-50%);
+  display: flex;
+  z-index: 20;
+}
+.market-btn {
+  height: 23px;
+  padding: 0 11px;
+  margin-left: -1px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color .45s, background-color .45s;
+}
+.market-btn:first-of-type { margin-left: 0; }
+.market-btn.is-active { background: var(--cobalt); color: #fff; }
+.market-btn .flag {
+  flex: none;
+  display: block;
+  border-radius: 1px;
+  outline: 1px solid rgba(20, 20, 20, .18);
+  outline-offset: -1px;
+}
+
+/* INDO market (empty state for now): the shelf, arrows and sector
+   nav are parked. display:none on the stage is deliberate — the
+   frame loop sets per-tape inline visibility, which would override
+   a visibility:hidden inherited from the stage. */
+body[data-market="indo"] .stage { display: none; }
+body[data-market="indo"] .arrow { opacity: .3; pointer-events: none; }
+body[data-market="indo"] .decades { opacity: .35; pointer-events: none; }
+
 /* ---------- shelf / stage / tapes ---------- */
 
 .shelf {
@@ -261,18 +301,26 @@ a { color: inherit; }
   inset: 0;
   display: flex;
   flex-direction: column;
-  padding: calc(var(--u) * 5.5) calc(var(--u) * 7.5);
+  padding: calc(var(--u) * 9) calc(var(--u) * 6.5) calc(var(--u) * 5.5);
 }
 .cover-title {
+  display: block;
+  flex: none;
+  /* Reserve a fixed two-line zone (at the long-name size) so the
+     centred logo never shifts between one- and two-line names,
+     and ascenders always clear the face's top edge. */
+  height: calc(var(--u) * 14);
   font-family: "Newsreader", Georgia, serif;
   font-weight: 400;
-  font-size: calc(var(--u) * 8.2);
-  line-height: 1.04;
+  font-size: calc(var(--u) * 7.2);
+  line-height: 1.15;
   letter-spacing: .005em;
   text-transform: uppercase;
 }
-.cover-title { display: block; }
-.cover-title-long { font-size: calc(var(--u) * 6.9); }
+.cover-title-long {
+  font-size: calc(var(--u) * 6);
+  text-wrap: balance;
+}
 .cover-logo {
   flex: 1;
   min-height: 0;
@@ -620,6 +668,8 @@ a { color: inherit; }
   .logo .latin { font-size: 7.5px; }
   .topbar-right .lbl { font-size: 9px; }
   .decades { top: calc(50% - var(--H) / 2 - 70px); }
+  .markets { top: calc(50% - var(--H) / 2 - 114px); }
+  .market-btn { padding: 0 7px; font-size: 9px; }
   .tab { padding: 0 7px; font-size: 9px; }
   .decades button { padding: 0 5px; font-size: 8.5px; letter-spacing: .04em; }
   .caption { top: calc(50% + var(--H) / 2 + 20px); gap: 5px; }
@@ -656,6 +706,7 @@ a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   .decades .indicator,
+  .market-btn,
   .cursor-ring,
   .cursor-dot,
   .cursor-label { transition: none; }

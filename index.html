@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter+Tight:wght@500;600&family=Noto+Serif+SC:wght@700&family=Noto+Sans+JP:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-market="us">
 
 <header class="topbar">
   <div class="topbar-left">
@@ -24,6 +24,11 @@
     <span class="lbl">TOP 10 &middot; U.S. STOCKS</span>
   </div>
 </header>
+
+<nav class="markets" aria-label="Markets">
+  <button type="button" class="market-btn lbl is-active" data-market="us" aria-pressed="true"><svg class="flag" width="14" height="10" viewBox="0 0 14 10" aria-hidden="true" focusable="false"><rect width="14" height="10" fill="#fff"/><rect width="14" height="0.77" fill="#B22234"/><rect y="1.54" width="14" height="0.77" fill="#B22234"/><rect y="3.08" width="14" height="0.77" fill="#B22234"/><rect y="4.62" width="14" height="0.77" fill="#B22234"/><rect y="6.15" width="14" height="0.77" fill="#B22234"/><rect y="7.69" width="14" height="0.77" fill="#B22234"/><rect y="9.23" width="14" height="0.77" fill="#B22234"/><rect width="6.5" height="5.38" fill="#3C3B6E"/><g fill="#fff"><circle cx="1.1" cy="1.15" r="0.55"/><circle cx="2.7" cy="1.15" r="0.55"/><circle cx="4.3" cy="1.15" r="0.55"/><circle cx="5.9" cy="1.15" r="0.55"/><circle cx="1.1" cy="2.7" r="0.55"/><circle cx="2.7" cy="2.7" r="0.55"/><circle cx="4.3" cy="2.7" r="0.55"/><circle cx="5.9" cy="2.7" r="0.55"/><circle cx="1.1" cy="4.25" r="0.55"/><circle cx="2.7" cy="4.25" r="0.55"/><circle cx="4.3" cy="4.25" r="0.55"/><circle cx="5.9" cy="4.25" r="0.55"/></g></svg>US STOCK</button>
+  <button type="button" class="market-btn lbl" data-market="indo" aria-pressed="false"><svg class="flag" width="14" height="10" viewBox="0 0 14 10" aria-hidden="true" focusable="false"><rect width="14" height="5" fill="#E70011"/><rect y="5" width="14" height="5" fill="#fff"/></svg>INDO STOCK</button>
+</nav>
 
 <nav class="decades" aria-label="Sectors">
   <span class="indicator" aria-hidden="true"></span>
