@@ -210,13 +210,13 @@
   /* ---------------- financial statements ---------------- */
   var EMPHASIS = { grossProfit: 1, operatingIncome: 1, netIncome: 1, totalAssets: 1, totalLiabilities: 1, totalEquity: 1, operatingCashFlow: 1, freeCashFlow: 1 };
   function fmtInt(v) {
-    if (v === null || v === undefined) return "\u2014";
+    if (v === null || v === undefined) return "—";
     var neg = v < 0;
     var s = group(String(Math.abs(Math.round(v))));
     return neg ? "(" + s + ")" : s;
   }
   function fmtEps(v) {
-    if (v === null || v === undefined) return "\u2014";
+    if (v === null || v === undefined) return "—";
     var neg = v < 0;
     var f = Math.abs(v).toFixed(2);
     var d = f.indexOf(".");
@@ -225,25 +225,19 @@
   }
   function fmtCell(row, v, derived) {
     var t = row.key === "epsDiluted" ? fmtEps(v) : fmtInt(v);
-    if (derived && v !== null && v !== undefined) t += "<sup>\u2020</sup>";
+    if (derived && v !== null && v !== undefined) t += "<sup>†</sup>";
     return t;
   }
-  function card(num, title, headers, rows, foot) {
-    var html = '<article class="sheet-card"><header class="sheet-head"><span class="sheet-num lbl">SHEET ' + num + '</span><h3 class="sheet-title">' + title + '</h3></header><table class="sheet-table"><thead><tr><th scope="col"></th>';
-    headers.forEach(function (h) {
-      html += '<th scope="col" class="sheet-year lbl">' + h + "</th>";
-    });
+  function card(num, title, header, rows, foot) {
+    var html = '<article class="sheet-card"><header class="sheet-head"><span class="sheet-num lbl">SHEET ' + num + '</span><h3 class="sheet-title">' + title + '</h3></header><div class="sheet-scroll"><table class="sheet-table"><thead><tr><th scope="col"></th>';
+    html += '<th scope="col" class="sheet-year lbl">' + header + "</th>";
     html += "</tr></thead><tbody>";
     rows.forEach(function (r) {
-      var allNull = r.values.every(function (v) { return v === null || v === undefined; });
-      if (allNull) return;
       html += "<tr" + (EMPHASIS[r.key] ? ' class="sheet-row-em"' : "") + '><td class="sheet-label">' + r.label + "</td>";
-      r.values.forEach(function (v, i) {
-        html += '<td class="sheet-val">' + fmtCell(r, v, r.derived ? r.derived[i] : false) + "</td>";
-      });
+      html += '<td class="sheet-val">' + fmtCell(r, r.value, r.derived) + "</td>";
       html += "</tr>";
     });
-    html += "</tbody></table>" + '<footer class="sheet-note lbl">' + foot + "</footer></article>";
+    html += "</tbody></table></div>" + '<footer class="sheet-note lbl">' + foot + "</footer></article>";
     return html;
   }
   var SECTIONS = [
@@ -254,62 +248,153 @@
   function footFor(isIncome) {
     return D.currency + " MILLIONS" + (isIncome ? " &middot; EPS IN " + D.currency : "");
   }
-  function renderAll() {
-    var html = '<div class="sheets">';
-    SECTIONS.forEach(function (sec) {
-      var rows = D.annual[sec[2]].map(function (r) {
-        return { key: r.key, label: r.label, values: r.values, derived: null };
+
+  /* Period dropdown: one option per quarter that exists in the
+     quarterly dataset, plus the full-year option when annual
+     data exists — years descending, quarters before their FY. */
+  function quarterExists(qy, qi) {
+    return SECTIONS.some(function (sec) {
+      return qy[sec[2]].some(function (r) {
+        return r.values && r.values[qi] !== null && r.values[qi] !== undefined;
       });
-      html += card(sec[0], sec[1], D.annual.fiscalYears, rows, footFor(sec[3]));
     });
-    html += "</div>";
-    document.getElementById("sheets").innerHTML = html;
-    document.getElementById("derivedNote").hidden = true;
   }
-  function annualValue(section, key, idx) {
-    var rows = D.annual[section];
-    for (var i = 0; i < rows.length; i++) {
-      if (rows[i].key === key) return rows[i].values[idx];
+  function buildPeriods() {
+    var seen = {}, years = [];
+    D.annual.fiscalYears.forEach(function (y) {
+      if (!seen[y]) { seen[y] = 1; years.push(y); }
+    });
+    Object.keys(D.quarterly.years).forEach(function (y) {
+      var n = parseInt(y, 10);
+      if (!seen[n]) { seen[n] = 1; years.push(n); }
+    });
+    years.sort(function (a, b) { return b - a; });
+    var list = [];
+    years.forEach(function (y) {
+      var qy = D.quarterly.years[String(y)];
+      if (qy) {
+        for (var qi = 0; qi < 4; qi++) {
+          if (quarterExists(qy, qi)) {
+            list.push({ value: y + "/Q" + (qi + 1), year: y, q: qi, header: "Q" + (qi + 1) + " " + y });
+          }
+        }
+      }
+      if (D.annual.fiscalYears.indexOf(y) >= 0) {
+        list.push({ value: y + "/FY" + y, year: y, q: -1, header: "FY" + y });
+      }
+    });
+    return list;
+  }
+  function periodValue(secKey, rowKey, p) {
+    var rows, i, row;
+    if (p.q < 0) {
+      rows = D.annual[secKey];
+      var ai = D.annual.fiscalYears.indexOf(p.year);
+      for (i = 0; i < rows.length; i++) {
+        if (rows[i].key === rowKey) return { value: rows[i].values[ai], derived: false };
+      }
+      return { value: null, derived: false };
     }
-    return null;
+    var qy = D.quarterly.years[String(p.year)];
+    if (!qy) return { value: null, derived: false };
+    rows = qy[secKey];
+    for (i = 0; i < rows.length; i++) {
+      if (rows[i].key === rowKey) {
+        row = rows[i];
+        return { value: row.values[p.q], derived: !!(row.derived && row.derived[p.q]) };
+      }
+    }
+    return { value: null, derived: false };
   }
-  function renderYear(year) {
-    var q = D.quarterly.years[String(year)];
-    var ai = D.annual.fiscalYears.indexOf(year);
-    var headers = ["Q1", "Q2", "Q3", "Q4", "FY"];
+  var PERIODS = buildPeriods();
+  function rowVisible(secKey, rowKey) {
+    for (var i = 0; i < PERIODS.length; i++) {
+      var pv = periodValue(secKey, rowKey, PERIODS[i]);
+      if (pv.value !== null && pv.value !== undefined) return true;
+    }
+    return false;
+  }
+  function renderPeriod(p) {
+    var anyDerived = false;
     var html = '<div class="sheets">';
     SECTIONS.forEach(function (sec) {
-      var rows = q[sec[2]].map(function (r) {
-        var vals = r.values.slice(0, 4);
-        while (vals.length < 4) vals.push(null);
-        vals.push(ai >= 0 ? annualValue(sec[2], r.key, ai) : null);
-        var der = (r.derived || [false, false, false, false]).slice(0, 4);
-        while (der.length < 4) der.push(false);
-        der.push(false);
-        return { key: r.key, label: r.label, values: vals, derived: der };
+      var rows = [];
+      D.annual[sec[2]].forEach(function (r) {
+        if (!rowVisible(sec[2], r.key)) return;
+        var pv = periodValue(sec[2], r.key, p);
+        if (pv.derived && pv.value !== null && pv.value !== undefined) anyDerived = true;
+        rows.push({ key: r.key, label: r.label, value: pv.value, derived: pv.derived });
       });
-      html += card(sec[0], sec[1], headers, rows, footFor(sec[3]));
+      html += card(sec[0], sec[1], p.header, rows, footFor(sec[3]));
     });
     html += "</div>";
     document.getElementById("sheets").innerHTML = html;
-    document.getElementById("derivedNote").hidden = !D.hasDerived;
+    document.getElementById("derivedNote").hidden = !anyDerived;
   }
-  var filter = document.getElementById("yearFilter");
-  filter.addEventListener("click", function (e) {
-    var btn = e.target && e.target.closest ? e.target.closest(".pill") : null;
-    if (!btn) return;
-    Array.prototype.forEach.call(filter.querySelectorAll(".pill"), function (b) {
-      b.classList.toggle("is-active", b === btn);
-    });
-    var y = btn.getAttribute("data-year");
-    if (y === "all") renderAll(); else renderYear(parseInt(y, 10));
+  var periodSelect = document.getElementById("periodSelect");
+  PERIODS.forEach(function (p) {
+    var opt = document.createElement("option");
+    opt.value = p.value;
+    opt.textContent = p.value;
+    periodSelect.appendChild(opt);
   });
+  function periodByValue(v) {
+    for (var i = 0; i < PERIODS.length; i++) {
+      if (PERIODS[i].value === v) return PERIODS[i];
+    }
+    return PERIODS[0];
+  }
+  var defaultPeriod = PERIODS[0];
+  var latestFy = Math.max.apply(null, D.annual.fiscalYears);
+  PERIODS.forEach(function (p) {
+    if (p.q < 0 && p.year === latestFy) defaultPeriod = p;
+  });
+  periodSelect.value = defaultPeriod.value;
+  periodSelect.addEventListener("change", function () {
+    renderPeriod(periodByValue(periodSelect.value));
+  });
+
+  /* ---------------- book-open entrance ----------------
+     Arriving via the shelf's poster / FULL ARCHIVE click sets
+     sessionStorage "bl-open" to this page's slug: replay the
+     swing here — a paper cover panel hinged on its left edge
+     opens over the page, then is removed from the DOM. */
+  (function bookOpen() {
+    var flag = null;
+    try {
+      flag = window.sessionStorage.getItem("bl-open");
+      if (flag) window.sessionStorage.removeItem("bl-open");
+    } catch (e) { /* storage unavailable */ }
+    if (!flag || flag !== D.slug) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var wrap = document.createElement("div");
+    wrap.className = "book-open-wrap";
+    wrap.setAttribute("aria-hidden", "true");
+    wrap.innerHTML = '<div class="book-cover"><div class="book-cover-name">' + D.name +
+      '</div><div class="book-cover-logo">' + D.coverLogo + "</div></div>";
+    document.body.appendChild(wrap);
+    var cover = wrap.firstChild;
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+    }
+    wrap.addEventListener("pointerdown", finish);
+    var anim = cover.animate([
+      { transform: "rotateY(0deg)", opacity: "1" },
+      { transform: "rotateY(-88deg)", opacity: "0.92", offset: 0.7 },
+      { transform: "rotateY(-100deg)", opacity: "0" }
+    ], { duration: 900, delay: 150, easing: "cubic-bezier(.76,0,.18,1)", fill: "both" });
+    anim.onfinish = finish;
+    window.setTimeout(finish, 1800);
+  })();
 
   /* ---------------- initial render (baked) ---------------- */
   renderCharts();
   renderStats();
   renderPerformance();
-  renderAll();
+  renderPeriod(defaultPeriod);
 
   /* ---------------- live refresh ---------------- */
   if (window.fetch) {

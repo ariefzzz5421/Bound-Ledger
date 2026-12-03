@@ -221,7 +221,65 @@ a { color: inherit; }
   margin-bottom: 16px;
 }
 .statements-period { text-align: right; }
-.year-filter { display: flex; flex-wrap: wrap; margin-bottom: 18px; }
+.period-control { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.period-select {
+  font-family: "Inter Tight", "Noto Sans JP", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  min-height: 34px;
+  padding: 0 34px 0 12px;
+  background-color: var(--sheet);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23141414' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  color: var(--ink);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.sheet-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* book-open entrance (panel injected by chart.js) */
+.book-open-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  perspective: 1600px;
+}
+.book-cover {
+  position: absolute;
+  inset: 0;
+  background: var(--sheet);
+  color: var(--ink);
+  transform-origin: left center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 30px 0 60px -30px rgba(20, 16, 10, .45);
+  will-change: transform, opacity;
+}
+.book-cover-name {
+  margin-top: 11vh;
+  padding: 0 24px;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(30px, 6vw, 54px);
+  line-height: 1.05;
+  letter-spacing: -.01em;
+  text-align: center;
+}
+.book-cover-logo {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 8vh;
+}
+.book-cover-logo svg { display: block; width: 132px; height: 132px; }
+.book-cover-logo img { display: block; height: 84px; width: auto; }
+.book-cover-logo .page-logo-brk { font-size: 96px; }
 .sheets {
   display: grid;
   grid-template-columns: 1fr;
@@ -293,5 +351,17 @@ a { color: inherit; }
   .statements-head { flex-wrap: wrap; margin-bottom: 14px; }
   .statements-period { white-space: normal; text-align: left; }
   .sheet-label, .sheet-val { font-size: 12px; }
+  .period-control { flex-direction: column; align-items: stretch; gap: 8px; }
+  .period-select { width: 100%; }
+  .sheet-scroll {
+    scrollbar-width: thin;
+    -webkit-mask-image: linear-gradient(to right, #000 93%, transparent);
+    mask-image: linear-gradient(to right, #000 93%, transparent);
+  }
+  .sheet-scroll .sheet-table { min-width: 520px; }
+  .sheet-scroll .perf-table { min-width: 560px; }
+  .book-cover-logo svg { width: 104px; height: 104px; }
+  .book-cover-logo img { height: 64px; }
+  .book-cover-logo .page-logo-brk { font-size: 76px; }
   .page-foot { padding: 18px 22px 26px; }
 }
