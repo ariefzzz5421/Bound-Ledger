@@ -249,7 +249,7 @@ a { color: inherit; }
   padding: 18px;
   min-width: 0;
 }
-.chart-card { margin-top: 34px; }
+.chart-card { margin-top: 34px; margin-inline: -32px; }
 .chart-head {
   display: flex;
   justify-content: space-between;
@@ -277,8 +277,15 @@ a { color: inherit; }
 }
 .pill:first-child { margin-left: 0; }
 .pill.is-active { background: var(--cobalt); color: #fff; }
-.chart-wrap { margin-top: 14px; }
+.chart-wrap { margin-top: 14px; touch-action: none; cursor: grab; }
+.chart-wrap:active { cursor: grabbing; }
 .chart-wrap svg { display: block; width: 100%; height: auto; }
+.inspect-line { stroke: var(--ink); stroke-opacity: .35; stroke-width: 1; }
+.unit-note { font-size: 10px; font-weight: 400; color: var(--muted); letter-spacing: .01em; white-space: nowrap; }
+@media (min-width: 768px) {
+  .stat-pe { grid-column: 3; }
+  .stat-pbv { grid-column: 4; }
+}
 .grid-line { stroke: rgba(20, 20, 20, .14); stroke-width: 1; }
 .axis-label {
   font-family: "Inter Tight", sans-serif;
@@ -472,6 +479,7 @@ a { color: inherit; }
 @media (max-width: 767px) {
   .page-top { height: 64px; padding: 0 16px; }
   .page-main { padding: 8px 22px 56px; }
+  .chart-card { margin-inline: -10px; }
   .page-head { gap: 14px; }
   .page-logo { height: 36px; }
   .page-logo svg { height: 36px; width: 36px; }
@@ -555,17 +563,26 @@ const CHART_JS = `/* ===========================================================
   function pctClass(v) { return v > 0 ? "pos" : v < 0 ? "neg" : ""; }
 
   /* ---------------- chart geometry (ported renderer) ---------------- */
-  function chartSVG(series, fmtTick, fmtLast) {
-    var W = 1000, H = 360, PL = 68, PR = 16, PT = 22, PB = 32;
-    var iw = W - PL - PR, ih = H - PT - PB;
-    var min = Infinity, max = -Infinity, minI = 0, maxI = 0;
-    series.forEach(function (p, i) {
-      if (p[1] < min) { min = p[1]; minI = i; }
-      if (p[1] > max) { max = p[1]; maxI = i; }
-    });
+  /* Chart geometry: viewBox 1000x440. The render window (view.a..view.b)
+     selects which points are drawn; at the full window the output is
+     identical to the original full-series chart. */
+  var CW = 1000, CH = 440, CPL = 68, CPR = 16, CPT = 22, CPB = 32;
+  function chartScale(series, a, b) {
+    var min = Infinity, max = -Infinity, minI = a, maxI = a;
+    for (var i = a; i <= b; i++) {
+      if (series[i][1] < min) { min = series[i][1]; minI = i; }
+      if (series[i][1] > max) { max = series[i][1]; maxI = i; }
+    }
     var pad = (max - min) * 0.06 || 1;
-    var lo = min - pad, hi = max + pad;
-    var X = function (i) { return PL + (iw * i) / (series.length - 1); };
+    return { min: min, max: max, minI: minI, maxI: maxI, lo: min - pad, hi: max + pad };
+  }
+  function chartSVG(series, fmtTick, fmtLast, view) {
+    var W = CW, H = CH, PL = CPL, PR = CPR, PT = CPT, PB = CPB;
+    var iw = W - PL - PR, ih = H - PT - PB;
+    var a = view ? view.a : 0, b = view ? view.b : series.length - 1;
+    var sc = chartScale(series, a, b);
+    var min = sc.min, max = sc.max, minI = sc.minI, maxI = sc.maxI, lo = sc.lo, hi = sc.hi;
+    var X = function (i) { return PL + (iw * (i - a)) / Math.max(1, b - a); };
     var Y = function (v) { return PT + ih * (1 - (v - lo) / (hi - lo)); };
     var f1 = function (n) { return Math.round(n * 10) / 10; };
 
@@ -577,19 +594,19 @@ const CHART_JS = `/* ===========================================================
       out += '<text class="axis-label" x="' + (PL - 8) + '" y="' + f1(y + 3) + '" text-anchor="end">' + fmtTick(v) + "</text>";
     }
     var lastYear = null;
-    series.forEach(function (p, i) {
-      var yr = p[0].slice(0, 4);
+    for (var yi = a; yi <= b; yi++) {
+      var yr = series[yi][0].slice(0, 4);
       if (yr !== lastYear) {
         lastYear = yr;
-        out += '<text class="axis-label" x="' + f1(X(i)) + '" y="' + (H - 10) + '">' + yr + "</text>";
+        out += '<text class="axis-label" x="' + f1(X(yi)) + '" y="' + (H - 10) + '">' + yr + "</text>";
       }
-    });
+    }
     var line = "";
-    series.forEach(function (p, i) {
-      line += (i === 0 ? "M" : "L") + f1(X(i)) + " " + f1(Y(p[1])) + " ";
-    });
-    var area = line + "L" + f1(X(series.length - 1)) + " " + f1(PT + ih) +
-      " L" + f1(X(0)) + " " + f1(PT + ih) + " Z";
+    for (var li = a; li <= b; li++) {
+      line += (li === a ? "M" : "L") + f1(X(li)) + " " + f1(Y(series[li][1])) + " ";
+    }
+    var area = line + "L" + f1(X(b)) + " " + f1(PT + ih) +
+      " L" + f1(X(a)) + " " + f1(PT + ih) + " Z";
     out += '<path d="' + area + '" fill="' + D.color + '" opacity="0.12"/>';
     out += '<path d="' + line + '" fill="none" stroke="' + D.color + '" stroke-width="2" stroke-linejoin="round"/>';
     var mm = function (i, val, above) {
@@ -599,10 +616,13 @@ const CHART_JS = `/* ===========================================================
     };
     out += mm(maxI, max, true);
     out += mm(minI, min, false);
-    var lx = X(series.length - 1), ly = Y(series[series.length - 1][1]);
+    var lx = X(b), ly = Y(series[b][1]);
     out += '<circle cx="' + f1(lx) + '" cy="' + f1(ly) + '" r="4" fill="' + D.color + '"/>';
-    out += '<text class="last-label" x="' + f1(lx - 10) + '" y="' + f1(ly + 4) + '" text-anchor="end">' +
-      fmtLast(series[series.length - 1][1]) + "</text>";
+    if (b === series.length - 1) {
+      out += '<text class="last-label" x="' + f1(lx - 10) + '" y="' + f1(ly + 4) + '" text-anchor="end">' +
+        fmtLast(series[b][1]) + "</text>";
+    }
+    out += '<g class="inspect" opacity="0"><line class="inspect-line" x1="0" y1="' + PT + '" x2="0" y2="' + (H - PB) + '"/><circle class="inspect-dot" r="4.5" fill="#fff" stroke="' + D.color + '" stroke-width="2"/></g>';
     out += "</svg>";
     return out;
   }
@@ -630,17 +650,137 @@ const CHART_JS = `/* ===========================================================
     document.getElementById("chartLabel").textContent =
       isPrice ? "LATEST CLOSE" : "MARKET CAP";
   }
-  function renderCharts() {
-    priceEl.innerHTML = chartSVG(state.weekly, fmtPriceTick, fmtClose);
-    capEl.innerHTML = chartSVG(capSeries(), fmtCapTick, function () {
-      return fmtCap(state.latestClose * D.shares);
+  /* Interactive chart controller: drag to pan across the whole
+     history, wheel / pinch to zoom, hover or touch to inspect the
+     nearest point (the headline value becomes that point's value and
+     date), double-click resets to the full view. Listeners live on
+     the container, so re-rendering the SVG never detaches them. */
+  function makeChart(el, getSeries, fmtTick, fmtVal, fmtLast) {
+    var view = { a: 0, b: getSeries().length - 1 };
+    var drag = null;
+    var pointers = {};
+    var pinch = null;
+    function len() { return getSeries().length; }
+    function draw() { el.innerHTML = chartSVG(getSeries(), fmtTick, fmtLast, view); }
+    function reset() { view = { a: 0, b: len() - 1 }; draw(); }
+    function idxAt(clientX) {
+      var r = el.getBoundingClientRect();
+      var sx = (clientX - r.left) * (CW / r.width);
+      var i = view.a + Math.round(((sx - CPL) / (CW - CPL - CPR)) * (view.b - view.a));
+      return Math.max(view.a, Math.min(view.b, i));
+    }
+    function inspect(i) {
+      var svg = el.querySelector("svg");
+      if (!svg) return;
+      var series = getSeries();
+      var sc = chartScale(series, view.a, view.b);
+      var X = CPL + ((CW - CPL - CPR) * (i - view.a)) / Math.max(1, view.b - view.a);
+      var Y = CPT + (CH - CPT - CPB) * (1 - (series[i][1] - sc.lo) / (sc.hi - sc.lo));
+      var g = svg.querySelector(".inspect");
+      if (!g) return;
+      var line = g.querySelector(".inspect-line");
+      var dot = g.querySelector(".inspect-dot");
+      line.setAttribute("x1", X); line.setAttribute("x2", X);
+      dot.setAttribute("cx", X); dot.setAttribute("cy", Y);
+      g.setAttribute("opacity", "1");
+      document.getElementById("chartValue").textContent = fmtVal(series[i][1]);
+      document.getElementById("chartLabel").textContent = humanDate(series[i][0]);
+    }
+    function endInspect() {
+      var g = el.querySelector(".inspect");
+      if (g) g.setAttribute("opacity", "0");
+      renderHeadline();
+    }
+    function setWindow(a, span) {
+      var n = len();
+      span = Math.max(11, Math.min(n - 1, span));
+      a = Math.max(0, Math.min(n - 1 - span, a));
+      view = { a: a, b: a + span };
+    }
+    function zoomAt(clientX, factor) {
+      var i = idxAt(clientX);
+      var span = view.b - view.a;
+      var newSpan = Math.round(span * factor);
+      var frac = span === 0 ? 0.5 : (i - view.a) / span;
+      setWindow(Math.round(i - frac * newSpan), newSpan);
+      draw();
+    }
+    el.addEventListener("pointerdown", function (e) {
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var pts = Object.keys(pointers).map(function (k) { return pointers[k]; });
+      if (pts.length === 2) {
+        pinch = { d: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y), mid: (pts[0].x + pts[1].x) / 2, a: view.a, span: view.b - view.a };
+        drag = null;
+      } else {
+        drag = { x: e.clientX, a: view.a, span: view.b - view.a };
+      }
+      if (el.setPointerCapture) { try { el.setPointerCapture(e.pointerId); } catch (err) { /* noop */ } }
+      inspect(idxAt(e.clientX));
     });
+    el.addEventListener("pointermove", function (e) {
+      if (pointers[e.pointerId]) pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var pts = Object.keys(pointers).map(function (k) { return pointers[k]; });
+      if (pinch && pts.length === 2) {
+        var d2 = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        if (pinch.d > 0 && d2 > 0) {
+          var i = idxAt(pinch.mid);
+          var newSpan = Math.round(pinch.span * (pinch.d / d2));
+          var frac = pinch.span === 0 ? 0.5 : (i - pinch.a) / pinch.span;
+          setWindow(Math.round(i - frac * newSpan), newSpan);
+          draw();
+          inspect(idxAt((pts[0].x + pts[1].x) / 2));
+        }
+        return;
+      }
+      if (drag) {
+        var r = el.getBoundingClientRect();
+        var di = Math.round(((drag.x - e.clientX) * (CW / r.width) / (CW - CPL - CPR)) * drag.span);
+        if (di !== 0) { setWindow(drag.a + di, drag.span); draw(); }
+        inspect(idxAt(e.clientX));
+      } else if (e.pointerType === "mouse") {
+        inspect(idxAt(e.clientX));
+      }
+    });
+    function release(e) {
+      delete pointers[e.pointerId];
+      if (Object.keys(pointers).length < 2) pinch = null;
+      if (Object.keys(pointers).length === 0) { drag = null; endInspect(); }
+    }
+    el.addEventListener("pointerup", release);
+    el.addEventListener("pointercancel", release);
+    el.addEventListener("pointerleave", function (e) {
+      if (!drag && e.pointerType === "mouse") endInspect();
+    });
+    el.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      zoomAt(e.clientX, e.deltaY > 0 ? 1.25 : 0.8);
+      inspect(idxAt(e.clientX));
+    }, { passive: false });
+    el.addEventListener("dblclick", function () { reset(); endInspect(); });
+    return { draw: draw, reset: reset };
+  }
+  var priceChart = makeChart(priceEl, function () { return state.weekly; }, fmtPriceTick, fmtClose, fmtClose);
+  var capChart = makeChart(capEl, capSeries, fmtCapTick,
+    function (v) { return fmtCap(v); },
+    function () { return fmtCap(state.latestClose * D.shares); });
+  function renderCharts() {
+    priceChart.reset();
+    capChart.reset();
     renderHeadline();
+  }
+  function fmtRatio(price, perShare) {
+    if (perShare === null || perShare === undefined || !isFinite(perShare) || perShare <= 0) return "—";
+    var v = price / perShare;
+    if (!isFinite(v)) return "—";
+    return (Math.round(v * 100) / 100).toFixed(2) + "×";
   }
   function renderStats() {
     document.getElementById("statClose").textContent = fmtClose(state.latestClose);
     document.getElementById("statCloseDate").textContent = humanDate(state.latestDate);
     document.getElementById("statCap").textContent = fmtCap(state.latestClose * D.shares);
+    document.getElementById("statPE").textContent = fmtRatio(state.latestClose, D.eps);
+    document.getElementById("statPBV").textContent =
+      fmtRatio(state.latestClose, D.equity ? (D.equity * 1e6) / D.shares : null);
   }
 
   /* ---------------- performance ---------------- */
@@ -730,9 +870,26 @@ const CHART_JS = `/* ===========================================================
     var s = group(f.slice(0, d)) + f.slice(d);
     return neg ? "(" + s + ")" : s;
   }
+  /* Small parenthetical scale next to a millions value so magnitude
+     reads at a glance: 716,924 ($716.92B) · 107,985,614 (Rp107.99T) ·
+     180 ($0.18B). EPS rows are per-share and never get one. */
+  function trimScaled(x) {
+    var s = x.toFixed(2);
+    if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\\.$/, "");
+    return s;
+  }
+  function fmtScale(v) {
+    var sym = D.currency === "IDR" ? "Rp" : "$";
+    var a = Math.abs(v);
+    var body = a >= 1e6 ? trimScaled(a / 1e6) + "T" : trimScaled(a / 1e3) + "B";
+    return "(" + (v < 0 ? "-" : "") + sym + body + ")";
+  }
   function fmtCell(row, v, derived) {
     var t = row.key === "epsDiluted" ? fmtEps(v) : fmtInt(v);
     if (derived && v !== null && v !== undefined) t += "<sup>†</sup>";
+    if (row.key !== "epsDiluted" && v !== null && v !== undefined) {
+      t += ' <span class="unit-note">' + fmtScale(v) + "</span>";
+    }
     return t;
   }
   function card(num, title, header, rows, foot) {
@@ -940,6 +1097,27 @@ function buildPage(st, rank, mkt, annual, quarterly) {
       yr[sec].some((r) => (r.derived || []).some(Boolean)))) : false;
 
   const yr0 = (mkt.performance.yearlyReturns || [])[0] || {};
+
+  /* PE / PBV inputs: latest fiscal-year diluted EPS and total equity
+     (millions of the reporting currency). Only meaningful when the
+     reporting currency equals the listing currency — BYAN reports in
+     USD but trades in IDR, so its ratios stay null (shown as —)
+     rather than mixing currencies. Missing source values (e.g.
+     BRK.B has no EDGAR EPS tag) likewise stay null. */
+  const priceCur = id ? "IDR" : "USD";
+  const lastIdx = annual.periodEnds.length - 1;
+  const rowLast = (rows, key) => {
+    const r = (rows || []).find((x) => x.key === key);
+    return r && r.values && r.values[lastIdx] !== undefined ? r.values[lastIdx] : null;
+  };
+  const peEps = cur === priceCur ? rowLast(annual.income, "epsDiluted") : null;
+  const peEquity = cur === priceCur ? rowLast(annual.balance, "totalEquity") : null;
+  const peBaked = peEps !== null && peEps > 0 ? mkt.latestClose / peEps : null;
+  const pbvBaked = peEquity !== null && peEquity > 0
+    ? mkt.latestClose / ((peEquity * 1e6) / mkt.sharesOutstanding) : null;
+  const fmtRatioBaked = (v) =>
+    (v === null || !isFinite(v)) ? "—" : (Math.round(v * 100) / 100).toFixed(2) + "×";
+
   const pageData = {
     ticker: st.ticker,
     slug: slugOf(st),
@@ -957,13 +1135,13 @@ function buildPage(st, rank, mkt, annual, quarterly) {
     bakedDate: mkt.latestDate,
     annual: annual,
     quarterly: quarterly,
+    eps: peEps,
+    equity: peEquity,
     currency: cur,
     hasDerived: hasDerived
   };
   const dataJson = JSON.stringify(pageData).replace(/<\//g, "<\\/");
 
-  const chartNote = "WEEKLY CLOSES &middot; SINCE 2020 &middot; SOURCE: YAHOO FINANCE &middot; MARKET CAP = PRICE &times; LATEST REPORTED SHARES OUTSTANDING" +
-    (id ? "" : " (EDGAR)");
   const credit = id ? "Source: IDX company filings" : "Source: SEC EDGAR (Form 10-K / 10-Q)";
   const byanNote = st.cur === "USD"
     ? '\n    <span class="stat-note lbl muted">Financial statements reported in US dollars (company\'s reporting currency); share price and market cap in IDR.</span>'
@@ -1004,11 +1182,13 @@ ${FONTS_LINK}
     <div class="stat"><span class="lbl muted">MARKET CAP</span><span class="stat-val" id="statCap">${fmtMcap(st)}</span><span class="stat-sub lbl muted">PRICE &times; SHARES</span></div>
     <div class="stat"><span class="lbl muted">REVENUE</span><span class="stat-val">${fmtMoneyB(st, st.rev)}</span><span class="stat-sub lbl muted">LATEST FISCAL YEAR</span></div>
     <div class="stat"><span class="lbl muted">EARNINGS</span><span class="stat-val">${fmtMoneyB(st, st.ni)}</span><span class="stat-sub lbl muted">NET INCOME</span></div>
+    <div class="stat stat-pe"><span class="lbl muted">PE RATIO</span><span class="stat-val" id="statPE">${fmtRatioBaked(peBaked)}</span><span class="stat-sub lbl muted">PRICE / DILUTED EPS</span></div>
+    <div class="stat stat-pbv"><span class="lbl muted">PBV</span><span class="stat-val" id="statPBV">${fmtRatioBaked(pbvBaked)}</span><span class="stat-sub lbl muted">PRICE / BOOK VALUE</span></div>
   </section>${byanNote}
 
   <section class="chart-card" aria-label="Price and market cap chart">
     <div class="chart-head">
-      <div><span class="lbl muted" id="chartLabel">LATEST CLOSE</span><span class="chart-value" id="chartValue">${fmtClose(st, mkt.latestClose)}</span></div>
+      <div><span class="lbl muted" id="chartLabel">LATEST CLOSE</span><span class="chart-value" id="chartValue">${fmtClose(st, mkt.latestClose)}</span><span class="live-tag lbl" id="liveTag" hidden>&#9679; LIVE</span></div>
       <div class="chart-toggle" role="group" aria-label="Chart metric">
         <button type="button" class="pill lbl is-active" data-chart="price">PRICE</button>
         <button type="button" class="pill lbl" data-chart="cap">MARKET CAP</button>
@@ -1016,7 +1196,6 @@ ${FONTS_LINK}
     </div>
     <div class="chart-wrap" id="chartPrice"></div>
     <div class="chart-wrap" id="chartCap" hidden></div>
-    <span class="chart-note lbl muted">${chartNote}<span class="live-tag" id="liveTag" hidden>&#9679; LIVE</span></span>
   </section>
 
   <section class="perf" aria-label="Performance">
