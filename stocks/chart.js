@@ -11,6 +11,26 @@
   "use strict";
   var D = JSON.parse(document.getElementById("stock-data").textContent);
 
+  /* US pages embed quarterly statements in compact form (row metadata
+     once + per-year [values, derived] pairs); expand to the full shape
+     before anything reads D.quarterly. ID pages embed the full shape
+     already and pass through untouched. */
+  if (D.quarterly && D.quarterly.rows) {
+    var qYears = {};
+    Object.keys(D.quarterly.years).forEach(function (y) {
+      var srcY = D.quarterly.years[y];
+      var outY = {};
+      ["income", "balance", "cashflow"].forEach(function (sec) {
+        outY[sec] = D.quarterly.rows[sec].map(function (m, i) {
+          var pair = srcY[sec][i];
+          return { key: m.key, label: m.label, concept: m.concept, values: pair[0], derived: pair[1] };
+        });
+      });
+      qYears[y] = outY;
+    });
+    D.quarterly = { years: qYears };
+  }
+
   /* ---------------- formatting ---------------- */
   function group(s) { return String(s).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
   var MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN",
