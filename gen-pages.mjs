@@ -196,7 +196,7 @@ a { color: inherit; }
 }
 .page-logo { flex: none; display: flex; align-items: center; height: 44px; }
 .page-logo svg { display: block; height: 44px; width: 44px; }
-.page-logo img { display: block; height: 40px; width: auto; }
+.page-logo img { display: block; height: 40px; width: auto; max-width: 132px; }
 .page-logo-brk {
   font-family: "Newsreader", Georgia, serif;
   font-size: 36px;
@@ -415,7 +415,7 @@ a { color: inherit; }
   padding-bottom: 8vh;
 }
 .book-cover-logo svg { display: block; width: 132px; height: 132px; }
-.book-cover-logo img { display: block; height: 84px; width: auto; }
+.book-cover-logo img { display: block; height: 84px; width: auto; max-width: 78%; }
 .book-cover-logo .page-logo-brk { font-size: 96px; }
 .sheets {
   display: grid;
