@@ -1,1 +1,75 @@
-{"cleanUrls":true,"framework":null,"functions":{"api/chart.js":{"maxDuration":30}},"rewrites":[{"destination":"/stocks/:slug.html","source":"/:slug(amzn|wmt|aapl|googl|brkb|msft|nvda|meta|jpm|tsla|bmri|bbri|bbca|byan|tlkm|asii)"}]}
+{
+  "cleanUrls": true,
+  "framework": null,
+  "functions": {
+    "api/chart.js": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/amzn",
+      "destination": "/stocks/amzn"
+    },
+    {
+      "source": "/wmt",
+      "destination": "/stocks/wmt"
+    },
+    {
+      "source": "/aapl",
+      "destination": "/stocks/aapl"
+    },
+    {
+      "source": "/googl",
+      "destination": "/stocks/googl"
+    },
+    {
+      "source": "/brkb",
+      "destination": "/stocks/brkb"
+    },
+    {
+      "source": "/msft",
+      "destination": "/stocks/msft"
+    },
+    {
+      "source": "/nvda",
+      "destination": "/stocks/nvda"
+    },
+    {
+      "source": "/meta",
+      "destination": "/stocks/meta"
+    },
+    {
+      "source": "/jpm",
+      "destination": "/stocks/jpm"
+    },
+    {
+      "source": "/tsla",
+      "destination": "/stocks/tsla"
+    },
+    {
+      "source": "/bmri",
+      "destination": "/stocks/bmri"
+    },
+    {
+      "source": "/bbri",
+      "destination": "/stocks/bbri"
+    },
+    {
+      "source": "/bbca",
+      "destination": "/stocks/bbca"
+    },
+    {
+      "source": "/byan",
+      "destination": "/stocks/byan"
+    },
+    {
+      "source": "/tlkm",
+      "destination": "/stocks/tlkm"
+    },
+    {
+      "source": "/asii",
+      "destination": "/stocks/asii"
+    }
+  ]
+}
