@@ -251,6 +251,13 @@ a { color: inherit; }
   padding-top: calc(var(--H) * .035);
 }
 .spine-logo svg { display: block; width: 58%; height: auto; }
+.spine-logo img {
+  display: block;
+  width: 82%;
+  height: auto;
+  max-height: 100%;
+  filter: brightness(0) invert(1);
+}
 .spine-title {
   flex: 1;
   display: flex;

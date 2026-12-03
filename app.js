@@ -4,7 +4,7 @@
    of "filing" tapes (stocks × 3 loops). Each tape is a 3D box
    whose spine face morphs into its cover face as it nears the
    centre. The market switch swaps the active dataset (10 U.S.
-   stocks / 3 Indonesian banks) and rebuilds the shelf.
+   stocks / 6 Indonesian stocks) and rebuilds the shelf.
    ============================================================ */
 (function () {
   "use strict";
@@ -18,8 +18,9 @@
   /* ---------------- official brand logos (Simple Icons) ----------------
      Inline SVG paths, viewBox 0 0 24 24. Microsoft is drawn as
      its four squares; Berkshire Hathaway as a serif monogram,
-     matching its real wordmark. Indonesian banks use their
-     official wordmark PNGs (window.LOGOS_ID, logos-id.js). */
+     matching its real wordmark. Indonesian stocks with a genuine
+     wordmark use it (window.LOGOS_ID, logos-id.js); Bayan
+     Resources, which has none, uses a serif "B" monogram. */
 
   var LOGOS = {
     amazon: "M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.12.48-.256.19-.6.41-1.006.654-1.244.743-2.64 1.316-4.185 1.726a17.617 17.617 0 01-10.951-.577 17.88 17.88 0 01-5.43-3.35c-.1-.074-.151-.15-.151-.22 0-.047.021-.09.051-.13zm6.565-6.218c0-1.005.247-1.863.743-2.577.495-.71 1.17-1.25 2.04-1.615.796-.335 1.756-.575 2.912-.72.39-.046 1.033-.103 1.92-.174v-.37c0-.93-.105-1.558-.3-1.875-.302-.43-.78-.65-1.44-.65h-.182c-.48.046-.896.196-1.246.46-.35.27-.575.63-.675 1.096-.06.3-.206.465-.435.51l-2.52-.315c-.248-.06-.372-.18-.372-.39 0-.046.007-.09.022-.15.247-1.29.855-2.25 1.82-2.88.976-.616 2.1-.975 3.39-1.05h.54c1.65 0 2.957.434 3.888 1.29.135.15.27.3.405.48.12.165.224.314.283.45.075.134.15.33.195.57.06.254.105.42.135.51.03.104.062.3.076.615.01.313.02.493.02.553v5.28c0 .376.06.72.165 1.036.105.313.21.54.315.674l.51.674c.09.136.136.256.136.36 0 .12-.06.226-.18.314-1.2 1.05-1.86 1.62-1.963 1.71-.165.135-.375.15-.63.045a6.062 6.062 0 01-.526-.496l-.31-.347a9.391 9.391 0 01-.317-.42l-.3-.435c-.81.886-1.603 1.44-2.4 1.665-.494.15-1.093.227-1.83.227-1.11 0-2.04-.343-2.76-1.034-.72-.69-1.08-1.665-1.08-2.94l-.05-.076zm3.753-.438c0 .566.14 1.02.425 1.364.285.34.675.512 1.155.512.045 0 .106-.007.195-.02.09-.016.134-.023.166-.023.614-.16 1.08-.553 1.424-1.178.165-.28.285-.58.36-.91.09-.32.12-.59.135-.8.015-.195.015-.54.015-1.005v-.54c-.84 0-1.484.06-1.92.18-1.275.36-1.92 1.17-1.92 2.43l-.035-.02zm9.162 7.027c.03-.06.075-.11.132-.17.362-.243.714-.41 1.05-.5a8.094 8.094 0 011.612-.24c.14-.012.28 0 .41.03.65.06 1.05.168 1.172.33.063.09.099.228.099.39v.15c0 .51-.149 1.11-.424 1.8-.278.69-.664 1.248-1.156 1.68-.073.06-.14.09-.197.09-.03 0-.06 0-.09-.012-.09-.044-.107-.12-.064-.24.54-1.26.806-2.143.806-2.64 0-.15-.03-.27-.087-.344-.145-.166-.55-.257-1.224-.257-.243 0-.533.016-.87.046-.363.045-.7.09-1 .135-.09 0-.148-.014-.18-.044-.03-.03-.036-.047-.02-.077 0-.017.006-.03.02-.063v-.06z",
@@ -49,6 +50,11 @@
         '<text x="24" y="18.5" text-anchor="middle" font-family="Newsreader, Georgia, serif" ' +
         'font-size="17" letter-spacing="1" fill="' + color + '">BH</text></svg>';
     }
+    if (stock.logo === "mono") {
+      return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+        '<text x="12" y="18.5" text-anchor="middle" font-family="Newsreader, Georgia, serif" ' +
+        'font-size="17" fill="' + color + '">' + stock.mono + "</text></svg>";
+    }
     return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
       '<path d="' + LOGOS[stock.logo] + '" fill="' + color + '"/></svg>';
   }
@@ -56,8 +62,10 @@
   /* ---------------- stock data ----------------
      U.S.: EDGAR-verified, ranked by 10-K revenue; rev/ni/mcap in
      USD billions (mcap = latest close x shares outstanding).
-     Indonesia: IDX filings, ranked by FY2025 revenue; rev/ni in
-     IDR billions, mcap in IDR billions. */
+     Indonesia: IDX filings, ranked by latest-FY revenue; rev/ni in
+     IDR billions and mcap in IDR billions — except BYAN, which
+     reports in USD (rev/ni in USD billions, cur: "USD") while its
+     IDX price and market cap stay in IDR. */
 
   var STOCKS_US = [
     { ticker: "AMZN", name: "Amazon", exchange: "NASDAQ", sector: "retail", sectorLabel: "RETAIL",
@@ -103,6 +111,14 @@
   ];
 
   var STOCKS_ID = [
+    { ticker: "ASII", name: "Astra International", exchange: "IDX", sector: "automotive", sectorLabel: "AUTO",
+      rev: 323392, ni: 32769, mcap: 229200, fiscal: null, brand: "#145298", accent: "#7FB3E0",
+      logo: "png", logoFill: null, market: "id",
+      blurb: "Astra International is Indonesia's largest automotive group and a diversified conglomerate with businesses spanning heavy equipment, mining, agribusiness, infrastructure and financial services." },
+    { ticker: "TLKM", name: "Telkom Indonesia", exchange: "IDX", sector: "telecom", sectorLabel: "TELECOM",
+      rev: 146742, ni: 17814, mcap: 202800, fiscal: null, brand: "#D51100", accent: "#8A8D8F",
+      logo: "png", logoFill: null, market: "id",
+      blurb: "Telkom Indonesia is Indonesia's largest telecommunications company and a state-owned enterprise, parent of the Telkom Group including mobile operator Telkomsel." },
     { ticker: "BMRI", name: "Bank Mandiri", exchange: "IDX", sector: "financials", sectorLabel: "FINANCIALS",
       rev: 144817, ni: 56294, mcap: 383500, fiscal: null, brand: "#003399", accent: "#F2A900",
       logo: "png", logoFill: null, market: "id",
@@ -114,7 +130,11 @@
     { ticker: "BBCA", name: "Bank Central Asia", exchange: "IDX", sector: "financials", sectorLabel: "FINANCIALS",
       rev: 107986, ni: 57537, mcap: 746300, fiscal: null, brand: "#0066AE", accent: "#8DC63F",
       logo: "png", logoFill: null, market: "id",
-      blurb: "Bank Central Asia is Indonesia's largest private (non-state-owned) bank and its leading transaction-banking franchise — and the most profitable of the three (FY2025 net income Rp57.5 trillion)." }
+      blurb: "Bank Central Asia is Indonesia's largest private (non-state-owned) bank and its leading transaction-banking franchise — and the most profitable of the three (FY2025 net income Rp57.5 trillion)." },
+    { ticker: "BYAN", name: "Bayan Resources", exchange: "IDX", sector: "energy", sectorLabel: "ENERGY",
+      rev: 3.43, ni: 0.77, mcap: 322500, fiscal: null, brand: "#0B2C4A", accent: "#E87722",
+      logo: "mono", mono: "B", logoFill: "#0B2C4A", market: "id", cur: "USD",
+      blurb: "Bayan Resources is one of Indonesia's largest coal producers and exporters, operating mines in East and South Kalimantan and reporting in US dollars." }
   ];
 
   var SECTOR_TABS = {
@@ -129,7 +149,10 @@
     ],
     indo: [
       { key: "all", label: "ALL" },
-      { key: "financials", label: "FINANCE" }
+      { key: "financials", label: "FINANCE" },
+      { key: "energy", label: "ENERGY" },
+      { key: "telecom", label: "TELECOM" },
+      { key: "automotive", label: "AUTO" }
     ]
   };
 
@@ -141,9 +164,12 @@
   function sectorOf(stock) { return stock.sector; }
   function isID(stock) { return stock.market === "id"; }
 
-  /* Money values are stored in billions of the stock's currency. */
+  /* Money values are stored in billions of the stock's currency.
+     Revenue/earnings follow the reporting currency (BYAN reports
+     in USD); market cap below always follows the listing currency
+     (IDR for every IDX stock, BYAN included). */
   function fmtMoneyB(stock, v) {
-    if (isID(stock)) {
+    if (isID(stock) && stock.cur !== "USD") {
       return v >= 1000 ? "Rp" + (v / 1000).toFixed(1) + "T" : "Rp" + v.toFixed(1) + "B";
     }
     return "$" + v.toFixed(1) + "B";
@@ -235,9 +261,14 @@
 
   function spineInner(stock) {
     var color = spineInk(stock);
-    var top = isID(stock)
-      ? '<span class="spine-mono">' + stock.ticker + "</span>"
-      : logoMarkup(stock, color);
+    var top;
+    if (isID(stock) && stock.logo === "png") {
+      /* ID wordmark as a white silhouette, like the U.S. glyphs */
+      var src = window.LOGOS_ID ? window.LOGOS_ID[stock.ticker] : "";
+      top = '<img class="spine-logo-img" src="' + src + '" alt="">';
+    } else {
+      top = logoMarkup(stock, color);
+    }
     var tag = isID(stock) ? "IDX" : "10-K";
     return '<span class="spine-inner">' +
       '<span class="spine-logo">' + top + "</span>" +
@@ -590,7 +621,7 @@
     var book = id ? window.FINANCIALS_ID : window.FINANCIALS;
     var data = book ? book[st.ticker] : null;
     if (!data) { statementsEl.innerHTML = ""; return; }
-    var cur = id ? "IDR" : "USD";
+    var cur = id ? (data.currency || "IDR") : "USD";
     var years = data.fiscalYears;
     var latestEnd = data.periodEnds[data.periodEnds.length - 1];
     statementsEl.innerHTML =
