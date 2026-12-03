@@ -329,6 +329,10 @@
         renderPerformance();
         var tag = document.getElementById("liveTag");
         if (tag) tag.hidden = false;
+        if (j.source === "stooq") {
+          var note = document.querySelector(".chart-note");
+          if (note) note.textContent = note.textContent.replace("YAHOO FINANCE", "STOOQ");
+        }
       })
       .catch(function () { /* baked rendering stays */ });
   }
