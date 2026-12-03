@@ -522,14 +522,17 @@ a { color: inherit; }
 }
 .detail-logo {
   flex: none;
-  width: 44px;
   height: 44px;
+  max-width: 132px;
   display: flex;
   align-items: center;
   justify-content: flex-start;
 }
-.detail-logo svg { display: block; width: 100%; height: auto; max-height: 100%; }
-.detail-logo img { display: block; height: 34px; width: auto; max-width: none; }
+.detail-logo svg { display: block; height: 44px; width: auto; max-width: 132px; }
+/* Wide ID wordmarks (BCA, Mandiri, BRI…) are bounded by BOTH height
+   and width with their ratio intact — they can never overflow the
+   44px slot and collide with the title again. */
+.detail-logo img { display: block; height: auto; width: auto; max-height: 34px; max-width: 132px; }
 .detail-actions {
   display: flex;
   flex-wrap: wrap;
@@ -733,8 +736,9 @@ a { color: inherit; }
   }
   .detail-copy { gap: 16px; max-width: none; }
   .detail-title-row { gap: 12px; }
-  .detail-logo { width: 36px; height: 36px; }
-  .detail-logo img { height: 28px; }
+  .detail-logo { height: 36px; max-width: 104px; }
+  .detail-logo svg { height: 36px; max-width: 104px; }
+  .detail-logo img { max-height: 28px; max-width: 104px; }
   .detail-title { font-size: 42px; }
   .detail-synopsis { font-size: 16px; }
 }
