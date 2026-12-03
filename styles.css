@@ -159,13 +159,8 @@ a { color: inherit; }
   outline-offset: -1px;
 }
 
-/* INDO market (empty state for now): the shelf, arrows and sector
-   nav are parked. display:none on the stage is deliberate — the
-   frame loop sets per-tape inline visibility, which would override
-   a visibility:hidden inherited from the stage. */
-body[data-market="indo"] .stage { display: none; }
-body[data-market="indo"] .arrow { opacity: .3; pointer-events: none; }
-body[data-market="indo"] .decades { opacity: .35; pointer-events: none; }
+/* Both markets render a fully functional shelf; body[data-market]
+   remains only as a styling hook. */
 
 /* ---------- shelf / stage / tapes ---------- */
 
@@ -330,6 +325,17 @@ body[data-market="indo"] .decades { opacity: .35; pointer-events: none; }
   justify-content: center;
 }
 .cover-logo svg { display: block; width: 62%; height: auto; max-height: 100%; }
+.cover-logo img { display: block; width: 72%; height: auto; max-height: 100%; }
+
+/* spine monogram (Indonesian banks: bold ticker letters) */
+.spine-mono {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 700;
+  font-size: calc(var(--ws) * .24);
+  letter-spacing: .02em;
+  line-height: 1;
+  white-space: nowrap;
+}
 
 /* ---------- play button ---------- */
 
@@ -355,14 +361,14 @@ body[data-market="indo"] .decades { opacity: .35; pointer-events: none; }
 .caption {
   position: fixed;
   z-index: 15;
-  top: calc(50% + var(--H) / 2 + 30px);
+  top: calc(50% + var(--H) / 2 + 16px);
   left: 50%;
   transform: translateX(-50%);
   width: min(92vw, 760px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 9px;
+  gap: 6px;
   pointer-events: none;
   text-align: center;
 }
@@ -391,11 +397,19 @@ body[data-market="indo"] .decades { opacity: .35; pointer-events: none; }
   text-transform: uppercase;
   color: var(--cobalt);
 }
-.caption-year-mask > span {
+.caption-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+}
+.caption-stat-mask > span {
   font-family: "Inter Tight", sans-serif;
   font-size: 11px;
   font-weight: 500;
   letter-spacing: .08em;
+  line-height: 1.4;
 }
 
 /* ---------- arrows ---------- */
@@ -473,6 +487,28 @@ body[data-market="indo"] .decades { opacity: .35; pointer-events: none; }
 }
 .reveal { overflow: hidden; max-width: 100%; }
 .detail-kicker { color: var(--cobalt); }
+.detail-title-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.detail-logo {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.detail-logo svg { display: block; width: 100%; height: auto; max-height: 100%; }
+.detail-logo img { display: block; height: 34px; width: auto; max-width: none; }
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+.detail-actions .watch { margin-top: 0; }
 .detail-title {
   font-family: "Newsreader", Georgia, serif;
   font-weight: 400;
@@ -672,7 +708,7 @@ body[data-market="indo"] .decades { opacity: .35; pointer-events: none; }
   .market-btn { padding: 0 7px; font-size: 9px; }
   .tab { padding: 0 7px; font-size: 9px; }
   .decades button { padding: 0 5px; font-size: 8.5px; letter-spacing: .04em; }
-  .caption { top: calc(50% + var(--H) / 2 + 20px); gap: 5px; }
+  .caption { top: calc(50% + var(--H) / 2 + 10px); gap: 5px; }
   .caption-title-mask > span { font-size: 24px; }
   .arrow { top: calc(50% + var(--H) / 2 + 27px); }
   .arrow-prev { left: 6px; }
@@ -689,6 +725,9 @@ body[data-market="indo"] .decades { opacity: .35; pointer-events: none; }
     gap: 24px;
   }
   .detail-copy { gap: 16px; max-width: none; }
+  .detail-title-row { gap: 12px; }
+  .detail-logo { width: 36px; height: 36px; }
+  .detail-logo img { height: 28px; }
   .detail-title { font-size: 42px; }
   .detail-synopsis { font-size: 16px; }
   .statements { padding: 4px 22px 56px; }

@@ -20,9 +20,7 @@
     <span class="han" lang="zh">台帳</span>
     <span class="latin">BOUND LEDGER</span>
   </div>
-  <div class="topbar-right">
-    <span class="lbl">TOP 10 &middot; U.S. STOCKS</span>
-  </div>
+  <div class="topbar-right"></div>
 </header>
 
 <nav class="markets" aria-label="Markets">
@@ -30,18 +28,12 @@
   <button type="button" class="market-btn lbl" data-market="indo" aria-pressed="false"><svg class="flag" width="14" height="10" viewBox="0 0 14 10" aria-hidden="true" focusable="false"><rect width="14" height="5" fill="#E70011"/><rect y="5" width="14" height="5" fill="#fff"/></svg>INDO STOCK</button>
 </nav>
 
-<nav class="decades" aria-label="Sectors">
+<nav class="decades" id="sectorNav" aria-label="Sectors">
   <span class="indicator" aria-hidden="true"></span>
-  <button type="button" class="tab lbl" data-sector="all">ALL</button>
-  <button type="button" class="tab lbl" data-sector="bigtech">BIG TECH</button>
-  <button type="button" class="tab lbl" data-sector="cloudai">CLOUD &amp; AI</button>
-  <button type="button" class="tab lbl" data-sector="retail">RETAIL</button>
-  <button type="button" class="tab lbl" data-sector="financials">FINANCE</button>
-  <button type="button" class="tab lbl" data-sector="semiconductors">SEMI</button>
-  <button type="button" class="tab lbl" data-sector="automotive">AUTO</button>
+  <!-- sector tabs are built by app.js per active market -->
 </nav>
 
-<main class="shelf" id="shelf" tabindex="-1" aria-label="Top 10 U.S. stocks shelf">
+<main class="shelf" id="shelf" tabindex="-1" aria-label="Stock archive shelf">
   <div class="stage" id="stage"><!-- tapes rendered by app.js --></div>
 </main>
 
@@ -52,7 +44,12 @@
 <div class="caption" id="caption" aria-live="polite" aria-atomic="true">
   <span class="caption-mask caption-title-mask" id="capTitleMask"><span></span></span>
   <span class="caption-mask caption-sub-mask" id="capSubMask"><span></span></span>
-  <span class="caption-mask caption-year-mask" id="capYearMask"><span></span></span>
+  <span class="caption-stats" id="capStats">
+    <span class="caption-mask caption-stat-mask" id="capRankMask"><span></span></span>
+    <span class="caption-mask caption-stat-mask" id="capRevMask"><span></span></span>
+    <span class="caption-mask caption-stat-mask" id="capEarnMask"><span></span></span>
+    <span class="caption-mask caption-stat-mask" id="capMcapMask"><span></span></span>
+  </span>
 </div>
 
 <button type="button" class="arrow arrow-prev" id="prevBtn" aria-label="Previous stock">
@@ -67,7 +64,7 @@
 </footer>
 
 <div class="detail" id="detail" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Filing details">
-  <button type="button" class="close box lbl" id="detailClose">CLOSE / 閉じる</button>
+  <button type="button" class="close box lbl" id="detailClose" aria-label="Back">&#8592; BACK</button>
   <div class="detail-top" aria-hidden="true">
     <div class="logo">
       <span class="han" lang="zh">台帳</span>
@@ -77,11 +74,11 @@
   <div class="detail-grid">
     <div class="detail-copy">
       <div class="reveal"><p class="detail-kicker lbl" id="detailKicker"></p></div>
-      <div class="reveal"><h1 class="detail-title" id="detailTitle"></h1></div>
+      <div class="reveal"><div class="detail-title-row"><span class="detail-logo" id="detailLogo" aria-hidden="true"></span><h1 class="detail-title" id="detailTitle"></h1></div></div>
       <div class="reveal"><p class="detail-meta lbl" id="detailMeta"></p></div>
       <div class="reveal"><p class="detail-synopsis" id="detailSynopsis"></p></div>
-      <div class="reveal"><p class="detail-credit lbl">Source: SEC EDGAR (Form 10-K)</p></div>
-      <div class="reveal"><a class="watch lbl" id="filingLink" href="#" target="_blank" rel="noopener">OPEN FULL FILING &#8599;</a></div>
+      <div class="reveal"><p class="detail-credit lbl" id="detailCredit">Source: SEC EDGAR (Form 10-K)</p></div>
+      <div class="reveal"><span class="detail-actions"><a class="watch lbl" id="archiveLink" href="#">FULL ARCHIVE &#8594;</a><a class="watch lbl" id="filingLink" href="#" target="_blank" rel="noopener">SEC EDGAR FILING &#8599;</a></span></div>
     </div>
     <div class="detail-poster" id="detailPoster"><!-- poster rendered by app.js --></div>
   </div>
@@ -97,6 +94,10 @@
 <div class="grain" aria-hidden="true"></div>
 
 <script src="financials.js"></script>
+<script src="financials-q.js"></script>
+<script src="financials-id.js"></script>
+<script src="market-data.js"></script>
+<script src="logos-id.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

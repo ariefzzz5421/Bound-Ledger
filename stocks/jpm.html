@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>JPMorgan Chase (JPM) — Bound Ledger Stock Archive</title>
+<meta name="description" content="Bound Ledger archive for JPMorgan Chase (JPM): five-year price and market-cap charts and full financial statements.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter+Tight:wght@500;600&family=Noto+Serif+SC:wght@700&family=Noto+Sans+JP:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stock.css">
+</head>
+<body>
+
+<header class="page-top">
+  <a class="box lbl" href="/">&#8592; BOUND LEDGER</a>
+  <span class="lbl muted">STOCK ARCHIVE</span>
+</header>
+
+<main class="page-main">
+  <section class="page-head">
+    <div class="page-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 15.415c0 .468.38.85.848.85h5.937V.575L0 7.72v7.695m15.416 8.582c.467 0 .846-.38.846-.849v-5.937H.573l7.146 6.785h7.697M24 8.587a.844.844 0 0 0-.847-.846h-5.938V23.43l6.782-7.148L24 8.586M8.585.003a.847.847 0 0 0-.847.847v5.94h15.688L16.282.003H8.585Z" fill="#117ACA"/></svg></div>
+    <div>
+      <h1 class="page-name">JPMorgan Chase</h1>
+      <p class="page-kicker lbl cobalt">JPM &middot; NYSE &middot; FINANCIALS &middot; RANK 9</p>
+    </div>
+  </section>
+
+  <p class="page-blurb">JPMorgan Chase &amp; Co. — the largest U.S. bank by assets and deposits, spanning consumer banking, investment banking, markets and asset management.</p>
+
+  <section class="stats" aria-label="Key figures">
+    <div class="stat"><span class="lbl muted">LATEST CLOSE</span><span class="stat-val">$326.55</span><span class="stat-sub lbl muted">DEC 2, 2026</span></div>
+    <div class="stat"><span class="lbl muted">MARKET CAP</span><span class="stat-val">$867.2B</span><span class="stat-sub lbl muted">PRICE &times; SHARES</span></div>
+    <div class="stat"><span class="lbl muted">REVENUE</span><span class="stat-val">$182.4B</span><span class="stat-sub lbl muted">LATEST FISCAL YEAR</span></div>
+    <div class="stat"><span class="lbl muted">EARNINGS</span><span class="stat-val">$57.0B</span><span class="stat-sub lbl muted">NET INCOME</span></div>
+  </section>
+
+  <section class="chart-card" aria-label="Price and market cap chart">
+    <div class="chart-head">
+      <div><span class="lbl muted" id="chartLabel">LATEST CLOSE</span><span class="chart-value" id="chartValue">$326.55</span></div>
+      <div class="chart-toggle" role="group" aria-label="Chart metric">
+        <button type="button" class="pill lbl is-active" data-chart="price">PRICE</button>
+        <button type="button" class="pill lbl" data-chart="cap">MARKET CAP</button>
+      </div>
+    </div>
+    <div class="chart-wrap" id="chartPrice"><svg viewBox="0 0 1000 360" role="img" aria-label="Five-year weekly chart"><line class="grid-line" x1="68" y1="328" x2="984" y2="328"/><text class="axis-label" x="60" y="331" text-anchor="end">$89</text><line class="grid-line" x1="68" y1="251.5" x2="984" y2="251.5"/><text class="axis-label" x="60" y="254.5" text-anchor="end">$161</text><line class="grid-line" x1="68" y1="175" x2="984" y2="175"/><text class="axis-label" x="60" y="178" text-anchor="end">$234</text><line class="grid-line" x1="68" y1="98.5" x2="984" y2="98.5"/><text class="axis-label" x="60" y="101.5" text-anchor="end">$306</text><line class="grid-line" x1="68" y1="22" x2="984" y2="22"/><text class="axis-label" x="60" y="25" text-anchor="end">$378</text><text class="axis-label" x="68" y="350">2021</text><text class="axis-label" x="85.5" y="350">2022</text><text class="axis-label" x="268" y="350">2023</text><text class="axis-label" x="450.5" y="350">2024</text><text class="axis-label" x="633" y="350">2025</text><text class="axis-label" x="815.5" y="350">2026</text><path d="M68 254.7 L71.5 253.1 L75 256.3 L78.5 255.8 L82 254.7 L85.5 245.3 L89.1 255.1 L92.6 268.7 L96.1 267.1 L99.6 260.8 L103.1 259.3 L106.6 261.2 L110.1 265.6 L113.6 280 L117.1 285.8 L120.6 274 L124.2 272 L127.7 279 L131.2 280.9 L134.7 288.7 L138.2 288 L141.7 295.9 L145.2 291.3 L148.7 296.2 L152.2 298 L155.7 283.3 L159.2 284.5 L162.8 295.7 L166.3 302.6 L169.8 298 L173.3 301.5 L176.8 301.2 L180.3 302.7 L183.8 300.8 L187.3 300.1 L190.8 299.7 L194.3 293 L197.9 296.7 L201.4 300.9 L204.9 301.9 L208.4 296.1 L211.9 298.3 L215.4 306.7 L218.9 311.6 L222.4 310 L225.9 304.5 L229.4 292.9 L233 288.8 L236.5 283.9 L240 279 L243.5 280.6 L247 277.5 L250.5 279.2 L254 282.4 L257.5 285.4 L261 283.3 L264.5 280.3 L268 276.2 L271.6 270.9 L275.1 279.3 L278.6 273.7 L282.1 272.9 L285.6 273 L289.1 271.7 L292.6 273.1 L296.1 270.2 L299.6 280.8 L303.1 289.1 L306.7 290 L310.2 284.3 L313.7 287.3 L317.2 275.4 L320.7 273.5 L324.2 275.9 L327.7 277.5 L331.2 280.3 L334.7 274.9 L338.2 277.3 L341.7 273.6 L345.3 273 L348.8 270.6 L352.3 275.3 L355.8 268.3 L359.3 269.5 L362.8 263.7 L366.3 258.3 L369.8 256.2 L373.3 257.1 L376.8 258.8 L380.4 264.6 L383.9 266.6 L387.4 266.9 L390.9 270 L394.4 264.7 L397.9 268 L401.4 268.8 L404.9 268.7 L408.4 265.6 L411.9 270.9 L415.4 278.6 L419 270.9 L422.5 267.3 L426 260.5 L429.5 259.7 L433 256.3 L436.5 254.5 L440 247.4 L443.5 245.1 L447 242.2 L450.5 239.9 L454.1 243.3 L457.6 242 L461.1 239.9 L464.6 237.3 L468.1 237 L471.6 232.8 L475.1 227.5 L478.6 226.2 L482.1 223.1 L485.6 220.9 L489.1 214.2 L492.7 210.3 L496.2 213.3 L499.7 228.8 L503.2 225.6 L506.7 217.5 L510.2 220.6 L513.7 211.9 L517.2 205.5 L520.7 209.9 L524.2 207.8 L527.8 210.7 L531.3 217.2 L534.8 214.5 L538.3 208.2 L541.8 205.5 L545.3 205.4 L548.8 200.3 L552.3 197.7 L555.8 211.5 L559.3 204.5 L562.9 195.8 L566.4 191.2 L569.9 184.4 L573.4 197.4 L576.9 206 L580.4 198.9 L583.9 199.5 L587.4 198.7 L590.9 187 L594.4 183.8 L597.9 187 L601.5 186.3 L605 171.5 L608.5 162.7 L612 159.3 L615.5 158 L619 160.5 L622.5 168.4 L626 170.8 L629.5 167.1 L633 164.8 L636.6 168.4 L640.1 148 L643.6 142 L647.1 139.4 L650.6 130.4 L654.1 129.6 L657.6 142.7 L661.1 142.2 L664.6 165.9 L668.1 176.3 L671.6 166.6 L675.2 165.3 L678.7 199.7 L682.2 172.3 L685.7 176.8 L689.2 164.6 L692.7 155.1 L696.2 154.5 L699.7 139.2 L703.2 146.4 L706.7 142.9 L710.3 141.1 L713.8 141.9 L717.3 131.3 L720.8 118.5 L724.3 109.1 L727.8 118.7 L731.3 114.1 L734.8 106.3 L738.3 116.1 L741.8 116.7 L745.3 114.9 L748.9 108.8 L752.4 103.3 L755.9 110.8 L759.4 97.5 L762.9 89.2 L766.4 87.9 L769.9 94.2 L773.4 103.9 L776.9 107.4 L780.4 104.4 L784 93.1 L787.5 89.8 L791 101 L794.5 106.9 L798 91 L801.5 88.9 L805 85.3 L808.5 86.7 L812 75.3 L815.5 77.9 L819 74 L822.6 91.7 L826.1 107.3 L829.6 98.6 L833.1 81.2 L836.6 102.2 L840.1 93.4 L843.6 104.5 L847.1 116 L850.6 122.4 L854.1 119.1 L857.7 123 L861.2 110.6 L864.7 94.4 L868.2 94 L871.7 96.1 L875.2 91.7 L878.7 102.6 L882.2 107.2 L885.7 98.1 L889.2 105.6 L892.8 91.8 L896.3 82.9 L899.8 78.2 L903.3 74.1 L906.8 68.4 L910.3 66.3 L913.8 61.4 L917.3 48.6 L920.8 50.1 L924.3 44 L927.8 38.4 L931.4 50.3 L934.9 43.9 L938.4 42.8 L941.9 45.4 L945.4 52.3 L948.9 59.3 L952.4 70.6 L955.9 70 L959.4 62.8 L962.9 71.5 L966.5 65.7 L970 68.4 L973.5 56 L977 93.7 L980.5 80.6 L984 76.8 L984 328 L68 328 Z" fill="#2B2118" opacity="0.12"/><path d="M68 254.7 L71.5 253.1 L75 256.3 L78.5 255.8 L82 254.7 L85.5 245.3 L89.1 255.1 L92.6 268.7 L96.1 267.1 L99.6 260.8 L103.1 259.3 L106.6 261.2 L110.1 265.6 L113.6 280 L117.1 285.8 L120.6 274 L124.2 272 L127.7 279 L131.2 280.9 L134.7 288.7 L138.2 288 L141.7 295.9 L145.2 291.3 L148.7 296.2 L152.2 298 L155.7 283.3 L159.2 284.5 L162.8 295.7 L166.3 302.6 L169.8 298 L173.3 301.5 L176.8 301.2 L180.3 302.7 L183.8 300.8 L187.3 300.1 L190.8 299.7 L194.3 293 L197.9 296.7 L201.4 300.9 L204.9 301.9 L208.4 296.1 L211.9 298.3 L215.4 306.7 L218.9 311.6 L222.4 310 L225.9 304.5 L229.4 292.9 L233 288.8 L236.5 283.9 L240 279 L243.5 280.6 L247 277.5 L250.5 279.2 L254 282.4 L257.5 285.4 L261 283.3 L264.5 280.3 L268 276.2 L271.6 270.9 L275.1 279.3 L278.6 273.7 L282.1 272.9 L285.6 273 L289.1 271.7 L292.6 273.1 L296.1 270.2 L299.6 280.8 L303.1 289.1 L306.7 290 L310.2 284.3 L313.7 287.3 L317.2 275.4 L320.7 273.5 L324.2 275.9 L327.7 277.5 L331.2 280.3 L334.7 274.9 L338.2 277.3 L341.7 273.6 L345.3 273 L348.8 270.6 L352.3 275.3 L355.8 268.3 L359.3 269.5 L362.8 263.7 L366.3 258.3 L369.8 256.2 L373.3 257.1 L376.8 258.8 L380.4 264.6 L383.9 266.6 L387.4 266.9 L390.9 270 L394.4 264.7 L397.9 268 L401.4 268.8 L404.9 268.7 L408.4 265.6 L411.9 270.9 L415.4 278.6 L419 270.9 L422.5 267.3 L426 260.5 L429.5 259.7 L433 256.3 L436.5 254.5 L440 247.4 L443.5 245.1 L447 242.2 L450.5 239.9 L454.1 243.3 L457.6 242 L461.1 239.9 L464.6 237.3 L468.1 237 L471.6 232.8 L475.1 227.5 L478.6 226.2 L482.1 223.1 L485.6 220.9 L489.1 214.2 L492.7 210.3 L496.2 213.3 L499.7 228.8 L503.2 225.6 L506.7 217.5 L510.2 220.6 L513.7 211.9 L517.2 205.5 L520.7 209.9 L524.2 207.8 L527.8 210.7 L531.3 217.2 L534.8 214.5 L538.3 208.2 L541.8 205.5 L545.3 205.4 L548.8 200.3 L552.3 197.7 L555.8 211.5 L559.3 204.5 L562.9 195.8 L566.4 191.2 L569.9 184.4 L573.4 197.4 L576.9 206 L580.4 198.9 L583.9 199.5 L587.4 198.7 L590.9 187 L594.4 183.8 L597.9 187 L601.5 186.3 L605 171.5 L608.5 162.7 L612 159.3 L615.5 158 L619 160.5 L622.5 168.4 L626 170.8 L629.5 167.1 L633 164.8 L636.6 168.4 L640.1 148 L643.6 142 L647.1 139.4 L650.6 130.4 L654.1 129.6 L657.6 142.7 L661.1 142.2 L664.6 165.9 L668.1 176.3 L671.6 166.6 L675.2 165.3 L678.7 199.7 L682.2 172.3 L685.7 176.8 L689.2 164.6 L692.7 155.1 L696.2 154.5 L699.7 139.2 L703.2 146.4 L706.7 142.9 L710.3 141.1 L713.8 141.9 L717.3 131.3 L720.8 118.5 L724.3 109.1 L727.8 118.7 L731.3 114.1 L734.8 106.3 L738.3 116.1 L741.8 116.7 L745.3 114.9 L748.9 108.8 L752.4 103.3 L755.9 110.8 L759.4 97.5 L762.9 89.2 L766.4 87.9 L769.9 94.2 L773.4 103.9 L776.9 107.4 L780.4 104.4 L784 93.1 L787.5 89.8 L791 101 L794.5 106.9 L798 91 L801.5 88.9 L805 85.3 L808.5 86.7 L812 75.3 L815.5 77.9 L819 74 L822.6 91.7 L826.1 107.3 L829.6 98.6 L833.1 81.2 L836.6 102.2 L840.1 93.4 L843.6 104.5 L847.1 116 L850.6 122.4 L854.1 119.1 L857.7 123 L861.2 110.6 L864.7 94.4 L868.2 94 L871.7 96.1 L875.2 91.7 L878.7 102.6 L882.2 107.2 L885.7 98.1 L889.2 105.6 L892.8 91.8 L896.3 82.9 L899.8 78.2 L903.3 74.1 L906.8 68.4 L910.3 66.3 L913.8 61.4 L917.3 48.6 L920.8 50.1 L924.3 44 L927.8 38.4 L931.4 50.3 L934.9 43.9 L938.4 42.8 L941.9 45.4 L945.4 52.3 L948.9 59.3 L952.4 70.6 L955.9 70 L959.4 62.8 L962.9 71.5 L966.5 65.7 L970 68.4 L973.5 56 L977 93.7 L980.5 80.6 L984 76.8 " fill="none" stroke="#2B2118" stroke-width="2" stroke-linejoin="round"/><text class="minmax-label" x="927.8" y="29.4" text-anchor="middle">$363</text><text class="minmax-label" x="218.9" y="328.6" text-anchor="middle">$105</text><circle cx="984" cy="76.8" r="4" fill="#2B2118"/><text class="last-label" x="974" y="80.8" text-anchor="end">$326.55</text></svg></div>
+    <div class="chart-wrap" id="chartCap" hidden><svg viewBox="0 0 1000 360" role="img" aria-label="Five-year weekly chart"><line class="grid-line" x1="68" y1="328" x2="984" y2="328"/><text class="axis-label" x="60" y="331" text-anchor="end">$236B</text><line class="grid-line" x1="68" y1="251.5" x2="984" y2="251.5"/><text class="axis-label" x="60" y="254.5" text-anchor="end">$428B</text><line class="grid-line" x1="68" y1="175" x2="984" y2="175"/><text class="axis-label" x="60" y="178" text-anchor="end">$621B</text><line class="grid-line" x1="68" y1="98.5" x2="984" y2="98.5"/><text class="axis-label" x="60" y="101.5" text-anchor="end">$813B</text><line class="grid-line" x1="68" y1="22" x2="984" y2="22"/><text class="axis-label" x="60" y="25" text-anchor="end">$1.0T</text><text class="axis-label" x="68" y="350">2021</text><text class="axis-label" x="85.5" y="350">2022</text><text class="axis-label" x="268" y="350">2023</text><text class="axis-label" x="450.5" y="350">2024</text><text class="axis-label" x="633" y="350">2025</text><text class="axis-label" x="815.5" y="350">2026</text><path d="M68 254.7 L71.5 253.1 L75 256.3 L78.5 255.8 L82 254.7 L85.5 245.3 L89.1 255.1 L92.6 268.7 L96.1 267.1 L99.6 260.8 L103.1 259.3 L106.6 261.2 L110.1 265.6 L113.6 280 L117.1 285.8 L120.6 274 L124.2 272 L127.7 279 L131.2 280.9 L134.7 288.7 L138.2 288 L141.7 295.9 L145.2 291.3 L148.7 296.2 L152.2 298 L155.7 283.3 L159.2 284.5 L162.8 295.7 L166.3 302.6 L169.8 298 L173.3 301.5 L176.8 301.2 L180.3 302.7 L183.8 300.8 L187.3 300.1 L190.8 299.7 L194.3 293 L197.9 296.7 L201.4 300.9 L204.9 301.9 L208.4 296.1 L211.9 298.3 L215.4 306.7 L218.9 311.6 L222.4 310 L225.9 304.5 L229.4 292.9 L233 288.8 L236.5 283.9 L240 279 L243.5 280.6 L247 277.5 L250.5 279.2 L254 282.4 L257.5 285.4 L261 283.3 L264.5 280.3 L268 276.2 L271.6 270.9 L275.1 279.3 L278.6 273.7 L282.1 272.9 L285.6 273 L289.1 271.7 L292.6 273.1 L296.1 270.2 L299.6 280.8 L303.1 289.1 L306.7 290 L310.2 284.3 L313.7 287.3 L317.2 275.4 L320.7 273.5 L324.2 275.9 L327.7 277.5 L331.2 280.3 L334.7 274.9 L338.2 277.3 L341.7 273.6 L345.3 273 L348.8 270.6 L352.3 275.3 L355.8 268.3 L359.3 269.5 L362.8 263.7 L366.3 258.3 L369.8 256.2 L373.3 257.1 L376.8 258.8 L380.4 264.6 L383.9 266.6 L387.4 266.9 L390.9 270 L394.4 264.7 L397.9 268 L401.4 268.8 L404.9 268.7 L408.4 265.6 L411.9 270.9 L415.4 278.6 L419 270.9 L422.5 267.3 L426 260.5 L429.5 259.7 L433 256.3 L436.5 254.5 L440 247.4 L443.5 245.1 L447 242.2 L450.5 239.9 L454.1 243.3 L457.6 242 L461.1 239.9 L464.6 237.3 L468.1 237 L471.6 232.8 L475.1 227.5 L478.6 226.2 L482.1 223.1 L485.6 220.9 L489.1 214.2 L492.7 210.3 L496.2 213.3 L499.7 228.8 L503.2 225.6 L506.7 217.5 L510.2 220.6 L513.7 211.9 L517.2 205.5 L520.7 209.9 L524.2 207.8 L527.8 210.7 L531.3 217.2 L534.8 214.5 L538.3 208.2 L541.8 205.5 L545.3 205.4 L548.8 200.3 L552.3 197.7 L555.8 211.5 L559.3 204.5 L562.9 195.8 L566.4 191.2 L569.9 184.4 L573.4 197.4 L576.9 206 L580.4 198.9 L583.9 199.5 L587.4 198.7 L590.9 187 L594.4 183.8 L597.9 187 L601.5 186.3 L605 171.5 L608.5 162.7 L612 159.3 L615.5 158 L619 160.5 L622.5 168.4 L626 170.8 L629.5 167.1 L633 164.8 L636.6 168.4 L640.1 148 L643.6 142 L647.1 139.4 L650.6 130.4 L654.1 129.6 L657.6 142.7 L661.1 142.2 L664.6 165.9 L668.1 176.3 L671.6 166.6 L675.2 165.3 L678.7 199.7 L682.2 172.3 L685.7 176.8 L689.2 164.6 L692.7 155.1 L696.2 154.5 L699.7 139.2 L703.2 146.4 L706.7 142.9 L710.3 141.1 L713.8 141.9 L717.3 131.3 L720.8 118.5 L724.3 109.1 L727.8 118.7 L731.3 114.1 L734.8 106.3 L738.3 116.1 L741.8 116.7 L745.3 114.9 L748.9 108.8 L752.4 103.3 L755.9 110.8 L759.4 97.5 L762.9 89.2 L766.4 87.9 L769.9 94.2 L773.4 103.9 L776.9 107.4 L780.4 104.4 L784 93.1 L787.5 89.8 L791 101 L794.5 106.9 L798 91 L801.5 88.9 L805 85.3 L808.5 86.7 L812 75.3 L815.5 77.9 L819 74 L822.6 91.7 L826.1 107.3 L829.6 98.6 L833.1 81.2 L836.6 102.2 L840.1 93.4 L843.6 104.5 L847.1 116 L850.6 122.4 L854.1 119.1 L857.7 123 L861.2 110.6 L864.7 94.4 L868.2 94 L871.7 96.1 L875.2 91.7 L878.7 102.6 L882.2 107.2 L885.7 98.1 L889.2 105.6 L892.8 91.8 L896.3 82.9 L899.8 78.2 L903.3 74.1 L906.8 68.4 L910.3 66.3 L913.8 61.4 L917.3 48.6 L920.8 50.1 L924.3 44 L927.8 38.4 L931.4 50.3 L934.9 43.9 L938.4 42.8 L941.9 45.4 L945.4 52.3 L948.9 59.3 L952.4 70.6 L955.9 70 L959.4 62.8 L962.9 71.5 L966.5 65.7 L970 68.4 L973.5 56 L977 93.7 L980.5 80.6 L984 76.8 L984 328 L68 328 Z" fill="#2B2118" opacity="0.12"/><path d="M68 254.7 L71.5 253.1 L75 256.3 L78.5 255.8 L82 254.7 L85.5 245.3 L89.1 255.1 L92.6 268.7 L96.1 267.1 L99.6 260.8 L103.1 259.3 L106.6 261.2 L110.1 265.6 L113.6 280 L117.1 285.8 L120.6 274 L124.2 272 L127.7 279 L131.2 280.9 L134.7 288.7 L138.2 288 L141.7 295.9 L145.2 291.3 L148.7 296.2 L152.2 298 L155.7 283.3 L159.2 284.5 L162.8 295.7 L166.3 302.6 L169.8 298 L173.3 301.5 L176.8 301.2 L180.3 302.7 L183.8 300.8 L187.3 300.1 L190.8 299.7 L194.3 293 L197.9 296.7 L201.4 300.9 L204.9 301.9 L208.4 296.1 L211.9 298.3 L215.4 306.7 L218.9 311.6 L222.4 310 L225.9 304.5 L229.4 292.9 L233 288.8 L236.5 283.9 L240 279 L243.5 280.6 L247 277.5 L250.5 279.2 L254 282.4 L257.5 285.4 L261 283.3 L264.5 280.3 L268 276.2 L271.6 270.9 L275.1 279.3 L278.6 273.7 L282.1 272.9 L285.6 273 L289.1 271.7 L292.6 273.1 L296.1 270.2 L299.6 280.8 L303.1 289.1 L306.7 290 L310.2 284.3 L313.7 287.3 L317.2 275.4 L320.7 273.5 L324.2 275.9 L327.7 277.5 L331.2 280.3 L334.7 274.9 L338.2 277.3 L341.7 273.6 L345.3 273 L348.8 270.6 L352.3 275.3 L355.8 268.3 L359.3 269.5 L362.8 263.7 L366.3 258.3 L369.8 256.2 L373.3 257.1 L376.8 258.8 L380.4 264.6 L383.9 266.6 L387.4 266.9 L390.9 270 L394.4 264.7 L397.9 268 L401.4 268.8 L404.9 268.7 L408.4 265.6 L411.9 270.9 L415.4 278.6 L419 270.9 L422.5 267.3 L426 260.5 L429.5 259.7 L433 256.3 L436.5 254.5 L440 247.4 L443.5 245.1 L447 242.2 L450.5 239.9 L454.1 243.3 L457.6 242 L461.1 239.9 L464.6 237.3 L468.1 237 L471.6 232.8 L475.1 227.5 L478.6 226.2 L482.1 223.1 L485.6 220.9 L489.1 214.2 L492.7 210.3 L496.2 213.3 L499.7 228.8 L503.2 225.6 L506.7 217.5 L510.2 220.6 L513.7 211.9 L517.2 205.5 L520.7 209.9 L524.2 207.8 L527.8 210.7 L531.3 217.2 L534.8 214.5 L538.3 208.2 L541.8 205.5 L545.3 205.4 L548.8 200.3 L552.3 197.7 L555.8 211.5 L559.3 204.5 L562.9 195.8 L566.4 191.2 L569.9 184.4 L573.4 197.4 L576.9 206 L580.4 198.9 L583.9 199.5 L587.4 198.7 L590.9 187 L594.4 183.8 L597.9 187 L601.5 186.3 L605 171.5 L608.5 162.7 L612 159.3 L615.5 158 L619 160.5 L622.5 168.4 L626 170.8 L629.5 167.1 L633 164.8 L636.6 168.4 L640.1 148 L643.6 142 L647.1 139.4 L650.6 130.4 L654.1 129.6 L657.6 142.7 L661.1 142.2 L664.6 165.9 L668.1 176.3 L671.6 166.6 L675.2 165.3 L678.7 199.7 L682.2 172.3 L685.7 176.8 L689.2 164.6 L692.7 155.1 L696.2 154.5 L699.7 139.2 L703.2 146.4 L706.7 142.9 L710.3 141.1 L713.8 141.9 L717.3 131.3 L720.8 118.5 L724.3 109.1 L727.8 118.7 L731.3 114.1 L734.8 106.3 L738.3 116.1 L741.8 116.7 L745.3 114.9 L748.9 108.8 L752.4 103.3 L755.9 110.8 L759.4 97.5 L762.9 89.2 L766.4 87.9 L769.9 94.2 L773.4 103.9 L776.9 107.4 L780.4 104.4 L784 93.1 L787.5 89.8 L791 101 L794.5 106.9 L798 91 L801.5 88.9 L805 85.3 L808.5 86.7 L812 75.3 L815.5 77.9 L819 74 L822.6 91.7 L826.1 107.3 L829.6 98.6 L833.1 81.2 L836.6 102.2 L840.1 93.4 L843.6 104.5 L847.1 116 L850.6 122.4 L854.1 119.1 L857.7 123 L861.2 110.6 L864.7 94.4 L868.2 94 L871.7 96.1 L875.2 91.7 L878.7 102.6 L882.2 107.2 L885.7 98.1 L889.2 105.6 L892.8 91.8 L896.3 82.9 L899.8 78.2 L903.3 74.1 L906.8 68.4 L910.3 66.3 L913.8 61.4 L917.3 48.6 L920.8 50.1 L924.3 44 L927.8 38.4 L931.4 50.3 L934.9 43.9 L938.4 42.8 L941.9 45.4 L945.4 52.3 L948.9 59.3 L952.4 70.6 L955.9 70 L959.4 62.8 L962.9 71.5 L966.5 65.7 L970 68.4 L973.5 56 L977 93.7 L980.5 80.6 L984 76.8 " fill="none" stroke="#2B2118" stroke-width="2" stroke-linejoin="round"/><text class="minmax-label" x="927.8" y="29.4" text-anchor="middle">$964B</text><text class="minmax-label" x="218.9" y="328.6" text-anchor="middle">$278B</text><circle cx="984" cy="76.8" r="4" fill="#2B2118"/><text class="last-label" x="974" y="80.8" text-anchor="end">$867.2B</text></svg></div>
+    <span class="chart-note lbl muted">WEEKLY CLOSES &middot; 5 YEARS &middot; SOURCE: YAHOO FINANCE &middot; MARKET CAP = PRICE &times; LATEST REPORTED SHARES OUTSTANDING (EDGAR)</span>
+  </section>
+
+  <section class="page-statements" aria-label="Financial statements">
+    <div class="statements-head">
+      <span class="lbl muted">FINANCIAL STATEMENTS</span>
+      <span class="lbl muted statements-period">FORM 10-K &middot; FY ENDED DEC 31, 2025</span>
+    </div>
+    <div class="year-filter" id="yearFilter" role="group" aria-label="Statement year"><button type="button" class="pill lbl is-active" data-year="all">ALL YEARS</button><button type="button" class="pill lbl" data-year="2023">2023</button><button type="button" class="pill lbl" data-year="2024">2024</button><button type="button" class="pill lbl" data-year="2025">2025</button></div>
+    <div id="sheets"></div>
+    <span class="derived-note lbl muted" id="derivedNote" hidden>&#8224; Derived from cumulative filings (full-year minus Q1&ndash;Q3); companies do not file a separate Q4 report.</span>
+  </section>
+</main>
+
+<footer class="page-foot">
+  <span class="lbl">&copy; BOUND LEDGER</span>
+  <span class="lbl muted">Source: SEC EDGAR (Form 10-K / 10-Q)</span>
+</footer>
+
+<div class="grain" aria-hidden="true"></div>
+
+<script>
+(function () {
+  var DATA = {"price":"$326.55","cap":"$867.2B"};
+  var priceEl = document.getElementById("chartPrice");
+  var capEl = document.getElementById("chartCap");
+  var val = document.getElementById("chartValue");
+  var lab = document.getElementById("chartLabel");
+  var btns = document.querySelectorAll(".chart-toggle .pill");
+  Array.prototype.forEach.call(btns, function (b) {
+    b.addEventListener("click", function () {
+      Array.prototype.forEach.call(btns, function (x) {
+        x.classList.toggle("is-active", x === b);
+      });
+      var mode = b.getAttribute("data-chart");
+      var isPrice = mode === 'price';
+      priceEl.hidden = !isPrice;
+      capEl.hidden = isPrice;
+      val.textContent = isPrice ? DATA.price : DATA.cap;
+      lab.textContent = isPrice ? 'LATEST CLOSE' : 'MARKET CAP';
+    });
+  });
+})();
+</script>
+<script>
+window.STOCK_ARCHIVE = {"annual":{"periodEnds":["2023-12-31","2024-12-31","2025-12-31"],"fiscalYears":[2023,2024,2025],"income":[{"key":"revenue","label":"Revenue","concept":"RevenuesNetOfInterestExpense","values":[158104,177556,182447]},{"key":"costOfRevenue","label":"Cost of revenue","concept":null,"values":[null,null,null]},{"key":"grossProfit","label":"Gross profit","concept":null,"values":[null,null,null]},{"key":"rd","label":"Research & development","concept":null,"values":[null,null,null]},{"key":"sga","label":"Selling, general & administrative","concept":null,"values":[null,null,null]},{"key":"operatingIncome","label":"Operating income","concept":null,"values":[null,null,null]},{"key":"pretax","label":"Income before taxes","concept":"IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest","values":[61612,75081,72595]},{"key":"tax","label":"Income tax expense","concept":"IncomeTaxExpenseBenefit","values":[12060,16610,15547]},{"key":"netIncome","label":"Net income","concept":"NetIncomeLoss","values":[49552,58471,57048]},{"key":"epsDiluted","label":"Diluted EPS","concept":"EarningsPerShareDiluted","values":[16.23,19.75,20.02]}],"balance":[{"key":"cash","label":"Cash & equivalents","concept":null,"values":[null,null,null]},{"key":"shortTermInvestments","label":"Short-term investments","concept":null,"values":[null,null,null]},{"key":"receivables","label":"Accounts receivable","concept":null,"values":[null,null,null]},{"key":"inventory","label":"Inventory","concept":null,"values":[null,null,null]},{"key":"totalCurrentAssets","label":"Total current assets","concept":null,"values":[null,null,null]},{"key":"ppe","label":"Property & equipment, net","concept":null,"values":[null,null,null]},{"key":"totalAssets","label":"Total assets","concept":"Assets","values":[3875393,4002814,4424900]},{"key":"payables","label":"Accounts payable","concept":null,"values":[null,null,null]},{"key":"totalCurrentLiabilities","label":"Total current liabilities","concept":null,"values":[null,null,null]},{"key":"longTermDebt","label":"Long-term debt","concept":null,"values":[null,null,null]},{"key":"totalLiabilities","label":"Total liabilities","concept":"Liabilities","values":[3547515,3658056,4062462]},{"key":"totalEquity","label":"Total equity","concept":"StockholdersEquity","values":[327878,344758,362438]}],"cashflow":[{"key":"operatingCashFlow","label":"Operating cash flow","concept":"NetCashProvidedByUsedInOperatingActivities","values":[12974,-42012,-147782]},{"key":"capex","label":"Capital expenditures","concept":null,"values":[null,null,null]},{"key":"investingCashFlow","label":"Investing cash flow","concept":"NetCashProvidedByUsedInInvestingActivities","values":[67643,-163403,-265565]},{"key":"financingCashFlow","label":"Financing cash flow","concept":"NetCashProvidedByUsedInFinancingActivities","values":[-25571,63447,269533]},{"key":"dividends","label":"Dividends paid","concept":"PaymentsOfDividends","values":[13463,14783,16625]},{"key":"buybacks","label":"Share repurchases","concept":"PaymentsForRepurchaseOfCommonStock","values":[9824,18830,31591]},{"key":"freeCashFlow","label":"Free cash flow (derived)","concept":"derived: operatingCashFlow - capex","values":[null,null,null]}]},"quarterly":{"fiscalYears":[2023,2024,2025],"years":{"2023":{"quarterEnds":["2023-03-31","2023-06-30","2023-09-30","2023-12-31"],"income":[{"key":"revenue","label":"Revenue","values":[38349,41307,39874,38574],"derived":[false,false,false,true]},{"key":"costOfRevenue","label":"Cost of revenue","values":[null,null,null,null],"derived":[false,false,false,true]},{"key":"grossProfit","label":"Gross profit","values":[null,null,null,null],"derived":[false,false,false,true]},{"key":"rd","label":"Research & development","values":[null,null,null,null],"derived":[false,false,false,true]},{"key":"sga","label":"Selling, general & administrative","values":[null,null,null,null],"derived":[false,false,false,true]},{"key":"operatingIncome","label":"Operating income","values":[null,null,null,null],"derived":[false,false,false,true]},{"key":"pretax","label":"Income before taxes","values":[15967,17586,16733,11326],"derived":[false,false,false,true]},{"key":"tax","label":"Income tax expense","values":[3345,3114,3582,2019],"derived":[false,false,false,true]},{"key":"netIncome","label":"Net income","values":[12622,14472,13151,9307],"derived":[false,false,false,true]},{"key":"epsDiluted","label":"Diluted EPS","values":[4.1,4.75,4.33,3.05],"derived":[false,false,false,true]}],"balance":[{"key":"cash","label":"Cash & equivalents","values":[null,null,null,null],"derived":[false,false,false,false]},{"key":"shortTermInvestments","label":"Short-term investments","values":[null,null,null,null],"derived":[false,false,false,false]},{"key":"receivables","label":"Accounts receivable","values":[null,null,null,null],"derived":[false,false,false,false]},{"key":"inventory","label":"Inventory","values":[null,null,null,null],"derived":[false,false,false,false]},{"key":"totalCurrentAssets","label":"Total current assets","values":[null,null,null,null],"derived":[false,false,false,false]},{"key":"ppe","label":"Property & equipment, net","values":[28266,29493,29677,null],"derived":[false,false,false,false]},{"key":"totalAssets","label":"Total assets","values":[3744305,3868240,3898333,3875393],"derived":[false,false,false,false]},{"key":"payables","label":"Accounts payable","values":[null,null,null,null],"derived":[false,false,false,false]},{"key":"totalCurrentLiabilities","label":"Total current liabilities","values":[null,null,null,null],"derived":[false,false,false,false]},{"key":"longTermDebt","label":"Long-term debt","values":[null,null,null,null],"derived":[false,false,false,false]},{"key":"totalLiabilities","label":"Total liabilities","values":[3441223,3555724,3580962,3547515],"derived":[false,false,false,false]},{"key":"totalEquity","label":"Total equity","values":[303082,312516,317371,327878],"derived":[false,false,false,false]}],"cashflow":[{"key":"operatingCashFlow","label":"Operating cash flow","values":[-111241,18865,45119,60231],"derived":[false,true,true,true]},{"key":"capex","label":"Capital expenditures","values":[null,null,null,null],"derived":[false,true,true,true]},{"key":"investingCashFlow","label":"Investing cash flow","values":[23794,-18243,-17790,79882],"derived":[false,true,true,true]},{"key":"financingCashFlow","label":"Financing cash flow","values":[64557,-49915,-4316,-35897],"derived":[false,true,true,true]},{"key":"dividends","label":"Dividends paid","values":[3374,3277,3386,3426],"derived":[false,true,true,true]},{"key":"buybacks","label":"Share repurchases","values":[2690,2477,2382,2275],"derived":[false,true,true,true]},{"key":"freeCashFlow","label":"Free cash flow (derived)","values":[null,null,null,null],"derived":[false,true,true,true]}]},"2024":{"quarterEnds":["2024-03-31","2024-06-30","2024-09-30","2024-12-31"],"income":[{"key":"revenue","label":"Revenue","values":[41934,50200,42654,42768],"derived":[false,false,false,true]},{"key":"costOfRevenue","label":"Cost of revenue","values":[null,null,null,null],"derived":[false,false,false,true]},{"key":"grossProfit","label":"Gross profit","values":[null,null,null,null],"derived":[false,false,false,true]},{"key":"rd","label":"Research & development","values":[null,null,null,null],"derived":[false,false,false,true]},{"key":"sga","label":"Selling, general & administrative","values":[null,null,null,null],"derived":[false,false,false,true]},{"key":"operatingIncome","label":"Operating income","values":[null,null,null,null],"derived":[false,false,false,true]},{"key":"pretax","label":"Income before taxes","values":[17293,23435,16978,17375],"derived":[false,false,false,true]},{"key":"tax","label":"Income tax expense","values":[3874,5286,4080,3370],"derived":[false,false,false,true]},{"key":"netIncome","label":"Net income","values":[13419,18149,12898,14005],"derived":[false,false,false,true]},{"key":"epsDiluted","label":"Diluted EPS","values":[4.44,6.12,4.37,4.82],"derived":[false,false,false,true]}],"balance":[{"key":"cash","label":"Cash & equivalents","values":[null,null,null,null],"derived":[false,false,false,false]},{"key":"shortTermInvestments","label":"Short-term investments","values":[null,null,null,null],"derived":[false,false,false,false]},{"key":"receivables","label":"Accounts receivable","values":[null,null,null,null],"derived":[false,false,false,false]},{"key":"inventory","label":"Inventory","values":[null,null,null,null],"derived":[false,false,false,false]},{"key":"totalCurrentAssets","label":"Total current assets","values":[null,null,null,null],"derived":[false,false,false,false]},{"key":"ppe","label":"Property & equipment, net","values":[null,null,null,null],"derived":[false,false,false,false]},{"key":"totalAssets","label":"Total assets","values":[4090727,4143003,4210048,4002814],"derived":[false,false,false,false]},{"key":"payables","label":"Accounts payable","values":[null,null,null,null],"derived":[false,false,false,false]},{"key":"totalCurrentLiabilities","label":"Total current liabilities","values":[null,null,null,null],"derived":[false,false,false,false]},{"key":"longTermDebt","label":"Long-term debt","values":[null,null,null,null],"derived":[false,false,false,false]},{"key":"totalLiabilities","label":"Total liabilities","values":[3754090,3802451,3864212,3658056],"derived":[false,false,false,false]},{"key":"totalEquity","label":"Total equity","values":[336637,340552,345836,344758],"derived":[false,false,false,false]}],"cashflow":[{"key":"operatingCashFlow","label":"Operating cash flow","values":[-154158,38469,-74081,147758],"derived":[false,true,true,true]},{"key":"capex","label":"Capital expenditures","values":[null,null,null,null],"derived":[false,true,true,true]},{"key":"investingCashFlow","label":"Investing cash flow","values":[-43379,-94239,-43405,17620],"derived":[false,true,true,true]},{"key":"financingCashFlow","label":"Financing cash flow","values":[141168,27238,10746,-115705],"derived":[false,true,true,true]},{"key":"dividends","label":"Dividends paid","values":[3493,3777,3655,3858],"derived":[false,true,true,true]},{"key":"buybacks","label":"Share repurchases","values":[2832,5336,6361,4301],"derived":[false,true,true,true]},{"key":"freeCashFlow","label":"Free cash flow (derived)","values":[null,null,null,null],"derived":[false,true,true,true]}]},"2025":{"quarterEnds":["2025-03-31","2025-06-30","2025-09-30","2025-12-31"],"income":[{"key":"revenue","label":"Revenue","values":[45310,44912,46427,45798],"derived":[false,false,false,true]},{"key":"costOfRevenue","label":"Cost of revenue","values":[null,null,null,null],"derived":[false,false,false,true]},{"key":"grossProfit","label":"Gross profit","values":[null,null,null,null],"derived":[false,false,false,true]},{"key":"rd","label":"Research & development","values":[null,null,null,null],"derived":[false,false,false,true]},{"key":"sga","label":"Selling, general & administrative","values":[null,null,null,null],"derived":[false,false,false,true]},{"key":"operatingIncome","label":"Operating income","values":[null,null,null,null],"derived":[false,false,false,true]},{"key":"pretax","label":"Income before taxes","values":[18408,18284,18743,17160],"derived":[false,false,false,true]},{"key":"tax","label":"Income tax expense","values":[3765,3297,4350,4135],"derived":[false,false,false,true]},{"key":"netIncome","label":"Net income","values":[14643,14987,14393,13025],"derived":[false,false,false,true]},{"key":"epsDiluted","label":"Diluted EPS","values":[5.07,5.24,5.07,4.64],"derived":[false,false,false,true]}],"balance":[{"key":"cash","label":"Cash & equivalents","values":[null,null,null,null],"derived":[false,false,false,false]},{"key":"shortTermInvestments","label":"Short-term investments","values":[null,null,null,null],"derived":[false,false,false,false]},{"key":"receivables","label":"Accounts receivable","values":[null,null,null,null],"derived":[false,false,false,false]},{"key":"inventory","label":"Inventory","values":[null,null,null,null],"derived":[false,false,false,false]},{"key":"totalCurrentAssets","label":"Total current assets","values":[null,null,null,null],"derived":[false,false,false,false]},{"key":"ppe","label":"Property & equipment, net","values":[null,null,null,null],"derived":[false,false,false,false]},{"key":"totalAssets","label":"Total assets","values":[4357856,4552482,4560205,4424900],"derived":[false,false,false,false]},{"key":"payables","label":"Accounts payable","values":[null,null,null,null],"derived":[false,false,false,false]},{"key":"totalCurrentLiabilities","label":"Total current liabilities","values":[null,null,null,null],"derived":[false,false,false,false]},{"key":"longTermDebt","label":"Long-term debt","values":[null,null,null,null],"derived":[false,false,false,false]},{"key":"totalLiabilities","label":"Total liabilities","values":[4006436,4195558,4199993,4062462],"derived":[false,false,false,false]},{"key":"totalEquity","label":"Total equity","values":[351420,356924,360212,362438],"derived":[false,false,false,false]}],"cashflow":[{"key":"operatingCashFlow","label":"Operating cash flow","values":[-251839,29547,-45214,119724],"derived":[false,true,true,true]},{"key":"capex","label":"Capital expenditures","values":[null,null,null,null],"derived":[false,true,true,true]},{"key":"investingCashFlow","label":"Investing cash flow","values":[-118076,-173060,-21311,46882],"derived":[false,true,true,true]},{"key":"financingCashFlow","label":"Financing cash flow","values":[318059,122804,-47773,-123557],"derived":[false,true,true,true]},{"key":"dividends","label":"Dividends paid","values":[3823,4205,4180,4417],"derived":[false,true,true,true]},{"key":"buybacks","label":"Share repurchases","values":[7528,7506,8293,8264],"derived":[false,true,true,true]},{"key":"freeCashFlow","label":"Free cash flow (derived)","values":[null,null,null,null],"derived":[false,true,true,true]}]}}},"currency":"USD","hasDerived":true};
+(function () {
+  var D = window.STOCK_ARCHIVE;
+  var EMPHASIS = { grossProfit: 1, operatingIncome: 1, netIncome: 1, totalAssets: 1, totalLiabilities: 1, totalEquity: 1, operatingCashFlow: 1, freeCashFlow: 1 };
+  function group(s) { return String(s).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function fmtInt(v) {
+    if (v === null || v === undefined) return "\u2014";
+    var neg = v < 0;
+    var s = group(String(Math.abs(Math.round(v))));
+    return neg ? "(" + s + ")" : s;
+  }
+  function fmtEps(v) {
+    if (v === null || v === undefined) return "\u2014";
+    var neg = v < 0;
+    var f = Math.abs(v).toFixed(2);
+    var d = f.indexOf(".");
+    var s = group(f.slice(0, d)) + f.slice(d);
+    return neg ? "(" + s + ")" : s;
+  }
+  function fmtCell(row, v, derived) {
+    var t = row.key === "epsDiluted" ? fmtEps(v) : fmtInt(v);
+    if (derived && v !== null && v !== undefined) t += "<sup>\u2020</sup>";
+    return t;
+  }
+  function card(num, title, headers, rows, foot) {
+    var html = '<article class="sheet-card"><header class="sheet-head"><span class="sheet-num lbl">SHEET ' + num + '</span><h3 class="sheet-title">' + title + '</h3></header><table class="sheet-table"><thead><tr><th scope="col"></th>';
+    headers.forEach(function (h) {
+      html += '<th scope="col" class="sheet-year lbl">' + h + "</th>";
+    });
+    html += "</tr></thead><tbody>";
+    rows.forEach(function (r) {
+      var allNull = r.values.every(function (v) { return v === null || v === undefined; });
+      if (allNull) return;
+      html += "<tr" + (EMPHASIS[r.key] ? ' class="sheet-row-em"' : "") + '><td class="sheet-label">' + r.label + "</td>";
+      r.values.forEach(function (v, i) {
+        html += '<td class="sheet-val">' + fmtCell(r, v, r.derived ? r.derived[i] : false) + "</td>";
+      });
+      html += "</tr>";
+    });
+    html += "</tbody></table>" + '<footer class="sheet-note lbl">' + foot + "</footer></article>";
+    return html;
+  }
+  var SECTIONS = [
+    ["01", "Income Statement", "income", true],
+    ["02", "Balance Sheet", "balance", false],
+    ["03", "Cash Flow Statement", "cashflow", false]
+  ];
+  function footFor(isIncome) {
+    return D.currency + " MILLIONS" + (isIncome ? " &middot; EPS IN " + D.currency : "");
+  }
+  function renderAll() {
+    var html = '<div class="sheets">';
+    SECTIONS.forEach(function (sec) {
+      var rows = D.annual[sec[2]].map(function (r) {
+        return { key: r.key, label: r.label, values: r.values, derived: null };
+      });
+      html += card(sec[0], sec[1], D.annual.fiscalYears, rows, footFor(sec[3]));
+    });
+    html += "</div>";
+    document.getElementById("sheets").innerHTML = html;
+    document.getElementById("derivedNote").hidden = true;
+  }
+  function annualValue(section, key, idx) {
+    var rows = D.annual[section];
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i].key === key) return rows[i].values[idx];
+    }
+    return null;
+  }
+  function renderYear(year) {
+    var q = D.quarterly.years[String(year)];
+    var ai = D.annual.fiscalYears.indexOf(year);
+    var headers = ["Q1", "Q2", "Q3", "Q4", "FY"];
+    var html = '<div class="sheets">';
+    SECTIONS.forEach(function (sec) {
+      var rows = q[sec[2]].map(function (r) {
+        var vals = r.values.slice(0, 4);
+        while (vals.length < 4) vals.push(null);
+        vals.push(ai >= 0 ? annualValue(sec[2], r.key, ai) : null);
+        var der = (r.derived || [false, false, false, false]).slice(0, 4);
+        while (der.length < 4) der.push(false);
+        der.push(false);
+        return { key: r.key, label: r.label, values: vals, derived: der };
+      });
+      html += card(sec[0], sec[1], headers, rows, footFor(sec[3]));
+    });
+    html += "</div>";
+    document.getElementById("sheets").innerHTML = html;
+    document.getElementById("derivedNote").hidden = !D.hasDerived;
+  }
+  var filter = document.getElementById("yearFilter");
+  filter.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest(".pill") : null;
+    if (!btn) return;
+    Array.prototype.forEach.call(filter.querySelectorAll(".pill"), function (b) {
+      b.classList.toggle("is-active", b === btn);
+    });
+    var y = btn.getAttribute("data-year");
+    if (y === "all") renderAll(); else renderYear(parseInt(y, 10));
+  });
+  renderAll();
+})();
+</script>
+</body>
+</html>

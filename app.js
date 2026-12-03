@@ -1,9 +1,10 @@
 /* ============================================================
-   Bound Ledger — Top 10 U.S. Stocks
+   Bound Ledger — stock archive shelf (U.S. + Indonesia)
    A continuous requestAnimationFrame physics loop drives a row
-   of 30 "filing" tapes (10 stocks × 3 loops). Each tape is a 3D
-   box whose spine face morphs into its cover face as it nears
-   the centre.
+   of "filing" tapes (stocks × 3 loops). Each tape is a 3D box
+   whose spine face morphs into its cover face as it nears the
+   centre. The market switch swaps the active dataset (10 U.S.
+   stocks / 3 Indonesian banks) and rebuilds the shelf.
    ============================================================ */
 (function () {
   "use strict";
@@ -17,7 +18,8 @@
   /* ---------------- official brand logos (Simple Icons) ----------------
      Inline SVG paths, viewBox 0 0 24 24. Microsoft is drawn as
      its four squares; Berkshire Hathaway as a serif monogram,
-     matching its real wordmark. */
+     matching its real wordmark. Indonesian banks use their
+     official wordmark PNGs (window.LOGOS_ID, logos-id.js). */
 
   var LOGOS = {
     amazon: "M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.12.48-.256.19-.6.41-1.006.654-1.244.743-2.64 1.316-4.185 1.726a17.617 17.617 0 01-10.951-.577 17.88 17.88 0 01-5.43-3.35c-.1-.074-.151-.15-.151-.22 0-.047.021-.09.051-.13zm6.565-6.218c0-1.005.247-1.863.743-2.577.495-.71 1.17-1.25 2.04-1.615.796-.335 1.756-.575 2.912-.72.39-.046 1.033-.103 1.92-.174v-.37c0-.93-.105-1.558-.3-1.875-.302-.43-.78-.65-1.44-.65h-.182c-.48.046-.896.196-1.246.46-.35.27-.575.63-.675 1.096-.06.3-.206.465-.435.51l-2.52-.315c-.248-.06-.372-.18-.372-.39 0-.046.007-.09.022-.15.247-1.29.855-2.25 1.82-2.88.976-.616 2.1-.975 3.39-1.05h.54c1.65 0 2.957.434 3.888 1.29.135.15.27.3.405.48.12.165.224.314.283.45.075.134.15.33.195.57.06.254.105.42.135.51.03.104.062.3.076.615.01.313.02.493.02.553v5.28c0 .376.06.72.165 1.036.105.313.21.54.315.674l.51.674c.09.136.136.256.136.36 0 .12-.06.226-.18.314-1.2 1.05-1.86 1.62-1.963 1.71-.165.135-.375.15-.63.045a6.062 6.062 0 01-.526-.496l-.31-.347a9.391 9.391 0 01-.317-.42l-.3-.435c-.81.886-1.603 1.44-2.4 1.665-.494.15-1.093.227-1.83.227-1.11 0-2.04-.343-2.76-1.034-.72-.69-1.08-1.665-1.08-2.94l-.05-.076zm3.753-.438c0 .566.14 1.02.425 1.364.285.34.675.512 1.155.512.045 0 .106-.007.195-.02.09-.016.134-.023.166-.023.614-.16 1.08-.553 1.424-1.178.165-.28.285-.58.36-.91.09-.32.12-.59.135-.8.015-.195.015-.54.015-1.005v-.54c-.84 0-1.484.06-1.92.18-1.275.36-1.92 1.17-1.92 2.43l-.035-.02zm9.162 7.027c.03-.06.075-.11.132-.17.362-.243.714-.41 1.05-.5a8.094 8.094 0 011.612-.24c.14-.012.28 0 .41.03.65.06 1.05.168 1.172.33.063.09.099.228.099.39v.15c0 .51-.149 1.11-.424 1.8-.278.69-.664 1.248-1.156 1.68-.073.06-.14.09-.197.09-.03 0-.06 0-.09-.012-.09-.044-.107-.12-.064-.24.54-1.26.806-2.143.806-2.64 0-.15-.03-.27-.087-.344-.145-.166-.55-.257-1.224-.257-.243 0-.533.016-.87.046-.363.045-.7.09-1 .135-.09 0-.148-.014-.18-.044-.03-.03-.036-.047-.02-.077 0-.017.006-.03.02-.063v-.06z",
@@ -31,6 +33,10 @@
   };
 
   function logoMarkup(stock, color) {
+    if (stock.logo === "png") {
+      var src = window.LOGOS_ID ? window.LOGOS_ID[stock.ticker] : "";
+      return '<img src="' + src + '" alt="">';
+    }
     if (stock.logo === "msft") {
       return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
         '<rect x="1.5" y="1.5" width="10" height="10" fill="#F25022"/>' +
@@ -47,58 +53,113 @@
       '<path d="' + LOGOS[stock.logo] + '" fill="' + color + '"/></svg>';
   }
 
-  /* ---------------- stock data (EDGAR-verified, ranked by 10-K revenue) ---------------- */
+  /* ---------------- stock data ----------------
+     U.S.: EDGAR-verified, ranked by 10-K revenue; rev/ni/mcap in
+     USD billions (mcap = latest close x shares outstanding).
+     Indonesia: IDX filings, ranked by FY2025 revenue; rev/ni in
+     IDR billions, mcap in IDR billions. */
 
-  var STOCKS = [
+  var STOCKS_US = [
     { ticker: "AMZN", name: "Amazon", exchange: "NASDAQ", sector: "retail", sectorLabel: "RETAIL",
-      rev: 716.9, ni: 77.7, fiscal: null, brand: "#131A22", accent: "#FF9900",
-      logo: "amazon", logoFill: "#131A22",
+      rev: 716.9, ni: 77.7, mcap: 2826.8, fiscal: null, brand: "#131A22", accent: "#FF9900",
+      logo: "amazon", logoFill: "#131A22", market: "us",
       blurb: "Amazon.com, Inc. — the largest U.S. retailer by revenue, spanning e-commerce, Amazon Web Services cloud infrastructure, advertising and subscription services." },
     { ticker: "WMT", name: "Walmart", exchange: "NYSE", sector: "retail", sectorLabel: "RETAIL",
-      rev: 713.2, ni: 21.9, fiscal: null, brand: "#0071CE", accent: "#FFC220",
-      logo: "walmart", logoFill: "#0071CE",
+      rev: 713.2, ni: 21.9, mcap: 1009.5, fiscal: null, brand: "#0071CE", accent: "#FFC220",
+      logo: "walmart", logoFill: "#0071CE", market: "us",
       blurb: "Walmart Inc. — the largest U.S. grocery and general-merchandise retailer, operating supercenters, discount stores and Sam's Club warehouses nationwide." },
     { ticker: "AAPL", name: "Apple", exchange: "NASDAQ", sector: "bigtech", sectorLabel: "BIG TECH",
-      rev: 478.8, ni: 132.2, fiscal: null, brand: "#000000", accent: null,
-      logo: "apple", logoFill: "#000000",
+      rev: 478.8, ni: 132.2, mcap: 5109.2, fiscal: null, brand: "#000000", accent: null,
+      logo: "apple", logoFill: "#000000", market: "us",
       blurb: "Apple Inc. — designer of the iPhone, Mac and Apple Watch, with a growing services segment spanning the App Store, iCloud and Apple TV+." },
     { ticker: "GOOGL", name: "Alphabet", exchange: "NASDAQ", sector: "cloudai", sectorLabel: "CLOUD & AI",
-      rev: 402.8, ni: 132.2, fiscal: null, brand: "#4285F4", accent: null,
-      logo: "google", logoFill: "#4285F4",
+      rev: 402.8, ni: 132.2, mcap: 3594.6, fiscal: null, brand: "#4285F4", accent: null,
+      logo: "google", logoFill: "#4285F4", market: "us",
       blurb: "Alphabet Inc. — parent company of Google; revenue is led by Search and YouTube advertising, with Google Cloud its fastest-growing segment." },
     { ticker: "BRK.B", name: "Berkshire Hathaway", exchange: "NYSE", sector: "financials", sectorLabel: "FINANCIALS",
-      rev: 371.4, ni: 67.0, fiscal: null, brand: "#0A1F44", accent: null,
-      logo: "brk", logoFill: "#0A1F44",
+      rev: 371.4, ni: 67.0, mcap: 1223.1, fiscal: null, brand: "#0A1F44", accent: null,
+      logo: "brk", logoFill: "#0A1F44", market: "us",
       blurb: "Berkshire Hathaway Inc. — the Omaha conglomerate built by Warren Buffett: insurance, BNSF rail, energy, manufacturing and a large public-equity portfolio." },
     { ticker: "MSFT", name: "Microsoft", exchange: "NASDAQ", sector: "cloudai", sectorLabel: "CLOUD & AI",
-      rev: 331.8, ni: 133.7, fiscal: "FY2026", brand: "#00A4EF", accent: null,
-      logo: "msft", logoFill: null,
+      rev: 331.8, ni: 133.7, mcap: 3528.4, fiscal: "FY2026", brand: "#00A4EF", accent: null,
+      logo: "msft", logoFill: null, market: "us",
       blurb: "Microsoft Corporation — Azure cloud, Microsoft 365, Windows and LinkedIn; FY2026 growth was driven by cloud and AI services." },
     { ticker: "NVDA", name: "NVIDIA", exchange: "NASDAQ", sector: "semiconductors", sectorLabel: "SEMICONDUCTORS",
-      rev: 215.9, ni: 120.1, fiscal: null, brand: "#76B900", accent: null,
-      logo: "nvidia", logoFill: "#76B900",
+      rev: 215.9, ni: 120.1, mcap: 3681.0, fiscal: null, brand: "#76B900", accent: null,
+      logo: "nvidia", logoFill: "#76B900", market: "us",
       blurb: "NVIDIA Corporation — designer of the GPUs and accelerated-computing platforms that power most large-scale AI training and inference." },
     { ticker: "META", name: "Meta Platforms", exchange: "NASDAQ", sector: "bigtech", sectorLabel: "BIG TECH",
-      rev: 201.0, ni: 60.5, fiscal: null, brand: "#0082FB", accent: null,
-      logo: "meta", logoFill: "#0082FB",
+      rev: 201.0, ni: 60.5, mcap: 1638.4, fiscal: null, brand: "#0082FB", accent: null,
+      logo: "meta", logoFill: "#0082FB", market: "us",
       blurb: "Meta Platforms, Inc. — operator of Facebook, Instagram, WhatsApp and Messenger; nearly all revenue comes from advertising." },
     { ticker: "JPM", name: "JPMorgan Chase", exchange: "NYSE", sector: "financials", sectorLabel: "FINANCIALS",
-      rev: 182.4, ni: 57.0, fiscal: null, brand: "#2B2118", accent: null,
-      logo: "chase", logoFill: "#117ACA",
+      rev: 182.4, ni: 57.0, mcap: 867.2, fiscal: null, brand: "#2B2118", accent: null,
+      logo: "chase", logoFill: "#117ACA", market: "us",
       blurb: "JPMorgan Chase & Co. — the largest U.S. bank by assets and deposits, spanning consumer banking, investment banking, markets and asset management." },
     { ticker: "TSLA", name: "Tesla", exchange: "NASDAQ", sector: "automotive", sectorLabel: "AUTOMOTIVE",
-      rev: 94.8, ni: 3.8, fiscal: "FY2025", brand: "#CC0000", accent: null,
-      logo: "tesla", logoFill: "#CC0000",
+      rev: 94.8, ni: 3.8, mcap: 1684.7, fiscal: "FY2025", brand: "#CC0000", accent: null,
+      logo: "tesla", logoFill: "#CC0000", market: "us",
       blurb: "Tesla, Inc. — electric vehicles, energy storage and generation, plus AI programmes spanning self-driving and the Optimus humanoid robot." }
   ];
 
-  var N = STOCKS.length;     /* 10 */
-  var LOOPS = 3;             /* 30 virtual tapes */
+  var STOCKS_ID = [
+    { ticker: "BMRI", name: "Bank Mandiri", exchange: "IDX", sector: "financials", sectorLabel: "FINANCIALS",
+      rev: 144817, ni: 56294, mcap: 383500, fiscal: null, brand: "#003399", accent: "#F2A900",
+      logo: "png", logoFill: null, market: "id",
+      blurb: "Bank Mandiri is Indonesia's largest bank by total assets (Rp2,830 trillion at FY2025) and a state-owned lender spanning corporate, commercial and retail banking." },
+    { ticker: "BBRI", name: "Bank Rakyat Indonesia", exchange: "IDX", sector: "financials", sectorLabel: "FINANCIALS",
+      rev: 140209, ni: 56652, mcap: 467600, fiscal: null, brand: "#00529C", accent: "#F58220",
+      logo: "png", logoFill: null, market: "id",
+      blurb: "Bank Rakyat Indonesia is the country's largest micro and SME lender, a state-owned bank with Indonesia's widest branch and agent network." },
+    { ticker: "BBCA", name: "Bank Central Asia", exchange: "IDX", sector: "financials", sectorLabel: "FINANCIALS",
+      rev: 107986, ni: 57537, mcap: 746300, fiscal: null, brand: "#0066AE", accent: "#8DC63F",
+      logo: "png", logoFill: null, market: "id",
+      blurb: "Bank Central Asia is Indonesia's largest private (non-state-owned) bank and its leading transaction-banking franchise — and the most profitable of the three (FY2025 net income Rp57.5 trillion)." }
+  ];
+
+  var SECTOR_TABS = {
+    us: [
+      { key: "all", label: "ALL" },
+      { key: "bigtech", label: "BIG TECH" },
+      { key: "cloudai", label: "CLOUD & AI" },
+      { key: "retail", label: "RETAIL" },
+      { key: "financials", label: "FINANCE" },
+      { key: "semiconductors", label: "SEMI" },
+      { key: "automotive", label: "AUTO" }
+    ],
+    indo: [
+      { key: "all", label: "ALL" },
+      { key: "financials", label: "FINANCE" }
+    ]
+  };
+
+  var LOOPS = 3;             /* stocks x 3 loops of virtual tapes */
+  var stocks = STOCKS_US;    /* active dataset */
+  var N = stocks.length;
   var TOTAL = N * LOOPS;
 
   function sectorOf(stock) { return stock.sector; }
-  function money(v) { return "$" + v.toFixed(1) + "B"; }
-  function rankLabel(i) { return "RANK " + ("0" + (i + 1)).slice(-2); }
+  function isID(stock) { return stock.market === "id"; }
+
+  /* Money values are stored in billions of the stock's currency. */
+  function fmtMoneyB(stock, v) {
+    if (isID(stock)) {
+      return v >= 1000 ? "Rp" + (v / 1000).toFixed(1) + "T" : "Rp" + v.toFixed(1) + "B";
+    }
+    return "$" + v.toFixed(1) + "B";
+  }
+  function fmtMcap(stock) {
+    if (isID(stock)) {
+      return stock.mcap >= 1000
+        ? "Rp" + (stock.mcap / 1000).toFixed(1) + "T"
+        : "Rp" + stock.mcap.toFixed(1) + "B";
+    }
+    return stock.mcap >= 1000
+      ? "$" + (stock.mcap / 1000).toFixed(2) + "T"
+      : "$" + stock.mcap.toFixed(1) + "B";
+  }
+  function rankLabel(i) { return "RANK " + (i + 1); }
+  function slugOf(stock) { return stock.ticker.toLowerCase().replace(/\./g, ""); }
 
   /* ---------------- elements ---------------- */
 
@@ -108,21 +169,29 @@
   var cursorEl = document.getElementById("cursor");
   var prevBtn = document.getElementById("prevBtn");
   var nextBtn = document.getElementById("nextBtn");
-  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var sectorNav = document.getElementById("sectorNav");
+  var tabs = [];
   var indicator = document.querySelector(".decades .indicator");
   var marketBtns = Array.prototype.slice.call(document.querySelectorAll(".market-btn"));
-  var topbarRight = document.querySelector(".topbar-right .lbl");
   var masks = {
     title: document.getElementById("capTitleMask"),
     sub: document.getElementById("capSubMask"),
-    year: document.getElementById("capYearMask")
+    stats: [
+      document.getElementById("capRankMask"),
+      document.getElementById("capRevMask"),
+      document.getElementById("capEarnMask"),
+      document.getElementById("capMcapMask")
+    ]
   };
   var detail = document.getElementById("detail");
   var closeBtn = document.getElementById("detailClose");
   var detailKicker = document.getElementById("detailKicker");
+  var detailLogo = document.getElementById("detailLogo");
   var detailTitle = document.getElementById("detailTitle");
   var detailMeta = document.getElementById("detailMeta");
   var detailSynopsis = document.getElementById("detailSynopsis");
+  var detailCredit = document.getElementById("detailCredit");
+  var archiveLink = document.getElementById("archiveLink");
   var filingLink = document.getElementById("filingLink");
   var detailPoster = document.getElementById("detailPoster");
   var statementsEl = document.getElementById("statements");
@@ -130,8 +199,8 @@
   /* ---------------- state ---------------- */
 
   var W = window.innerWidth, H = 0, ws = 0, d = 0, gap = 0;
-  var market = "us";              /* "us" | "indo" (indo is an empty state) */
-  var s = 0, T = 0;               /* scroll position / target (AMZN) */
+  var market = "us";              /* "us" | "indo" */
+  var s = 0, T = 0;               /* scroll position / target */
   var active = -1;
   var isOpen = false, closing = false;
   var dragging = false;
@@ -162,13 +231,18 @@
   /* ---------------- face content builders ---------------- */
 
   function spineColor(stock) { return stock.accent ? stock.accent : "#FFFFFF"; }
+  function spineInk(stock) { return isID(stock) ? "#FFFFFF" : spineColor(stock); }
 
   function spineInner(stock) {
-    var color = spineColor(stock);
+    var color = spineInk(stock);
+    var top = isID(stock)
+      ? '<span class="spine-mono">' + stock.ticker + "</span>"
+      : logoMarkup(stock, color);
+    var tag = isID(stock) ? "IDX" : "10-K";
     return '<span class="spine-inner">' +
-      '<span class="spine-logo">' + logoMarkup(stock, color) + "</span>" +
+      '<span class="spine-logo">' + top + "</span>" +
       '<span class="spine-title"><span>' + stock.ticker + "</span></span>" +
-      '<span class="spine-foot"><span class="spine-tag">10-K</span></span>' +
+      '<span class="spine-foot"><span class="spine-tag">' + tag + "</span></span>" +
       '<span class="spine-edge" aria-hidden="true"></span>' +
       "</span>";
   }
@@ -181,46 +255,82 @@
       "</span>";
   }
 
-  /* ---------------- build tapes ---------------- */
+  /* ---------------- build tapes + tabs (per active dataset) ---------------- */
 
-  for (var v = 0; v < TOTAL; v++) {
-    (function (v) {
-      var stock = STOCKS[v % N];
-      var el = document.createElement("button");
-      el.type = "button";
-      el.className = "tape";
-      el.setAttribute("aria-label", stock.name + " (" + stock.ticker + ")");
+  function buildTapes() {
+    stage.innerHTML = "";
+    tapes = [];
+    TOTAL = N * LOOPS;
+    for (var v = 0; v < TOTAL; v++) {
+      (function (v) {
+        var stock = stocks[v % N];
+        var el = document.createElement("button");
+        el.type = "button";
+        el.className = "tape";
+        el.setAttribute("aria-label", stock.name + " (" + stock.ticker + ")");
 
-      var sp = document.createElement("span");
-      sp.className = "face sp";
-      sp.style.backgroundColor = stock.brand;
-      sp.style.color = spineColor(stock);
-      sp.innerHTML = spineInner(stock);
+        var sp = document.createElement("span");
+        sp.className = "face sp";
+        sp.style.backgroundColor = stock.brand;
+        sp.style.color = spineInk(stock);
+        sp.innerHTML = spineInner(stock);
 
-      var cv = document.createElement("span");
-      cv.className = "face cv";
-      cv.style.backgroundColor = "#F4F2ED";
-      cv.style.color = "#141414";
-      cv.innerHTML = coverInner(stock);
+        var cv = document.createElement("span");
+        cv.className = "face cv";
+        cv.style.backgroundColor = "#F4F2ED";
+        cv.style.color = "#141414";
+        cv.innerHTML = coverInner(stock);
 
-      el.appendChild(sp);
-      el.appendChild(cv);
-      stage.appendChild(el);
+        el.appendChild(sp);
+        el.appendChild(cv);
+        stage.appendChild(el);
 
-      var tp = { v: v, el: el, sp: sp, cv: cv, lift: 0, r: 0 };
-      tapes.push(tp);
+        var tp = { v: v, el: el, sp: sp, cv: cv, lift: 0, r: 0 };
+        tapes.push(tp);
 
-      el.addEventListener("click", function () {
-        if (suppressClick) { suppressClick = false; return; }
-        if (isOpen || market !== "us") return;
-        var r = tp.r;
-        if (Math.abs(r) < 0.5) openDetail();
-        else T = Math.round(T + r);
-      });
-      el.addEventListener("pointerenter", function () { hover = v; });
-      el.addEventListener("pointerleave", function () { if (hover === v) hover = -1; });
-    })(v);
+        el.addEventListener("click", function () {
+          if (suppressClick) { suppressClick = false; return; }
+          if (isOpen) return;
+          var r = tp.r;
+          if (Math.abs(r) < 0.5) openDetail();
+          else T = Math.round(T + r);
+        });
+        el.addEventListener("pointerenter", function () { hover = v; });
+        el.addEventListener("pointerleave", function () { if (hover === v) hover = -1; });
+      })(v);
+    }
   }
+
+  function buildTabs() {
+    Array.prototype.slice.call(sectorNav.querySelectorAll(".tab")).forEach(function (t) {
+      t.remove();
+    });
+    tabs = [];
+    SECTOR_TABS[market].forEach(function (def) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "tab lbl";
+      b.setAttribute("data-sector", def.key);
+      b.textContent = def.label;
+      sectorNav.appendChild(b);
+      tabs.push(b);
+    });
+  }
+
+  sectorNav.addEventListener("click", function (e) {
+    var tab = e.target && e.target.closest ? e.target.closest(".tab") : null;
+    if (!tab || isOpen) return;
+    var sector = tab.getAttribute("data-sector");
+    var idx = 0;
+    if (sector !== "all") {
+      for (var i = 0; i < N; i++) {
+        if (sectorOf(stocks[i]) === sector) { idx = i; break; }
+      }
+    }
+    var current = mod(Math.round(T), N);
+    var delta = mod(idx - current + N / 2, N) - N / 2;
+    T = Math.round(T) + delta;
+  });
 
   /* ---------------- measure ---------------- */
 
@@ -295,10 +405,18 @@
 
   function setActive(i, dir, initial) {
     active = mod(i, N);
-    var st = STOCKS[active];
+    var st = stocks[active];
     captionLine(masks.title, st.name, dir, initial);
     captionLine(masks.sub, st.ticker + " · " + st.exchange, dir, initial);
-    captionLine(masks.year, rankLabel(active) + " · REVENUE " + money(st.rev), dir, initial);
+    var stats = [
+      rankLabel(active),
+      "REVENUE " + fmtMoneyB(st, st.rev),
+      "EARNINGS " + fmtMoneyB(st, st.ni),
+      "MARKET CAP " + fmtMcap(st)
+    ];
+    stats.forEach(function (value, k) {
+      captionLine(masks.stats[k], value, dir, initial);
+    });
     var sec = sectorOf(st);
     tabs.forEach(function (t) {
       if (t.getAttribute("data-sector") === sec) t.setAttribute("aria-current", "true");
@@ -310,7 +428,7 @@
   /* ---------------- navigation ---------------- */
 
   function move(n) {
-    if (isOpen || market !== "us") return;
+    if (isOpen) return;
     T = Math.round(T) + n;
   }
 
@@ -318,29 +436,10 @@
   nextBtn.addEventListener("click", function () { move(1); });
   playBtn.addEventListener("click", function () { openDetail(); });
 
-  tabs.forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      if (isOpen || market !== "us") return;
-      var sector = tab.getAttribute("data-sector");
-      var idx = 0;
-      if (sector !== "all") {
-        for (var i = 0; i < N; i++) {
-          if (sectorOf(STOCKS[i]) === sector) { idx = i; break; }
-        }
-      }
-      var current = mod(Math.round(T), N);
-      var delta = mod(idx - current + N / 2, N) - N / 2;
-      T = Math.round(T) + delta;
-    });
-  });
-
   /* ---------------- market switch ----------------
-     "indo" is an empty state for now (the owner will add IDX
-     stocks later): the stage, arrows and sector nav are parked
-     via body[data-market="indo"] CSS, every shelf input is
-     guarded on market !== "us", and the caption shows a
-     coming-soon card. Switching back restores the US shelf and
-     re-sets the caption to the featured stock instantly. */
+     Swaps the active dataset: tapes and sector tabs are rebuilt
+     for the newly selected market and the shelf restarts at its
+     first stock. Both markets are fully functional. */
 
   function setMarket(m) {
     if (m === market) return;
@@ -351,15 +450,16 @@
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
-    if (m === "indo") {
-      topbarRight.textContent = "INDO STOCK · IDX";
-      captionLine(masks.title, "Indonesian Stocks", 1, true);
-      captionLine(masks.sub, "INDO · IDX", 1, true);
-      captionLine(masks.year, "COMING SOON", 1, true);
-    } else {
-      topbarRight.textContent = "TOP 10 · U.S. STOCKS";
-      setActive(active, 1, true);
-    }
+    stocks = m === "indo" ? STOCKS_ID : STOCKS_US;
+    N = stocks.length;
+    s = 0; T = 0;
+    hover = -1;
+    dragging = false;
+    dragState = null;
+    active = -1;
+    buildTapes();
+    buildTabs();
+    setActive(0, 1, true);
   }
 
   marketBtns.forEach(function (b) {
@@ -371,7 +471,7 @@
   /* ---------------- wheel + drag on the shelf ---------------- */
 
   shelf.addEventListener("wheel", function (e) {
-    if (isOpen || market !== "us") return;
+    if (isOpen) return;
     e.preventDefault();
     var delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
     T += delta / (ws + gap) * 0.5;
@@ -380,7 +480,7 @@
   }, { passive: false });
 
   shelf.addEventListener("pointerdown", function (e) {
-    if (isOpen || market !== "us") return;
+    if (isOpen) return;
     dragState = { x: e.clientX, target: T };
     dragging = false;
     try { shelf.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
@@ -486,20 +586,24 @@
   }
 
   function renderStatements(st) {
-    var data = window.FINANCIALS ? window.FINANCIALS[st.ticker] : null;
+    var id = isID(st);
+    var book = id ? window.FINANCIALS_ID : window.FINANCIALS;
+    var data = book ? book[st.ticker] : null;
     if (!data) { statementsEl.innerHTML = ""; return; }
+    var cur = id ? "IDR" : "USD";
     var years = data.fiscalYears;
     var latestEnd = data.periodEnds[data.periodEnds.length - 1];
     statementsEl.innerHTML =
       '<div class="statements-head">' +
         '<span class="lbl muted">FINANCIAL STATEMENTS</span>' +
-        '<span class="lbl muted statements-period">FORM 10-K &middot; FY ENDED ' +
+        '<span class="lbl muted statements-period">' +
+          (id ? "LAPORAN KEUANGAN" : "FORM 10-K") + " &middot; FY ENDED " +
           humanDate(latestEnd) + "</span>" +
       "</div>" +
       '<div class="sheets">' +
-        sheetCard("01", "Income Statement", data.income, years, "USD MILLIONS &middot; EPS IN USD") +
-        sheetCard("02", "Balance Sheet", data.balance, years, "USD MILLIONS") +
-        sheetCard("03", "Cash Flow Statement", data.cashflow, years, "USD MILLIONS") +
+        sheetCard("01", "Income Statement", data.income, years, cur + " MILLIONS &middot; EPS IN " + cur) +
+        sheetCard("02", "Balance Sheet", data.balance, years, cur + " MILLIONS") +
+        sheetCard("03", "Cash Flow Statement", data.cashflow, years, cur + " MILLIONS") +
       "</div>";
   }
 
@@ -535,22 +639,46 @@
   }
 
   function openDetail() {
-    if (isOpen || market !== "us") return;
+    if (isOpen) return;
     isOpen = true;
     T = Math.round(s);
     s = T;
     var idx = mod(Math.round(s), N);
-    var st = STOCKS[idx];
+    var st = stocks[idx];
+    var id = isID(st);
     detailKicker.textContent = st.ticker + " · " + st.exchange + " · " + st.sectorLabel;
+    detailLogo.innerHTML = logoMarkup(st, st.logoFill);
     detailTitle.textContent = st.name;
-    var formLabel = st.fiscal ? st.fiscal + " FORM 10-K" : "FORM 10-K";
-    detailMeta.textContent = rankLabel(idx) + " / " + formLabel + " / REVENUE " + money(st.rev) +
-      (st.ni !== null ? " · NET INCOME " + money(st.ni) : "");
-    detailSynopsis.textContent = st.blurb + " Its latest Form 10-K reports revenue of " +
-      money(st.rev) + (st.ni !== null ? " and net income of " + money(st.ni) + "." : ".");
-    var cik = st.ticker === "BRK.B" ? "BRK" : st.ticker;
-    filingLink.href = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=" +
-      cik + "&type=10-K";
+    var formLabel;
+    if (id) {
+      var fin = window.FINANCIALS_ID ? window.FINANCIALS_ID[st.ticker] : null;
+      var lastFy = fin && fin.fiscalYears ? fin.fiscalYears[fin.fiscalYears.length - 1] : 2025;
+      formLabel = "LAPORAN KEUANGAN FY" + lastFy;
+    } else {
+      formLabel = st.fiscal ? st.fiscal + " FORM 10-K" : "FORM 10-K";
+    }
+    detailMeta.textContent = rankLabel(idx) + " / " + formLabel +
+      " / REVENUE " + fmtMoneyB(st, st.rev) +
+      (st.ni !== null ? " · NET INCOME " + fmtMoneyB(st, st.ni) : "") +
+      " · MARKET CAP " + fmtMcap(st);
+    detailSynopsis.textContent = st.blurb + (id
+      ? " Its latest annual report reports revenue of " + fmtMoneyB(st, st.rev) +
+        " and net income of " + fmtMoneyB(st, st.ni) + "."
+      : " Its latest Form 10-K reports revenue of " + fmtMoneyB(st, st.rev) +
+        (st.ni !== null ? " and net income of " + fmtMoneyB(st, st.ni) + "." : "."));
+    detailCredit.textContent = id
+      ? "Source: IDX company filings"
+      : "Source: SEC EDGAR (Form 10-K)";
+    archiveLink.href = "/stocks/" + slugOf(st);
+    if (id) {
+      filingLink.href = "https://www.idx.co.id/id/perusahaan-tercatat/profil-perusahaan-tercatat/" + st.ticker;
+      filingLink.textContent = "IDX PROFILE \u2197";
+    } else {
+      var cik = st.ticker === "BRK.B" ? "BRK" : st.ticker;
+      filingLink.href = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=" +
+        cik + "&type=10-K";
+      filingLink.textContent = "SEC EDGAR FILING \u2197";
+    }
 
     detailPoster.innerHTML = "";
     var poster = document.createElement("div");
@@ -652,13 +780,13 @@
     }
 
     var nextActive = mod(Math.round(s), N);
-    if (nextActive !== active && market === "us") {
+    if (nextActive !== active) {
       setActive(nextActive, Math.sign(T - s) || 1);
     }
 
     /* mouse tilt */
     var cyShelf = window.innerHeight / 2;
-    var inCover = market === "us" && !isOpen &&
+    var inCover = !isOpen &&
       Math.abs(mx - W / 2) < 0.55 * d &&
       Math.abs(my - cyShelf) < 0.55 * H &&
       Math.abs(T - s) < 0.3;
@@ -695,11 +823,10 @@
       tp.el.tabIndex = Math.abs(r) < 7 ? 0 : -1;
     }
 
-    /* play button (parked while the INDO empty state is showing) */
+    /* play button */
     var p = smooth(clamp(1 - Math.abs(T - s) * 3, 0, 1));
-    var playOff = isOpen || market !== "us";
-    playBtn.style.transform = "scale(" + (playOff ? 0 : p) + ")";
-    playBtn.style.pointerEvents = (playOff || p < 0.5) ? "none" : "auto";
+    playBtn.style.transform = "scale(" + (isOpen ? 0 : p) + ")";
+    playBtn.style.pointerEvents = (isOpen || p < 0.5) ? "none" : "auto";
 
     /* custom cursor */
     var cf = 1 - Math.exp(-16 * dt);
@@ -718,6 +845,8 @@
 
   /* ---------------- init ---------------- */
 
+  buildTabs();
+  buildTapes();
   measure();
   window.addEventListener("resize", measure);
   window.addEventListener("load", measure);
