@@ -72,7 +72,14 @@ const annualID = mergeTickers(
 for (const t of Object.keys(annualID)) {
   if (!annualID[t].currency) annualID[t].currency = t === "BYAN" ? "USD" : "IDR";
 }
-const quartUS = readJson("financials-quarterly.json");
+/* US quarterly statements are stored compactly — one file per ticker
+   under financials-quarterly/ (row metadata once, per-year
+   [values, derived] pairs aligned to it). Pages embed the compact
+   form; stocks/chart.js expands it back at load. */
+const quartUS = {};
+for (const t of ["AMZN", "WMT", "AAPL", "GOOGL", "BRK.B", "MSFT", "NVDA", "META", "JPM", "TSLA"]) {
+  quartUS[t] = readJson(`financials-quarterly/${t.replace(".", "")}.json`);
+}
 const quartID = mergeTickers(
   readJson("financials-id-quarterly.json"),
   readJson("financials-id2-quarterly.json")
@@ -525,6 +532,26 @@ const CHART_JS = `/* ===========================================================
 (function () {
   "use strict";
   var D = JSON.parse(document.getElementById("stock-data").textContent);
+
+  /* US pages embed quarterly statements in compact form (row metadata
+     once + per-year [values, derived] pairs); expand to the full shape
+     before anything reads D.quarterly. ID pages embed the full shape
+     already and pass through untouched. */
+  if (D.quarterly && D.quarterly.rows) {
+    var qYears = {};
+    Object.keys(D.quarterly.years).forEach(function (y) {
+      var srcY = D.quarterly.years[y];
+      var outY = {};
+      ["income", "balance", "cashflow"].forEach(function (sec) {
+        outY[sec] = D.quarterly.rows[sec].map(function (m, i) {
+          var pair = srcY[sec][i];
+          return { key: m.key, label: m.label, concept: m.concept, values: pair[0], derived: pair[1] };
+        });
+      });
+      qYears[y] = outY;
+    });
+    D.quarterly = { years: qYears };
+  }
 
   /* ---------------- formatting ---------------- */
   function group(s) { return String(s).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ","); }
@@ -1092,9 +1119,10 @@ function buildPage(st, rank, mkt, annual, quarterly) {
   const cur = id ? (annual.currency || "IDR") : "USD";
   const latestEnd = annual.periodEnds[annual.periodEnds.length - 1];
 
+  const rowDerived = (r) => (Array.isArray(r) ? r[1] : r.derived) || [];
   const hasDerived = quarterly ? Object.values(quarterly.years).some((yr) =>
     ["income", "balance", "cashflow"].some((sec) =>
-      yr[sec].some((r) => (r.derived || []).some(Boolean)))) : false;
+      yr[sec].some((r) => rowDerived(r).some(Boolean)))) : false;
 
   const yr0 = (mkt.performance.yearlyReturns || [])[0] || {};
 

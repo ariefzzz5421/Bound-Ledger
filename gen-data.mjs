@@ -76,13 +76,16 @@ writeFileSync(
 );
 
 /* ---- U.S. quarterly financial statements ---- */
-const finUSQ = readJson("financials-quarterly.json");
+const finUSQ = {};
+for (const t of ["AMZN", "WMT", "AAPL", "GOOGL", "BRK.B", "MSFT", "NVDA", "META", "JPM", "TSLA"]) {
+  finUSQ[t] = readJson(`financials-quarterly/${t.replace(".", "")}.json`);
+}
 writeFileSync(
   `${DIR}/financials-q.js`,
   banner([
     "Bound Ledger — U.S. quarterly financial statements (generated)",
-    "Source: SEC EDGAR Form 10-Q / 10-K filings (see",
-    "financials-quarterly.json for provenance).",
+    "Source: SEC EDGAR Form 10-Q / 10-K filings (see the",
+    "financials-quarterly/ directory for provenance).",
     "Values are USD millions; Diluted EPS in USD."
   ]) +
     "window.FINANCIALS_Q = " + JSON.stringify(finUSQ) + ";\n"
