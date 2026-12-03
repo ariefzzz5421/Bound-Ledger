@@ -1,0 +1,5204 @@
+{
+ "BBCA": {
+  "fiscalYears": [
+   2024,
+   2025,
+   2026
+  ],
+  "years": {
+   "2024": {
+    "quarterEnds": [
+     null,
+     null,
+     "2024-09-30",
+     "2024-12-31"
+    ],
+    "income": [
+     {
+      "key": "revenue",
+      "label": "Revenue",
+      "concept": "google:totalOperatingIncome",
+      "values": [
+       null,
+       null,
+       26901491,
+       26348324
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "costOfRevenue",
+      "label": "Cost of revenue",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "grossProfit",
+      "label": "Gross profit",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "rd",
+      "label": "Research & development",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "sga",
+      "label": "Selling, general & administrative",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "operatingExpenses",
+      "label": "Operating expenses",
+      "concept": "google:totalOperatingExpenses",
+      "values": [
+       null,
+       null,
+       9277803,
+       8976728
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "concept": "google:operatingIncome",
+      "values": [
+       null,
+       null,
+       17623688,
+       17371596
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "pretax",
+      "label": "Income before taxes",
+      "concept": "google:incomeBeforeTaxes",
+      "values": [
+       null,
+       null,
+       17623688,
+       17371596
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "tax",
+      "label": "Income tax expense",
+      "concept": "google:incomeTaxExpense",
+      "values": [
+       null,
+       null,
+       3413298,
+       3608211
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "netIncome",
+      "label": "Net income",
+      "concept": "google:netIncome",
+      "values": [
+       null,
+       null,
+       14197679,
+       13762442
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "epsDiluted",
+      "label": "Diluted EPS",
+      "concept": "google:epsDiluted",
+      "values": [
+       null,
+       null,
+       115.0,
+       111.83
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ],
+    "balance": [
+     {
+      "key": "cash",
+      "label": "Cash & equivalents",
+      "concept": "google:cashAndEquivalents",
+      "values": [
+       null,
+       null,
+       37004780,
+       49073750
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "shortTermInvestments",
+      "label": "Short-term investments",
+      "concept": "google:cashAndShortTermInvestmentsBucket",
+      "values": [
+       null,
+       null,
+       67814372,
+       72102140
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "securities",
+      "label": "Securities",
+      "concept": "google:investmentSecurities",
+      "values": [
+       null,
+       null,
+       381388824,
+       371151957
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "loans",
+      "label": "Loans",
+      "concept": "google:notCarriedForIdxBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "receivables",
+      "label": "Accounts receivable",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "inventory",
+      "label": "Inventory",
+      "concept": "google:notApplicable",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalCurrentAssets",
+      "label": "Total current assets",
+      "concept": "google:noCurrentClassification",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "ppe",
+      "label": "Property & equipment, net",
+      "concept": "google:notCarried",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalAssets",
+      "label": "Total assets",
+      "concept": "google:totalAssets",
+      "values": [
+       null,
+       null,
+       1433701780,
+       1449301328
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "payables",
+      "label": "Accounts payable",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "deposits",
+      "label": "Deposits (third-party funds)",
+      "concept": "google:customerDeposits",
+      "values": [
+       null,
+       null,
+       1121613777,
+       1127781644
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalCurrentLiabilities",
+      "label": "Total current liabilities",
+      "concept": "google:noCurrentClassification",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "longTermDebt",
+      "label": "Long-term debt",
+      "concept": "google:longTermDebt",
+      "values": [
+       null,
+       null,
+       436051,
+       361334
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalLiabilities",
+      "label": "Total liabilities",
+      "concept": "google:totalLiabilities",
+      "values": [
+       null,
+       null,
+       1177740462,
+       1186466241
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalEquity",
+      "label": "Total equity",
+      "concept": "google:totalEquity",
+      "values": [
+       null,
+       null,
+       255961318,
+       262835087
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ],
+    "cashflow": [
+     {
+      "key": "operatingCashFlow",
+      "label": "Operating cash flow",
+      "concept": "google:netCashFromOperations",
+      "values": [
+       null,
+       null,
+       24637509,
+       -21793563
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "capex",
+      "label": "Capital expenditures",
+      "concept": "google:capitalExpenditures",
+      "values": [
+       null,
+       null,
+       1385261,
+       1706783
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "investingCashFlow",
+      "label": "Investing cash flow",
+      "concept": "google:netCashFromInvesting",
+      "values": [
+       null,
+       null,
+       -38428096,
+       9151282
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "financingCashFlow",
+      "label": "Financing cash flow",
+      "concept": "google:netCashFromFinancing",
+      "values": [
+       null,
+       null,
+       2708572,
+       -3323496
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "dividends",
+      "label": "Dividends paid",
+      "concept": "google:dividendsPaid",
+      "values": [
+       null,
+       null,
+       0,
+       6163752
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "buybacks",
+      "label": "Share repurchases",
+      "concept": "google:notCarried",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "freeCashFlow",
+      "label": "Free cash flow (derived)",
+      "concept": "derived:operatingCashFlow-capex",
+      "values": [
+       null,
+       null,
+       23252248,
+       -23500346
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ]
+   },
+   "2025": {
+    "quarterEnds": [
+     "2025-03-31",
+     "2025-06-30",
+     "2025-09-30",
+     "2025-12-31"
+    ],
+    "income": [
+     {
+      "key": "revenue",
+      "label": "Revenue",
+      "concept": "google:totalOperatingIncome",
+      "values": [
+       26103194,
+       26861367,
+       26846903,
+       25637477
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "costOfRevenue",
+      "label": "Cost of revenue",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "grossProfit",
+      "label": "Gross profit",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "rd",
+      "label": "Research & development",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "sga",
+      "label": "Selling, general & administrative",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "operatingExpenses",
+      "label": "Operating expenses",
+      "concept": "google:totalOperatingExpenses",
+      "values": [
+       8647532,
+       8523370,
+       8873618,
+       8143545
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "concept": "google:operatingIncome",
+      "values": [
+       17455662,
+       18337997,
+       17973285,
+       17493932
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "pretax",
+      "label": "Income before taxes",
+      "concept": "google:incomeBeforeTaxes",
+      "values": [
+       17455662,
+       18337997,
+       17973285,
+       17493932
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "tax",
+      "label": "Income tax expense",
+      "concept": "google:incomeTaxExpense",
+      "values": [
+       3308672,
+       3462018,
+       3582791,
+       3344302
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "netIncome",
+      "label": "Net income",
+      "concept": "google:netIncome",
+      "values": [
+       14146131,
+       14870283,
+       14381001,
+       14139872
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "epsDiluted",
+      "label": "Diluted EPS",
+      "concept": "google:epsDiluted",
+      "values": [
+       115.0,
+       120.4,
+       116.6,
+       114.85
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ],
+    "balance": [
+     {
+      "key": "cash",
+      "label": "Cash & equivalents",
+      "concept": "google:cashAndEquivalents",
+      "values": [
+       59847980,
+       55032266,
+       40041542,
+       39780282
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "shortTermInvestments",
+      "label": "Short-term investments",
+      "concept": "google:cashAndShortTermInvestmentsBucket",
+      "values": [
+       106134126,
+       89808747,
+       90685640,
+       81056682
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "securities",
+      "label": "Securities",
+      "concept": "google:investmentSecurities",
+      "values": [
+       377096325,
+       361024819,
+       394442543,
+       409421000
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "loans",
+      "label": "Loans",
+      "concept": "google:notCarriedForIdxBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "receivables",
+      "label": "Accounts receivable",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "inventory",
+      "label": "Inventory",
+      "concept": "google:notApplicable",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalCurrentAssets",
+      "label": "Total current assets",
+      "concept": "google:noCurrentClassification",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "ppe",
+      "label": "Property & equipment, net",
+      "concept": "google:notCarried",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalAssets",
+      "label": "Total assets",
+      "concept": "google:totalAssets",
+      "values": [
+       1533763445,
+       1504118975,
+       1538501812,
+       1586828536
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "payables",
+      "label": "Accounts payable",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "deposits",
+      "label": "Deposits (third-party funds)",
+      "concept": "google:customerDeposits",
+      "values": [
+       1188238465,
+       1183974434,
+       1200213980,
+       1242492315
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalCurrentLiabilities",
+      "label": "Total current liabilities",
+      "concept": "google:noCurrentClassification",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "longTermDebt",
+      "label": "Long-term debt",
+      "concept": "google:longTermDebt",
+      "values": [
+       310681,
+       273366,
+       245805,
+       65000
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalLiabilities",
+      "label": "Total liabilities",
+      "concept": "google:totalLiabilities",
+      "values": [
+       1287242936,
+       1242318069,
+       1261866404,
+       1305140981
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalEquity",
+      "label": "Total equity",
+      "concept": "google:totalEquity",
+      "values": [
+       246520509,
+       261800906,
+       276635408,
+       281687555
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ],
+    "cashflow": [
+     {
+      "key": "operatingCashFlow",
+      "label": "Operating cash flow",
+      "concept": "google:netCashFromOperations",
+      "values": [
+       -22629447,
+       8326947,
+       10983755,
+       -31053356
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "capex",
+      "label": "Capital expenditures",
+      "concept": "google:capitalExpenditures",
+      "values": [
+       311014,
+       93300,
+       399219,
+       1111396
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "investingCashFlow",
+      "label": "Investing cash flow",
+      "concept": "google:netCashFromInvesting",
+      "values": [
+       -4300805,
+       17377349,
+       -31536635,
+       -15230835
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "financingCashFlow",
+      "label": "Financing cash flow",
+      "concept": "google:netCashFromFinancing",
+      "values": [
+       57810618,
+       -35667445,
+       14411608,
+       33617468
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "dividends",
+      "label": "Dividends paid",
+      "concept": "google:dividendsPaid",
+      "values": [
+       null,
+       30818763,
+       0,
+       6776284
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "buybacks",
+      "label": "Share repurchases",
+      "concept": "google:notCarried",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "freeCashFlow",
+      "label": "Free cash flow (derived)",
+      "concept": "derived:operatingCashFlow-capex",
+      "values": [
+       -22940461,
+       8233647,
+       10584536,
+       -32164752
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ]
+   },
+   "2026": {
+    "quarterEnds": [
+     "2026-03-31",
+     "2026-06-30",
+     "2026-09-30",
+     null
+    ],
+    "income": [
+     {
+      "key": "revenue",
+      "label": "Revenue",
+      "concept": "google:totalOperatingIncome",
+      "values": [
+       26746822,
+       27527305,
+       28903782,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "costOfRevenue",
+      "label": "Cost of revenue",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "grossProfit",
+      "label": "Gross profit",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "rd",
+      "label": "Research & development",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "sga",
+      "label": "Selling, general & administrative",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "operatingExpenses",
+      "label": "Operating expenses",
+      "concept": "google:totalOperatingExpenses",
+      "values": [
+       8669750,
+       9152548,
+       9578546,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "concept": "google:operatingIncome",
+      "values": [
+       18077072,
+       18374757,
+       19325236,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "pretax",
+      "label": "Income before taxes",
+      "concept": "google:incomeBeforeTaxes",
+      "values": [
+       18077072,
+       18374757,
+       19325236,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "tax",
+      "label": "Income tax expense",
+      "concept": "google:incomeTaxExpense",
+      "values": [
+       3387273,
+       3518935,
+       3632145,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "netIncome",
+      "label": "Net income",
+      "concept": "google:netIncome",
+      "values": [
+       14684123,
+       14850323,
+       15681381,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "epsDiluted",
+      "label": "Diluted EPS",
+      "concept": "google:epsDiluted",
+      "values": [
+       119.0,
+       121.37,
+       127.64,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ],
+    "balance": [
+     {
+      "key": "cash",
+      "label": "Cash & equivalents",
+      "concept": "google:cashAndEquivalents",
+      "values": [
+       58867782,
+       50668055,
+       67299198,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "shortTermInvestments",
+      "label": "Short-term investments",
+      "concept": "google:cashAndShortTermInvestmentsBucket",
+      "values": [
+       112486370,
+       78018608,
+       95564223,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "securities",
+      "label": "Securities",
+      "concept": "google:investmentSecurities",
+      "values": [
+       425613375,
+       443069503,
+       374147648,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "loans",
+      "label": "Loans",
+      "concept": "google:notCarriedForIdxBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "receivables",
+      "label": "Accounts receivable",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "inventory",
+      "label": "Inventory",
+      "concept": "google:notApplicable",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalCurrentAssets",
+      "label": "Total current assets",
+      "concept": "google:noCurrentClassification",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "ppe",
+      "label": "Property & equipment, net",
+      "concept": "google:notCarried",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalAssets",
+      "label": "Total assets",
+      "concept": "google:totalAssets",
+      "values": [
+       1640830566,
+       1660579336,
+       1641511008,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "payables",
+      "label": "Accounts payable",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "deposits",
+      "label": "Deposits (third-party funds)",
+      "concept": "google:customerDeposits",
+      "values": [
+       1285737019,
+       1277895542,
+       1294893968,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalCurrentLiabilities",
+      "label": "Total current liabilities",
+      "concept": "google:noCurrentClassification",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "longTermDebt",
+      "label": "Long-term debt",
+      "concept": "google:longTermDebt",
+      "values": [
+       523333,
+       460834,
+       398333,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalLiabilities",
+      "label": "Total liabilities",
+      "concept": "google:totalLiabilities",
+      "values": [
+       1381471773,
+       1389911590,
+       1357849973,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalEquity",
+      "label": "Total equity",
+      "concept": "google:totalEquity",
+      "values": [
+       259358793,
+       270667746,
+       283661035,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ],
+    "cashflow": [
+     {
+      "key": "operatingCashFlow",
+      "label": "Operating cash flow",
+      "concept": "google:netCashFromOperations",
+      "values": [
+       6408583,
+       -8290289,
+       -2842504,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "capex",
+      "label": "Capital expenditures",
+      "concept": "google:capitalExpenditures",
+      "values": [
+       238418,
+       689323,
+       648242,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "investingCashFlow",
+      "label": "Investing cash flow",
+      "concept": "google:netCashFromInvesting",
+      "values": [
+       -16987375,
+       -17337136,
+       69604865,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "financingCashFlow",
+      "label": "Financing cash flow",
+      "concept": "google:netCashFromFinancing",
+      "values": [
+       40439509,
+       4220456,
+       -40941505,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "dividends",
+      "label": "Dividends paid",
+      "concept": "google:dividendsPaid",
+      "values": [
+       null,
+       36985059,
+       3071043,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "buybacks",
+      "label": "Share repurchases",
+      "concept": "google:notCarried",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "freeCashFlow",
+      "label": "Free cash flow (derived)",
+      "concept": "derived:operatingCashFlow-capex",
+      "values": [
+       6170165,
+       -8979612,
+       -3490746,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "BMRI": {
+  "fiscalYears": [
+   2024,
+   2025,
+   2026
+  ],
+  "years": {
+   "2024": {
+    "quarterEnds": [
+     null,
+     null,
+     "2024-09-30",
+     "2024-12-31"
+    ],
+    "income": [
+     {
+      "key": "revenue",
+      "label": "Revenue",
+      "concept": "google:totalOperatingIncome",
+      "values": [
+       null,
+       null,
+       34552850,
+       37612675
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "costOfRevenue",
+      "label": "Cost of revenue",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "grossProfit",
+      "label": "Gross profit",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "rd",
+      "label": "Research & development",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "sga",
+      "label": "Selling, general & administrative",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "operatingExpenses",
+      "label": "Operating expenses",
+      "concept": "google:totalOperatingExpenses",
+      "values": [
+       null,
+       null,
+       13824484,
+       18761881
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "concept": "google:operatingIncome",
+      "values": [
+       null,
+       null,
+       20728366,
+       18850794
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "pretax",
+      "label": "Income before taxes",
+      "concept": "google:incomeBeforeTaxes",
+      "values": [
+       null,
+       null,
+       20739426,
+       19058935
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "tax",
+      "label": "Income tax expense",
+      "concept": "google:incomeTaxExpense",
+      "values": [
+       null,
+       null,
+       3926899,
+       3977068
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "netIncome",
+      "label": "Net income",
+      "concept": "google:netIncome",
+      "values": [
+       null,
+       null,
+       15466714,
+       13765388
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "epsDiluted",
+      "label": "Diluted EPS",
+      "concept": "google:epsDiluted",
+      "values": [
+       null,
+       null,
+       165.72,
+       147.48
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ],
+    "balance": [
+     {
+      "key": "cash",
+      "label": "Cash & equivalents",
+      "concept": "google:cashAndEquivalents",
+      "values": [
+       null,
+       null,
+       70948529,
+       78302766
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "shortTermInvestments",
+      "label": "Short-term investments",
+      "concept": "google:cashAndShortTermInvestmentsBucket",
+      "values": [
+       null,
+       null,
+       160143407,
+       179206992
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "securities",
+      "label": "Securities",
+      "concept": "google:investmentSecurities",
+      "values": [
+       null,
+       null,
+       364148682,
+       355557292
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "loans",
+      "label": "Loans",
+      "concept": "google:notCarriedForIdxBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "receivables",
+      "label": "Accounts receivable",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "inventory",
+      "label": "Inventory",
+      "concept": "google:notApplicable",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalCurrentAssets",
+      "label": "Total current assets",
+      "concept": "google:noCurrentClassification",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "ppe",
+      "label": "Property & equipment, net",
+      "concept": "google:notCarried",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalAssets",
+      "label": "Total assets",
+      "concept": "google:totalAssets",
+      "values": [
+       null,
+       null,
+       2323990548,
+       2427223262
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "payables",
+      "label": "Accounts payable",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "deposits",
+      "label": "Deposits (third-party funds)",
+      "concept": "google:customerDeposits",
+      "values": [
+       null,
+       null,
+       1557055611,
+       1569447286
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalCurrentLiabilities",
+      "label": "Total current liabilities",
+      "concept": "google:noCurrentClassification",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "longTermDebt",
+      "label": "Long-term debt",
+      "concept": "google:longTermDebt",
+      "values": [
+       null,
+       null,
+       91916797,
+       111665458
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalLiabilities",
+      "label": "Total liabilities",
+      "concept": "google:totalLiabilities",
+      "values": [
+       null,
+       null,
+       2022653054,
+       2113748581
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalEquity",
+      "label": "Total equity",
+      "concept": "google:totalEquity",
+      "values": [
+       null,
+       null,
+       301337494,
+       313474681
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ],
+    "cashflow": [
+     {
+      "key": "operatingCashFlow",
+      "label": "Operating cash flow",
+      "concept": "google:netCashFromOperations",
+      "values": [
+       null,
+       null,
+       -60955155,
+       -44391189
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "capex",
+      "label": "Capital expenditures",
+      "concept": "google:capitalExpenditures",
+      "values": [
+       null,
+       null,
+       1631833,
+       3334162
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "investingCashFlow",
+      "label": "Investing cash flow",
+      "concept": "google:netCashFromInvesting",
+      "values": [
+       null,
+       null,
+       12806997,
+       -7819856
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "financingCashFlow",
+      "label": "Financing cash flow",
+      "concept": "google:netCashFromFinancing",
+      "values": [
+       null,
+       null,
+       51069341,
+       87584518
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "dividends",
+      "label": "Dividends paid",
+      "concept": "google:dividendsPaid",
+      "values": [
+       null,
+       null,
+       0,
+       0
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "buybacks",
+      "label": "Share repurchases",
+      "concept": "google:notCarried",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "freeCashFlow",
+      "label": "Free cash flow (derived)",
+      "concept": "derived:operatingCashFlow-capex",
+      "values": [
+       null,
+       null,
+       -62586988,
+       -47725351
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ]
+   },
+   "2025": {
+    "quarterEnds": [
+     "2025-03-31",
+     "2025-06-30",
+     "2025-09-30",
+     "2025-12-31"
+    ],
+    "income": [
+     {
+      "key": "revenue",
+      "label": "Revenue",
+      "concept": "google:totalOperatingIncome",
+      "values": [
+       33520612,
+       33393301,
+       35475614,
+       42427956
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "costOfRevenue",
+      "label": "Cost of revenue",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "grossProfit",
+      "label": "Gross profit",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "rd",
+      "label": "Research & development",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "sga",
+      "label": "Selling, general & administrative",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "operatingExpenses",
+      "label": "Operating expenses",
+      "concept": "google:totalOperatingExpenses",
+      "values": [
+       15388238,
+       18054558,
+       17483308,
+       17494932
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "concept": "google:operatingIncome",
+      "values": [
+       18132374,
+       15338743,
+       17992306,
+       24933024
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "pretax",
+      "label": "Income before taxes",
+      "concept": "google:incomeBeforeTaxes",
+      "values": [
+       18178660,
+       15344713,
+       18023830,
+       24870360
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "tax",
+      "label": "Income tax expense",
+      "concept": "google:incomeTaxExpense",
+      "values": [
+       3648510,
+       3024537,
+       3501215,
+       4897168
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "netIncome",
+      "label": "Net income",
+      "concept": "google:netIncome",
+      "values": [
+       13197259,
+       11257823,
+       13275060,
+       18563808
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "epsDiluted",
+      "label": "Diluted EPS",
+      "concept": "google:epsDiluted",
+      "values": [
+       141.4,
+       120.62,
+       142.23,
+       199.01
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ],
+    "balance": [
+     {
+      "key": "cash",
+      "label": "Cash & equivalents",
+      "concept": "google:cashAndEquivalents",
+      "values": [
+       77800480,
+       74183441,
+       78299679,
+       94782182
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "shortTermInvestments",
+      "label": "Short-term investments",
+      "concept": "google:cashAndShortTermInvestmentsBucket",
+      "values": [
+       197039826,
+       196840416,
+       139755020,
+       176954774
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "securities",
+      "label": "Securities",
+      "concept": "google:investmentSecurities",
+      "values": [
+       363095737,
+       381724195,
+       387946090,
+       386204364
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "loans",
+      "label": "Loans",
+      "concept": "google:notCarriedForIdxBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "receivables",
+      "label": "Accounts receivable",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "inventory",
+      "label": "Inventory",
+      "concept": "google:notApplicable",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalCurrentAssets",
+      "label": "Total current assets",
+      "concept": "google:noCurrentClassification",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "ppe",
+      "label": "Property & equipment, net",
+      "concept": "google:notCarried",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalAssets",
+      "label": "Total assets",
+      "concept": "google:totalAssets",
+      "values": [
+       2463658976,
+       2514684369,
+       2563360149,
+       2829948026
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "payables",
+      "label": "Accounts payable",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "deposits",
+      "label": "Deposits (third-party funds)",
+      "concept": "google:customerDeposits",
+      "values": [
+       1613749823,
+       1706069268,
+       1740237509,
+       1953866618
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalCurrentLiabilities",
+      "label": "Total current liabilities",
+      "concept": "google:noCurrentClassification",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "longTermDebt",
+      "label": "Long-term debt",
+      "concept": "google:longTermDebt",
+      "values": [
+       147956180,
+       133906298,
+       144839650,
+       146876861
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalLiabilities",
+      "label": "Total liabilities",
+      "concept": "google:totalLiabilities",
+      "values": [
+       2178481211,
+       2216767183,
+       2249522034,
+       2502546028
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalEquity",
+      "label": "Total equity",
+      "concept": "google:totalEquity",
+      "values": [
+       285177765,
+       297917186,
+       313838115,
+       327401998
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ],
+    "cashflow": [
+     {
+      "key": "operatingCashFlow",
+      "label": "Operating cash flow",
+      "concept": "google:netCashFromOperations",
+      "values": [
+       -19244069,
+       -13624751,
+       -40121991,
+       -123072364
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "capex",
+      "label": "Capital expenditures",
+      "concept": "google:capitalExpenditures",
+      "values": [
+       622975,
+       1293420,
+       1355918,
+       2183800
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "investingCashFlow",
+      "label": "Investing cash flow",
+      "concept": "google:netCashFromInvesting",
+      "values": [
+       10281948,
+       -12466710,
+       -17509598,
+       20482048
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "financingCashFlow",
+      "label": "Financing cash flow",
+      "concept": "google:netCashFromFinancing",
+      "values": [
+       15444399,
+       47945529,
+       22012525,
+       242570964
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "dividends",
+      "label": "Dividends paid",
+      "concept": "google:dividendsPaid",
+      "values": [
+       null,
+       43510539,
+       0,
+       0
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "buybacks",
+      "label": "Share repurchases",
+      "concept": "google:notCarried",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "freeCashFlow",
+      "label": "Free cash flow (derived)",
+      "concept": "derived:operatingCashFlow-capex",
+      "values": [
+       -19867044,
+       -14918171,
+       -41477909,
+       -125256164
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ]
+   },
+   "2026": {
+    "quarterEnds": [
+     "2026-03-31",
+     "2026-06-30",
+     "2026-09-30",
+     null
+    ],
+    "income": [
+     {
+      "key": "revenue",
+      "label": "Revenue",
+      "concept": "google:totalOperatingIncome",
+      "values": [
+       34015656,
+       31588587,
+       31810942,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "costOfRevenue",
+      "label": "Cost of revenue",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "grossProfit",
+      "label": "Gross profit",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "rd",
+      "label": "Research & development",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "sga",
+      "label": "Selling, general & administrative",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "operatingExpenses",
+      "label": "Operating expenses",
+      "concept": "google:totalOperatingExpenses",
+      "values": [
+       14089003,
+       12500113,
+       13007877,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "concept": "google:operatingIncome",
+      "values": [
+       19926653,
+       19088474,
+       18803065,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "pretax",
+      "label": "Income before taxes",
+      "concept": "google:incomeBeforeTaxes",
+      "values": [
+       19943929,
+       19097239,
+       18791453,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "tax",
+      "label": "Income tax expense",
+      "concept": "google:incomeTaxExpense",
+      "values": [
+       3730580,
+       3683564,
+       3308954,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "netIncome",
+      "label": "Net income",
+      "concept": "google:netIncome",
+      "values": [
+       15384131,
+       15028188,
+       15121682,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "epsDiluted",
+      "label": "Diluted EPS",
+      "concept": "google:epsDiluted",
+      "values": [
+       164.99,
+       161.18,
+       161.96,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ],
+    "balance": [
+     {
+      "key": "cash",
+      "label": "Cash & equivalents",
+      "concept": "google:cashAndEquivalents",
+      "values": [
+       94334196,
+       108174975,
+       89548879,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "shortTermInvestments",
+      "label": "Short-term investments",
+      "concept": "google:cashAndShortTermInvestmentsBucket",
+      "values": [
+       182100672,
+       207942539,
+       213605484,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "securities",
+      "label": "Securities",
+      "concept": "google:investmentSecurities",
+      "values": [
+       379016953,
+       398266114,
+       426443539,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "loans",
+      "label": "Loans",
+      "concept": "google:notCarriedForIdxBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "receivables",
+      "label": "Accounts receivable",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "inventory",
+      "label": "Inventory",
+      "concept": "google:notApplicable",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalCurrentAssets",
+      "label": "Total current assets",
+      "concept": "google:noCurrentClassification",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "ppe",
+      "label": "Property & equipment, net",
+      "concept": "google:notCarried",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalAssets",
+      "label": "Total assets",
+      "concept": "google:totalAssets",
+      "values": [
+       2432620835,
+       2527568193,
+       2588298318,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "payables",
+      "label": "Accounts payable",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "deposits",
+      "label": "Deposits (third-party funds)",
+      "concept": "google:customerDeposits",
+      "values": [
+       1742224930,
+       1777594267,
+       1825544595,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalCurrentLiabilities",
+      "label": "Total current liabilities",
+      "concept": "google:noCurrentClassification",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "longTermDebt",
+      "label": "Long-term debt",
+      "concept": "google:longTermDebt",
+      "values": [
+       146073653,
+       161718820,
+       160920628,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalLiabilities",
+      "label": "Total liabilities",
+      "concept": "google:totalLiabilities",
+      "values": [
+       2118669327,
+       2234544953,
+       2285500952,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalEquity",
+      "label": "Total equity",
+      "concept": "google:totalEquity",
+      "values": [
+       313951508,
+       293023240,
+       302797366,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ],
+    "cashflow": [
+     {
+      "key": "operatingCashFlow",
+      "label": "Operating cash flow",
+      "concept": "google:netCashFromOperations",
+      "values": [
+       -78204463,
+       -51598973,
+       -41398257,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "capex",
+      "label": "Capital expenditures",
+      "concept": "google:capitalExpenditures",
+      "values": [
+       467517,
+       810562,
+       1063323,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "investingCashFlow",
+      "label": "Investing cash flow",
+      "concept": "google:netCashFromInvesting",
+      "values": [
+       4025612,
+       -918045,
+       -5872167,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "financingCashFlow",
+      "label": "Financing cash flow",
+      "concept": "google:netCashFromFinancing",
+      "values": [
+       -16239007,
+       53636419,
+       36526335,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "dividends",
+      "label": "Dividends paid",
+      "concept": "google:dividendsPaid",
+      "values": [
+       9324158,
+       35148062,
+       0,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "buybacks",
+      "label": "Share repurchases",
+      "concept": "google:notCarried",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "freeCashFlow",
+      "label": "Free cash flow (derived)",
+      "concept": "derived:operatingCashFlow-capex",
+      "values": [
+       -78671980,
+       -52409535,
+       -42461580,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "BBRI": {
+  "fiscalYears": [
+   2024,
+   2025,
+   2026
+  ],
+  "years": {
+   "2024": {
+    "quarterEnds": [
+     null,
+     null,
+     "2024-09-30",
+     "2024-12-31"
+    ],
+    "income": [
+     {
+      "key": "revenue",
+      "label": "Revenue",
+      "concept": "google:totalOperatingIncome",
+      "values": [
+       null,
+       null,
+       33676137,
+       32155553
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "costOfRevenue",
+      "label": "Cost of revenue",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "grossProfit",
+      "label": "Gross profit",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "rd",
+      "label": "Research & development",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "sga",
+      "label": "Selling, general & administrative",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "operatingExpenses",
+      "label": "Operating expenses",
+      "concept": "google:totalOperatingExpenses",
+      "values": [
+       null,
+       null,
+       21890658,
+       19457551
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "concept": "google:operatingIncome",
+      "values": [
+       null,
+       null,
+       11785479,
+       12698002
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "pretax",
+      "label": "Income before taxes",
+      "concept": "google:incomeBeforeTaxes",
+      "values": [
+       null,
+       null,
+       19538816,
+       19263846
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "tax",
+      "label": "Income tax expense",
+      "concept": "google:incomeTaxExpense",
+      "values": [
+       null,
+       null,
+       4072552,
+       4319875
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "netIncome",
+      "label": "Net income",
+      "concept": "google:netIncome",
+      "values": [
+       null,
+       null,
+       15362900,
+       14879896
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "epsDiluted",
+      "label": "Diluted EPS",
+      "concept": "google:epsDiluted",
+      "values": [
+       null,
+       null,
+       102.0,
+       99.0
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ],
+    "balance": [
+     {
+      "key": "cash",
+      "label": "Cash & equivalents",
+      "concept": "google:cashAndEquivalents",
+      "values": [
+       null,
+       null,
+       129248580,
+       116441033
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "shortTermInvestments",
+      "label": "Short-term investments",
+      "concept": "google:cashAndShortTermInvestmentsBucket",
+      "values": [
+       null,
+       null,
+       147357678,
+       135979485
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "securities",
+      "label": "Securities",
+      "concept": "google:investmentSecurities",
+      "values": [
+       null,
+       null,
+       302676026,
+       330072325
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "loans",
+      "label": "Loans",
+      "concept": "google:notCarriedForIdxBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "receivables",
+      "label": "Accounts receivable",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "inventory",
+      "label": "Inventory",
+      "concept": "google:notApplicable",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalCurrentAssets",
+      "label": "Total current assets",
+      "concept": "google:noCurrentClassification",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "ppe",
+      "label": "Property & equipment, net",
+      "concept": "google:notCarried",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalAssets",
+      "label": "Total assets",
+      "concept": "google:totalAssets",
+      "values": [
+       null,
+       null,
+       1961916415,
+       1992186906
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "payables",
+      "label": "Accounts payable",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "deposits",
+      "label": "Deposits (third-party funds)",
+      "concept": "google:customerDeposits",
+      "values": [
+       null,
+       null,
+       1368865844,
+       1371713786
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalCurrentLiabilities",
+      "label": "Total current liabilities",
+      "concept": "google:noCurrentClassification",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "longTermDebt",
+      "label": "Long-term debt",
+      "concept": "google:longTermDebt",
+      "values": [
+       null,
+       null,
+       64993592,
+       60874041
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalLiabilities",
+      "label": "Total liabilities",
+      "concept": "google:totalLiabilities",
+      "values": [
+       null,
+       null,
+       1632443484,
+       1668871890
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalEquity",
+      "label": "Total equity",
+      "concept": "google:totalEquity",
+      "values": [
+       null,
+       null,
+       329472931,
+       323315016
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ],
+    "cashflow": [
+     {
+      "key": "operatingCashFlow",
+      "label": "Operating cash flow",
+      "concept": "google:netCashFromOperations",
+      "values": [
+       null,
+       null,
+       40736084,
+       23241620
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "capex",
+      "label": "Capital expenditures",
+      "concept": "google:capitalExpenditures",
+      "values": [
+       null,
+       null,
+       1907982,
+       4734462
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "investingCashFlow",
+      "label": "Investing cash flow",
+      "concept": "google:netCashFromInvesting",
+      "values": [
+       null,
+       null,
+       38094999,
+       -36303647
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "financingCashFlow",
+      "label": "Financing cash flow",
+      "concept": "google:netCashFromFinancing",
+      "values": [
+       null,
+       null,
+       -31524798,
+       18476940
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "dividends",
+      "label": "Dividends paid",
+      "concept": "google:dividendsPaid",
+      "values": [
+       null,
+       null,
+       0,
+       0
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "buybacks",
+      "label": "Share repurchases",
+      "concept": "google:notCarried",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "freeCashFlow",
+      "label": "Free cash flow (derived)",
+      "concept": "derived:operatingCashFlow-capex",
+      "values": [
+       null,
+       null,
+       38828102,
+       18507158
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ]
+   },
+   "2025": {
+    "quarterEnds": [
+     "2025-03-31",
+     "2025-06-30",
+     "2025-09-30",
+     "2025-12-31"
+    ],
+    "income": [
+     {
+      "key": "revenue",
+      "label": "Revenue",
+      "concept": "google:totalOperatingIncome",
+      "values": [
+       32215963,
+       34489804,
+       35885700,
+       37621651
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "costOfRevenue",
+      "label": "Cost of revenue",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "grossProfit",
+      "label": "Gross profit",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "rd",
+      "label": "Research & development",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "sga",
+      "label": "Selling, general & administrative",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "operatingExpenses",
+      "label": "Operating expenses",
+      "concept": "google:totalOperatingExpenses",
+      "values": [
+       19568710,
+       22295155,
+       22883797,
+       23083759
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "concept": "google:operatingIncome",
+      "values": [
+       12647253,
+       12194649,
+       13001903,
+       14537892
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "pretax",
+      "label": "Income before taxes",
+      "concept": "google:incomeBeforeTaxes",
+      "values": [
+       17380827,
+       17363369,
+       18119365,
+       19929258
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "tax",
+      "label": "Income tax expense",
+      "concept": "google:incomeTaxExpense",
+      "values": [
+       3638718,
+       4572331,
+       3420276,
+       4029129
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "netIncome",
+      "label": "Net income",
+      "concept": "google:netIncome",
+      "values": [
+       13621549,
+       12655152,
+       14502109,
+       15873574
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "epsDiluted",
+      "label": "Diluted EPS",
+      "concept": "google:epsDiluted",
+      "values": [
+       90.0,
+       84.0,
+       97.0,
+       105.0
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ],
+    "balance": [
+     {
+      "key": "cash",
+      "label": "Cash & equivalents",
+      "concept": "google:cashAndEquivalents",
+      "values": [
+       185782560,
+       166344565,
+       116023003,
+       99294834
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "shortTermInvestments",
+      "label": "Short-term investments",
+      "concept": "google:cashAndShortTermInvestmentsBucket",
+      "values": [
+       198953478,
+       173994664,
+       119617808,
+       102642433
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "securities",
+      "label": "Securities",
+      "concept": "google:investmentSecurities",
+      "values": [
+       331584808,
+       338741966,
+       387391180,
+       375901632
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "loans",
+      "label": "Loans",
+      "concept": "google:notCarriedForIdxBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "receivables",
+      "label": "Accounts receivable",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "inventory",
+      "label": "Inventory",
+      "concept": "google:notApplicable",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalCurrentAssets",
+      "label": "Total current assets",
+      "concept": "google:noCurrentClassification",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "ppe",
+      "label": "Property & equipment, net",
+      "concept": "google:notCarried",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalAssets",
+      "label": "Total assets",
+      "concept": "google:totalAssets",
+      "values": [
+       2098229448,
+       2106370947,
+       2123446818,
+       2135371105
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "payables",
+      "label": "Accounts payable",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "deposits",
+      "label": "Deposits (third-party funds)",
+      "concept": "google:customerDeposits",
+      "values": [
+       1427827537,
+       1487152785,
+       1480663355,
+       1475562666
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalCurrentLiabilities",
+      "label": "Total current liabilities",
+      "concept": "google:noCurrentClassification",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "longTermDebt",
+      "label": "Long-term debt",
+      "concept": "google:longTermDebt",
+      "values": [
+       63439086,
+       72371892,
+       52035237,
+       52862133
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalLiabilities",
+      "label": "Total liabilities",
+      "concept": "google:totalLiabilities",
+      "values": [
+       1792375276,
+       1784298684,
+       1785548557,
+       1804429671
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalEquity",
+      "label": "Total equity",
+      "concept": "google:totalEquity",
+      "values": [
+       305854172,
+       322072263,
+       337898261,
+       330941434
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ],
+    "cashflow": [
+     {
+      "key": "operatingCashFlow",
+      "label": "Operating cash flow",
+      "concept": "google:netCashFromOperations",
+      "values": [
+       21509221,
+       -58111683,
+       25695989,
+       -78844475
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "capex",
+      "label": "Capital expenditures",
+      "concept": "google:capitalExpenditures",
+      "values": [
+       2499461,
+       2086018,
+       1021771,
+       737026
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "investingCashFlow",
+      "label": "Investing cash flow",
+      "concept": "google:netCashFromInvesting",
+      "values": [
+       413165,
+       -12660613,
+       -42673305,
+       8980831
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "financingCashFlow",
+      "label": "Financing cash flow",
+      "concept": "google:netCashFromFinancing",
+      "values": [
+       38016355,
+       36240497,
+       -21441620,
+       8781888
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "dividends",
+      "label": "Dividends paid",
+      "concept": "google:dividendsPaid",
+      "values": [
+       20337632,
+       31396876,
+       null,
+       154871
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "buybacks",
+      "label": "Share repurchases",
+      "concept": "google:notCarried",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "freeCashFlow",
+      "label": "Free cash flow (derived)",
+      "concept": "derived:operatingCashFlow-capex",
+      "values": [
+       19009760,
+       -60197701,
+       24674218,
+       -79581501
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ]
+   },
+   "2026": {
+    "quarterEnds": [
+     "2026-03-31",
+     "2026-06-30",
+     "2026-09-30",
+     null
+    ],
+    "income": [
+     {
+      "key": "revenue",
+      "label": "Revenue",
+      "concept": "google:totalOperatingIncome",
+      "values": [
+       37474747,
+       35864886,
+       37673898,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "costOfRevenue",
+      "label": "Cost of revenue",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "grossProfit",
+      "label": "Gross profit",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "rd",
+      "label": "Research & development",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "sga",
+      "label": "Selling, general & administrative",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "operatingExpenses",
+      "label": "Operating expenses",
+      "concept": "google:totalOperatingExpenses",
+      "values": [
+       21726057,
+       20822152,
+       21788385,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "concept": "google:operatingIncome",
+      "values": [
+       15748690,
+       15042734,
+       15885513,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "pretax",
+      "label": "Income before taxes",
+      "concept": "google:incomeBeforeTaxes",
+      "values": [
+       19985628,
+       20015581,
+       21007053,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "tax",
+      "label": "Income tax expense",
+      "concept": "google:incomeTaxExpense",
+      "values": [
+       4351779,
+       4466844,
+       4031294,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "netIncome",
+      "label": "Net income",
+      "concept": "google:netIncome",
+      "values": [
+       15492710,
+       15372692,
+       16823595,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "epsDiluted",
+      "label": "Diluted EPS",
+      "concept": "google:epsDiluted",
+      "values": [
+       103.0,
+       102.0,
+       112.0,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ],
+    "balance": [
+     {
+      "key": "cash",
+      "label": "Cash & equivalents",
+      "concept": "google:cashAndEquivalents",
+      "values": [
+       111893188,
+       106437298,
+       116375798,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "shortTermInvestments",
+      "label": "Short-term investments",
+      "concept": "google:cashAndShortTermInvestmentsBucket",
+      "values": [
+       121338609,
+       124656379,
+       140197896,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "securities",
+      "label": "Securities",
+      "concept": "google:investmentSecurities",
+      "values": [
+       396953558,
+       384106004,
+       388862732,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "loans",
+      "label": "Loans",
+      "concept": "google:notCarriedForIdxBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "receivables",
+      "label": "Accounts receivable",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "inventory",
+      "label": "Inventory",
+      "concept": "google:notApplicable",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalCurrentAssets",
+      "label": "Total current assets",
+      "concept": "google:noCurrentClassification",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "ppe",
+      "label": "Property & equipment, net",
+      "concept": "google:notCarried",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalAssets",
+      "label": "Total assets",
+      "concept": "google:totalAssets",
+      "values": [
+       2249833632,
+       2352380589,
+       2337595443,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "payables",
+      "label": "Accounts payable",
+      "concept": "google:notPresentedForBanks",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "deposits",
+      "label": "Deposits (third-party funds)",
+      "concept": "google:customerDeposits",
+      "values": [
+       1562545048,
+       1586246172,
+       1660314270,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalCurrentLiabilities",
+      "label": "Total current liabilities",
+      "concept": "google:noCurrentClassification",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "longTermDebt",
+      "label": "Long-term debt",
+      "concept": "google:longTermDebt",
+      "values": [
+       57485606,
+       52705629,
+       43845855,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalLiabilities",
+      "label": "Total liabilities",
+      "concept": "google:totalLiabilities",
+      "values": [
+       1904771578,
+       2023705711,
+       1991910718,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "totalEquity",
+      "label": "Total equity",
+      "concept": "google:totalEquity",
+      "values": [
+       345062054,
+       328674878,
+       345684725,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ],
+    "cashflow": [
+     {
+      "key": "operatingCashFlow",
+      "label": "Operating cash flow",
+      "concept": "google:netCashFromOperations",
+      "values": [
+       -41369111,
+       2922815,
+       -76822503,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "capex",
+      "label": "Capital expenditures",
+      "concept": "google:capitalExpenditures",
+      "values": [
+       1261910,
+       784921,
+       2133024,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "investingCashFlow",
+      "label": "Investing cash flow",
+      "concept": "google:netCashFromInvesting",
+      "values": [
+       -8766348,
+       314652,
+       -4120032,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "financingCashFlow",
+      "label": "Financing cash flow",
+      "concept": "google:netCashFromFinancing",
+      "values": [
+       106724519,
+       5954297,
+       55367610,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "dividends",
+      "label": "Dividends paid",
+      "concept": "google:dividendsPaid",
+      "values": [
+       20632255,
+       31616124,
+       23616,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "buybacks",
+      "label": "Share repurchases",
+      "concept": "google:notCarried",
+      "values": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "key": "freeCashFlow",
+      "label": "Free cash flow (derived)",
+      "concept": "derived:operatingCashFlow-capex",
+      "values": [
+       -42631021,
+       2137894,
+       -78955527,
+       null
+      ],
+      "derived": [
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ]
+   }
+  }
+ }
+}
