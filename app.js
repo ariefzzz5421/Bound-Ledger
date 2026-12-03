@@ -202,12 +202,7 @@
   var masks = {
     title: document.getElementById("capTitleMask"),
     sub: document.getElementById("capSubMask"),
-    stats: [
-      document.getElementById("capRankMask"),
-      document.getElementById("capRevMask"),
-      document.getElementById("capEarnMask"),
-      document.getElementById("capMcapMask")
-    ]
+    stats: document.getElementById("capStatsMask")
   };
   var detail = document.getElementById("detail");
   var closeBtn = document.getElementById("detailClose");
@@ -384,45 +379,65 @@
 
   /* ---------------- caption ---------------- */
 
-  function captionLine(mask, value, dir, initial) {
-    if (initial || reduced) {
-      mask.innerHTML = "";
-      var only = document.createElement("span");
-      only.textContent = value;
-      mask.appendChild(only);
-      return;
-    }
-    var prev = mask.lastElementChild;
-    var prevTransform = "none";
-    if (prev) {
-      var cs = window.getComputedStyle(prev).transform;
-      if (cs && cs !== "none") prevTransform = cs;
-    }
+  /* Caption slides run inside fixed-height masks with absolutely
+     positioned slides. Every call wipes the mask synchronously and a
+     per-mask generation counter invalidates older finish handlers, so
+     rapid swiping can never leave two values stacked or frozen
+     mid-cross (the old in-flow version garbled exactly that way). */
+  function captionSlide(mask, fill, key, dir, initial) {
+    mask._gen = (mask._gen || 0) + 1;
+    var gen = mask._gen;
     if (mask.getAnimations) {
       mask.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); });
     }
-    Array.prototype.slice.call(mask.children).forEach(function (child) {
-      if (child !== prev) child.remove();
-    });
-    var incoming = document.createElement("span");
-    incoming.textContent = value;
-    mask.appendChild(incoming);
+    var oldKey = mask._key;
+    mask.innerHTML = "";
+    function makeSlide(k) {
+      var el = document.createElement("span");
+      el.className = "slide";
+      fill(el, k);
+      mask.appendChild(el);
+      return el;
+    }
+    if (initial || reduced || oldKey === undefined || oldKey === key) {
+      makeSlide(key);
+      mask._key = key;
+      return;
+    }
     var ease = "cubic-bezier(.2,.8,.2,1)";
+    var outgoing = makeSlide(oldKey);
+    var incoming = makeSlide(key);
+    mask._key = key;
+    var animOut = outgoing.animate(
+      [{ transform: "translateY(0%)" }, { transform: "translateY(" + (-dir * 105) + "%)" }],
+      { duration: 650, easing: ease, fill: "both" }
+    );
     var animIn = incoming.animate(
-      [{ transform: "translateY(" + dir * 105 + "%)" }, { transform: "translateY(0%)" }],
+      [{ transform: "translateY(" + (dir * 105) + "%)" }, { transform: "translateY(0%)" }],
       { duration: 650, easing: ease, fill: "both" }
     );
     animIn.onfinish = function () {
+      if (mask._gen !== gen) return;
       animIn.cancel();
-      if (mask.lastElementChild === incoming) incoming.style.transform = "translateY(0)";
+      incoming.style.transform = "translateY(0)";
+      if (outgoing.parentNode === mask) outgoing.remove();
     };
-    if (prev) {
-      var animOut = prev.animate(
-        [{ transform: prevTransform }, { transform: "translateY(" + (-dir * 105) + "%)" }],
-        { duration: 650, easing: ease, fill: "both" }
-      );
-      animOut.onfinish = function () { prev.remove(); };
-    }
+    animOut.onfinish = function () {
+      if (outgoing.parentNode === mask) outgoing.remove();
+    };
+  }
+
+  function fillText(el, key) { el.textContent = key; }
+
+  function fillStats(el, key) {
+    var wrap = document.createElement("span");
+    wrap.className = "cap-stack";
+    key.split("\n").forEach(function (line) {
+      var s = document.createElement("span");
+      s.textContent = line;
+      wrap.appendChild(s);
+    });
+    el.appendChild(wrap);
   }
 
   function updateIndicator() {
@@ -436,17 +451,15 @@
   function setActive(i, dir, initial) {
     active = mod(i, N);
     var st = stocks[active];
-    captionLine(masks.title, st.name, dir, initial);
-    captionLine(masks.sub, st.ticker + " · " + st.exchange, dir, initial);
-    var stats = [
+    captionSlide(masks.title, fillText, st.name, dir, initial);
+    captionSlide(masks.sub, fillText, st.ticker + " · " + st.exchange, dir, initial);
+    var statsKey = [
       rankLabel(active),
       "REVENUE " + fmtMoneyB(st, st.rev),
       "EARNINGS " + fmtMoneyB(st, st.ni),
       "MARKET CAP " + fmtMcap(st)
-    ];
-    stats.forEach(function (value, k) {
-      captionLine(masks.stats[k], value, dir, initial);
-    });
+    ].join("\n");
+    captionSlide(masks.stats, fillStats, statsKey, dir, initial);
     var sec = sectorOf(st);
     tabs.forEach(function (t) {
       if (t.getAttribute("data-sector") === sec) t.setAttribute("aria-current", "true");
