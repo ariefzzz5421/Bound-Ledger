@@ -212,9 +212,9 @@
   var detailMeta = document.getElementById("detailMeta");
   var detailSynopsis = document.getElementById("detailSynopsis");
   var detailCredit = document.getElementById("detailCredit");
-  var archiveLink = document.getElementById("archiveLink");
   var filingLink = document.getElementById("filingLink");
   var detailPoster = document.getElementById("detailPoster");
+  var posterHint = document.getElementById("posterHint");
 
   /* ---------------- state ---------------- */
 
@@ -625,7 +625,6 @@
     detailCredit.textContent = id
       ? "Source: IDX company filings"
       : "Source: SEC EDGAR (Form 10-K)";
-    archiveLink.href = "/" + slugOf(st);
     if (id) {
       filingLink.href = "https://www.idx.co.id/id/perusahaan-tercatat/profil-perusahaan-tercatat/" + st.ticker;
       filingLink.textContent = "IDX PROFILE \u2197";
@@ -723,7 +722,7 @@
   closeBtn.addEventListener("click", closeDetail);
 
   /* ---------------- book-open archive transition ----------------
-     Clicking the poster (or FULL ARCHIVE) swings the cover open
+     Clicking the poster (or the FINANCIALS STATEMENT hint above it) swings the cover open
      on its left edge — revealing the paper page layer behind it —
      while the rest of the detail fades away, then navigates to
      the stock's root endpoint, which replays the swing as its
@@ -754,7 +753,7 @@
       );
       swing.onfinish = navigate;
     }
-    [closeBtn, detail.querySelector(".detail-top"),
+    [closeBtn, posterHint, detail.querySelector(".detail-top"),
      detail.querySelector(".detail-copy")].forEach(function (el) {
       if (!el) return;
       el.animate([{ opacity: "1" }, { opacity: "0" }],
@@ -763,11 +762,11 @@
     window.setTimeout(navigate, 1000);
   }
 
-  archiveLink.addEventListener("click", function (e) {
-    e.preventDefault();
-    goArchive();
-  });
   detailPoster.addEventListener("click", function () { goArchive(); });
+  posterHint.addEventListener("click", function () { goArchive(); });
+  posterHint.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goArchive(); }
+  });
 
   /* ---------------- frame loop ---------------- */
 
