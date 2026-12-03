@@ -984,7 +984,7 @@ ${FONTS_LINK}
 <body>
 
 <header class="page-top">
-  <a class="box lbl" href="/">&#8592; BOUND LEDGER</a>
+  <a class="box lbl" href="/">&#8592; BACK</a>
   <span class="lbl muted">STOCK ARCHIVE</span>
 </header>
 
