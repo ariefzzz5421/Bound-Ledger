@@ -380,10 +380,16 @@
   /* ---------------- caption ---------------- */
 
   /* Caption slides run inside fixed-height masks with absolutely
-     positioned slides. Every call wipes the mask synchronously and a
-     per-mask generation counter invalidates older finish handlers, so
-     rapid swiping can never leave two values stacked or frozen
-     mid-cross (the old in-flow version garbled exactly that way). */
+     positioned slides. Only ONE value is ever inside a mask: the old
+     value slides out completely first, then the new one slides in.
+     The previous version cross-slid both at once for 650ms, so
+     mid-swipe the stats mask held 8 lines in a 4-line space and the
+     title ghosted over the next name — exactly the garble in akk's
+     screenshots. The stats block itself (.cap-stack) is untouched:
+     its 11px/1.4 lines and 2px gaps keep the settled spacing,
+     mid-swap included. A per-mask generation counter invalidates
+     older finish handlers, so rapid swiping can never leave two
+     values stacked or frozen mid-cross. */
   function captionSlide(mask, fill, key, dir, initial) {
     mask._gen = (mask._gen || 0) + 1;
     var gen = mask._gen;
@@ -406,24 +412,24 @@
     }
     var ease = "cubic-bezier(.2,.8,.2,1)";
     var outgoing = makeSlide(oldKey);
-    var incoming = makeSlide(key);
     mask._key = key;
     var animOut = outgoing.animate(
       [{ transform: "translateY(0%)" }, { transform: "translateY(" + (-dir * 105) + "%)" }],
-      { duration: 650, easing: ease, fill: "both" }
+      { duration: 280, easing: ease, fill: "both" }
     );
-    var animIn = incoming.animate(
-      [{ transform: "translateY(" + (dir * 105) + "%)" }, { transform: "translateY(0%)" }],
-      { duration: 650, easing: ease, fill: "both" }
-    );
-    animIn.onfinish = function () {
-      if (mask._gen !== gen) return;
-      animIn.cancel();
-      incoming.style.transform = "translateY(0)";
-      if (outgoing.parentNode === mask) outgoing.remove();
-    };
     animOut.onfinish = function () {
+      if (mask._gen !== gen) return;
       if (outgoing.parentNode === mask) outgoing.remove();
+      var incoming = makeSlide(key);
+      var animIn = incoming.animate(
+        [{ transform: "translateY(" + (dir * 105) + "%)" }, { transform: "translateY(0%)" }],
+        { duration: 300, easing: ease, fill: "both" }
+      );
+      animIn.onfinish = function () {
+        if (mask._gen !== gen) return;
+        animIn.cancel();
+        incoming.style.transform = "translateY(0)";
+      };
     };
   }
 
@@ -754,7 +760,8 @@
       swing.onfinish = navigate;
     }
     [closeBtn, posterHint, detail.querySelector(".detail-top"),
-     detail.querySelector(".detail-copy")].forEach(function (el) {
+     detail.querySelector(".detail-copy"),
+     detail.querySelector(".detail-foot")].forEach(function (el) {
       if (!el) return;
       el.animate([{ opacity: "1" }, { opacity: "0" }],
         { duration: 480, easing: "cubic-bezier(.2,.8,.2,1)", fill: "both" });
@@ -786,7 +793,17 @@
 
     var nextActive = mod(Math.round(s), N);
     if (nextActive !== active) {
-      setActive(nextActive, Math.sign(T - s) || 1);
+      /* Caption follows the SETTLED cover only: while the shelf is
+         still gliding (or the finger is still down) the caption keeps
+         showing the last settled stock, so it can never name one
+         stock over another's cover mid-swipe. The 0.15 threshold
+         matches the play button becoming tappable (|T - s| < 1/6).
+         Direction comes from the index step, not (T - s), which is
+         ~0 once settled. */
+      if (!dragging && Math.abs(T - s) < 0.15) {
+        var step = mod(nextActive - active, N);
+        setActive(nextActive, step !== 0 && step <= N / 2 ? 1 : -1);
+      }
     }
 
     /* mouse tilt */

@@ -497,6 +497,15 @@ a { color: inherit; }
   gap: 4vw;
   align-items: center;
 }
+/* Source credit + filing button live at the very bottom of the
+   detail, below the book (owner's layout). */
+.detail-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
 .detail-copy {
   max-width: 520px;
   display: flex;
@@ -568,7 +577,7 @@ a { color: inherit; }
    archive button anywhere else. */
 .poster-hint {
   font-family: "Inter Tight", sans-serif;
-  font-size: 10.5px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: .14em;
   text-transform: uppercase;
