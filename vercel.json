@@ -1,1 +1,1 @@
-{"cleanUrls":true,"framework":null,"functions":{"api/chart.js":{"maxDuration":30}}}
+{"cleanUrls":true,"framework":null,"functions":{"api/chart.js":{"maxDuration":30}},"rewrites":[{"destination":"/stocks/:slug.html","source":"/:slug(amzn|wmt|aapl|googl|brkb|msft|nvda|meta|jpm|tsla|bmri|bbri|bbca|byan|tlkm|asii)"}]}

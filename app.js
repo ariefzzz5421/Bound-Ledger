@@ -112,27 +112,27 @@
 
   var STOCKS_ID = [
     { ticker: "ASII", name: "Astra International", exchange: "IDX", sector: "automotive", sectorLabel: "AUTO",
-      rev: 323392, ni: 32769, mcap: 229200, fiscal: null, brand: "#145298", accent: "#7FB3E0",
+      rev: 323392, ni: 32769, mcap: 229200, fiscal: "FY2025", brand: "#145298", accent: "#7FB3E0",
       logo: "png", logoFill: null, market: "id",
       blurb: "Astra International is Indonesia's largest automotive group and a diversified conglomerate with businesses spanning heavy equipment, mining, agribusiness, infrastructure and financial services." },
     { ticker: "TLKM", name: "Telkom Indonesia", exchange: "IDX", sector: "telecom", sectorLabel: "TELECOM",
-      rev: 146742, ni: 17814, mcap: 202800, fiscal: null, brand: "#D51100", accent: "#8A8D8F",
+      rev: 146742, ni: 17814, mcap: 202800, fiscal: "FY2025", brand: "#D51100", accent: "#8A8D8F",
       logo: "png", logoFill: null, market: "id",
       blurb: "Telkom Indonesia is Indonesia's largest telecommunications company and a state-owned enterprise, parent of the Telkom Group including mobile operator Telkomsel." },
     { ticker: "BMRI", name: "Bank Mandiri", exchange: "IDX", sector: "financials", sectorLabel: "FINANCIALS",
-      rev: 144817, ni: 56294, mcap: 383500, fiscal: null, brand: "#003399", accent: "#F2A900",
+      rev: 144817, ni: 56294, mcap: 383500, fiscal: "FY2025", brand: "#003399", accent: "#F2A900",
       logo: "png", logoFill: null, market: "id",
       blurb: "Bank Mandiri is Indonesia's largest bank by total assets (Rp2,830 trillion at FY2025) and a state-owned lender spanning corporate, commercial and retail banking." },
     { ticker: "BBRI", name: "Bank Rakyat Indonesia", exchange: "IDX", sector: "financials", sectorLabel: "FINANCIALS",
-      rev: 140209, ni: 56652, mcap: 467600, fiscal: null, brand: "#00529C", accent: "#F58220",
+      rev: 140209, ni: 56652, mcap: 467600, fiscal: "FY2025", brand: "#00529C", accent: "#F58220",
       logo: "png", logoFill: null, market: "id",
       blurb: "Bank Rakyat Indonesia is the country's largest micro and SME lender, a state-owned bank with Indonesia's widest branch and agent network." },
     { ticker: "BBCA", name: "Bank Central Asia", exchange: "IDX", sector: "financials", sectorLabel: "FINANCIALS",
-      rev: 107986, ni: 57537, mcap: 746300, fiscal: null, brand: "#0066AE", accent: "#8DC63F",
+      rev: 107986, ni: 57537, mcap: 746300, fiscal: "FY2025", brand: "#0066AE", accent: "#8DC63F",
       logo: "png", logoFill: null, market: "id",
       blurb: "Bank Central Asia is Indonesia's largest private (non-state-owned) bank and its leading transaction-banking franchise — and the most profitable of the three (FY2025 net income Rp57.5 trillion)." },
     { ticker: "BYAN", name: "Bayan Resources", exchange: "IDX", sector: "energy", sectorLabel: "ENERGY",
-      rev: 3.43, ni: 0.77, mcap: 322500, fiscal: null, brand: "#0B2C4A", accent: "#E87722",
+      rev: 3.43, ni: 0.77, mcap: 322500, fiscal: "FY2025", brand: "#0B2C4A", accent: "#E87722",
       logo: "mono", mono: "B", logoFill: "#0B2C4A", market: "id", cur: "USD",
       blurb: "Bayan Resources is one of Indonesia's largest coal producers and exporters, operating mines in East and South Kalimantan and reporting in US dollars." }
   ];
@@ -220,7 +220,6 @@
   var archiveLink = document.getElementById("archiveLink");
   var filingLink = document.getElementById("filingLink");
   var detailPoster = document.getElementById("detailPoster");
-  var statementsEl = document.getElementById("statements");
 
   /* ---------------- state ---------------- */
 
@@ -554,90 +553,6 @@
     }
   });
 
-  /* ---------------- financial statements archive ---------------- */
-
-  var MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN",
-                "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
-
-  function humanDate(iso) {
-    var parts = String(iso).split("-");
-    return MONTHS[parseInt(parts[1], 10) - 1] + " " +
-      parseInt(parts[2], 10) + ", " + parts[0];
-  }
-
-  function groupThousands(intStr) {
-    return intStr.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-  }
-
-  function fmtInt(v) {
-    if (v === null || v === undefined) return "—";
-    var neg = v < 0;
-    var str = groupThousands(String(Math.abs(Math.round(v))));
-    return neg ? "(" + str + ")" : str;
-  }
-
-  function fmtEps(v) {
-    if (v === null || v === undefined) return "—";
-    var neg = v < 0;
-    var fixed = Math.abs(v).toFixed(2);
-    var dot = fixed.indexOf(".");
-    var str = groupThousands(fixed.slice(0, dot)) + fixed.slice(dot);
-    return neg ? "(" + str + ")" : str;
-  }
-
-  var EMPHASIS_ROWS = {
-    grossProfit: true, operatingIncome: true, netIncome: true,
-    totalAssets: true, totalLiabilities: true, totalEquity: true,
-    operatingCashFlow: true, freeCashFlow: true
-  };
-
-  function sheetCard(num, title, rows, years, footNote) {
-    var html = '<article class="sheet-card">' +
-      '<header class="sheet-head"><span class="sheet-num lbl">SHEET ' + num + "</span>" +
-      '<h3 class="sheet-title">' + title + "</h3></header>" +
-      '<table class="sheet-table"><thead><tr><th scope="col"></th>';
-    years.forEach(function (y) {
-      html += '<th scope="col" class="sheet-year lbl">' + y + "</th>";
-    });
-    html += "</tr></thead><tbody>";
-    rows.forEach(function (row) {
-      var allNull = row.values.every(function (v) { return v === null || v === undefined; });
-      if (allNull) return;
-      html += '<tr' + (EMPHASIS_ROWS[row.key] ? ' class="sheet-row-em"' : "") + ">" +
-        '<td class="sheet-label">' + row.label + "</td>";
-      row.values.forEach(function (v) {
-        html += '<td class="sheet-val">' +
-          (row.key === "epsDiluted" ? fmtEps(v) : fmtInt(v)) + "</td>";
-      });
-      html += "</tr>";
-    });
-    html += "</tbody></table>" +
-      '<footer class="sheet-note lbl">' + footNote + "</footer></article>";
-    return html;
-  }
-
-  function renderStatements(st) {
-    var id = isID(st);
-    var book = id ? window.FINANCIALS_ID : window.FINANCIALS;
-    var data = book ? book[st.ticker] : null;
-    if (!data) { statementsEl.innerHTML = ""; return; }
-    var cur = id ? (data.currency || "IDR") : "USD";
-    var years = data.fiscalYears;
-    var latestEnd = data.periodEnds[data.periodEnds.length - 1];
-    statementsEl.innerHTML =
-      '<div class="statements-head">' +
-        '<span class="lbl muted">FINANCIAL STATEMENTS</span>' +
-        '<span class="lbl muted statements-period">' +
-          (id ? "LAPORAN KEUANGAN" : "FORM 10-K") + " &middot; FY ENDED " +
-          humanDate(latestEnd) + "</span>" +
-      "</div>" +
-      '<div class="sheets">' +
-        sheetCard("01", "Income Statement", data.income, years, cur + " MILLIONS &middot; EPS IN " + cur) +
-        sheetCard("02", "Balance Sheet", data.balance, years, cur + " MILLIONS") +
-        sheetCard("03", "Cash Flow Statement", data.cashflow, years, cur + " MILLIONS") +
-      "</div>";
-  }
-
   /* ---------------- detail ---------------- */
 
   function centeredTape() {
@@ -677,17 +592,14 @@
     var idx = mod(Math.round(s), N);
     var st = stocks[idx];
     var id = isID(st);
+    detailSlug = slugOf(st);
+    archiveNav = false;
     detailKicker.textContent = st.ticker + " · " + st.exchange + " · " + st.sectorLabel;
     detailLogo.innerHTML = logoMarkup(st, st.logoFill);
     detailTitle.textContent = st.name;
-    var formLabel;
-    if (id) {
-      var fin = window.FINANCIALS_ID ? window.FINANCIALS_ID[st.ticker] : null;
-      var lastFy = fin && fin.fiscalYears ? fin.fiscalYears[fin.fiscalYears.length - 1] : 2025;
-      formLabel = "LAPORAN KEUANGAN FY" + lastFy;
-    } else {
-      formLabel = st.fiscal ? st.fiscal + " FORM 10-K" : "FORM 10-K";
-    }
+    var formLabel = id
+      ? (st.fiscal ? "LAPORAN KEUANGAN " + st.fiscal : "LAPORAN KEUANGAN")
+      : (st.fiscal ? st.fiscal + " FORM 10-K" : "FORM 10-K");
     detailMeta.textContent = rankLabel(idx) + " / " + formLabel +
       " / REVENUE " + fmtMoneyB(st, st.rev) +
       (st.ni !== null ? " · NET INCOME " + fmtMoneyB(st, st.ni) : "") +
@@ -700,7 +612,7 @@
     detailCredit.textContent = id
       ? "Source: IDX company filings"
       : "Source: SEC EDGAR (Form 10-K)";
-    archiveLink.href = "/stocks/" + slugOf(st);
+    archiveLink.href = "/" + slugOf(st);
     if (id) {
       filingLink.href = "https://www.idx.co.id/id/perusahaan-tercatat/profil-perusahaan-tercatat/" + st.ticker;
       filingLink.textContent = "IDX PROFILE \u2197";
@@ -717,9 +629,12 @@
     poster.style.backgroundColor = "#F4F2ED";
     poster.style.color = "#141414";
     poster.innerHTML = coverInner(st);
+    var page = document.createElement("div");
+    page.className = "poster-page";
+    page.setAttribute("aria-hidden", "true");
+    detailPoster.appendChild(page);
     detailPoster.appendChild(poster);
 
-    renderStatements(st);
 
     var info = coverInset();
     detail.style.visibility = "visible";
@@ -793,6 +708,53 @@
   }
 
   closeBtn.addEventListener("click", closeDetail);
+
+  /* ---------------- book-open archive transition ----------------
+     Clicking the poster (or FULL ARCHIVE) swings the cover open
+     on its left edge — revealing the paper page layer behind it —
+     while the rest of the detail fades away, then navigates to
+     the stock's root endpoint, which replays the swing as its
+     entrance (via the "bl-open" sessionStorage flag). */
+
+  var detailSlug = "";
+  var archiveNav = false;
+
+  function goArchive() {
+    if (!isOpen || closing || archiveNav || !detailSlug) return;
+    archiveNav = true;
+    try { window.sessionStorage.setItem("bl-open", detailSlug); } catch (e) { /* storage unavailable */ }
+    var dest = "/" + detailSlug;
+    if (reduced) { window.location.href = dest; return; }
+    var navigated = false;
+    function navigate() {
+      if (navigated) return;
+      navigated = true;
+      window.location.href = dest;
+    }
+    var poster = detailPoster.querySelector(".poster");
+    if (poster) {
+      poster.style.transformOrigin = "left center";
+      var swing = poster.animate(
+        [{ transform: "rotateY(0deg)", filter: "brightness(1)" },
+         { transform: "rotateY(-105deg)", filter: "brightness(.8)" }],
+        { duration: 780, easing: "cubic-bezier(.76,0,.18,1)", fill: "both" }
+      );
+      swing.onfinish = navigate;
+    }
+    [closeBtn, detail.querySelector(".detail-top"),
+     detail.querySelector(".detail-copy")].forEach(function (el) {
+      if (!el) return;
+      el.animate([{ opacity: "1" }, { opacity: "0" }],
+        { duration: 480, easing: "cubic-bezier(.2,.8,.2,1)", fill: "both" });
+    });
+    window.setTimeout(navigate, 1000);
+  }
+
+  archiveLink.addEventListener("click", function (e) {
+    e.preventDefault();
+    goArchive();
+  });
+  detailPoster.addEventListener("click", function () { goArchive(); });
 
   /* ---------------- frame loop ---------------- */
 
