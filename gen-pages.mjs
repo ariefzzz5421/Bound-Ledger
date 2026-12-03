@@ -1171,6 +1171,12 @@ function buildPage(st, rank, mkt, annual, quarterly) {
   const dataJson = JSON.stringify(pageData).replace(/<\//g, "<\\/");
 
   const credit = id ? "Source: IDX company filings" : "Source: SEC EDGAR (Form 10-K / 10-Q)";
+  /* MSFT FY2016/17: quarters are as originally filed (pre-ASC 606)
+     while the annual figures carry the later recast — disclosed on
+     the page per the owner's decision (option A, 2026-12-03). */
+  const basisNote = st.ticker === "MSFT"
+    ? '\n    <span class="derived-note lbl muted">FY2016&ndash;FY2017 quarters are as originally filed (pre-ASC 606); the full-year figures are the recast amounts, so the four quarters do not sum to the fiscal year.</span>'
+    : "";
   const byanNote = st.cur === "USD"
     ? '\n    <span class="stat-note lbl muted">Financial statements reported in US dollars (company\'s reporting currency); share price and market cap in IDR.</span>'
     : "";
@@ -1245,7 +1251,7 @@ ${FONTS_LINK}
       <select class="period-select" id="periodSelect" aria-label="Statement period"></select>
     </div>
     <div id="sheets"></div>
-    <span class="derived-note lbl muted" id="derivedNote" hidden>&#8224; Derived from cumulative filings (full-year minus Q1&ndash;Q3); companies do not file a separate Q4 report.</span>
+    <span class="derived-note lbl muted" id="derivedNote" hidden>&#8224; Derived from cumulative filings (full-year minus Q1&ndash;Q3); companies do not file a separate Q4 report.</span>${basisNote}
   </section>
 </main>
 
