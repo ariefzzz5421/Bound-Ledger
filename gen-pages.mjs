@@ -862,7 +862,7 @@ const CHART_JS = `/* ===========================================================
   });
 
   /* ---------------- book-open entrance ----------------
-     Arriving via the shelf's poster / FULL ARCHIVE click sets
+     Arriving via the shelf's poster / FINANCIALS STATEMENT hint click sets
      sessionStorage "bl-open" to this page's slug: replay the
      swing here — a paper cover panel hinged on its left edge
      opens over the page, then is removed from the DOM. */
@@ -979,7 +979,7 @@ function buildPage(st, rank, mkt, annual, quarterly) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 ${FONTS_LINK}
-<link rel="stylesheet" href="stock.css">
+<link rel="stylesheet" href="/stocks/stock.css">
 </head>
 <body>
 
@@ -1050,7 +1050,7 @@ ${FONTS_LINK}
 <div class="grain" aria-hidden="true"></div>
 
 <script type="application/json" id="stock-data">${dataJson}</script>
-<script src="chart.js"></script>
+<script src="/stocks/chart.js"></script>
 </body>
 </html>
 `;
