@@ -546,7 +546,22 @@ a { color: inherit; }
 }
 .watch:hover { background: var(--cobalt); color: #fff; }
 
-.detail-poster { container-type: inline-size; }
+.detail-poster {
+  container-type: inline-size;
+  position: relative;
+  perspective: 1400px;
+}
+.poster-page {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(474px, 100%);
+  background: #FBFAF7;
+  border: 1px solid rgba(20, 20, 20, .08);
+  border-radius: 2px;
+  box-shadow: 0 30px 60px -28px rgba(20, 16, 10, .35);
+}
 .poster {
   --u: 1.8987cqw;
   position: relative;
@@ -560,77 +575,7 @@ a { color: inherit; }
     radial-gradient(ellipse at 30% 18%, rgba(255, 255, 255, .10), transparent 55%),
     linear-gradient(rgba(0, 0, 0, .07), transparent 28%, transparent 72%, rgba(0, 0, 0, .16));
   box-shadow: 0 30px 60px -28px rgba(20, 16, 10, .55);
-}
-
-/* ---------- financial statements archive ---------- */
-
-.statements {
-  padding: 8px 6vw 88px 7vw;
-}
-.statements-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  margin-bottom: 22px;
-}
-.statements-period { text-align: right; }
-.sheets {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
-  align-items: start;
-}
-@media (min-width: 1024px) {
-  .sheets { grid-template-columns: repeat(3, 1fr); }
-}
-.sheet-card {
-  background: #FBFAF7;
-  border: 1px solid rgba(20, 20, 20, .9);
-  border-radius: 2px;
-  padding: 18px;
-  min-width: 0;
-}
-.sheet-num { color: var(--cobalt); }
-.sheet-title {
-  margin-top: 7px;
-  font-family: "Newsreader", Georgia, serif;
-  font-weight: 400;
-  font-size: 20px;
-  line-height: 1.1;
-}
-.sheet-table {
-  width: 100%;
-  margin-top: 14px;
-  border-collapse: collapse;
-}
-.sheet-table th,
-.sheet-table td { padding: 5px 0; }
-.sheet-year {
-  text-align: right;
-  color: var(--muted);
-  padding-left: 8px;
-}
-.sheet-label {
-  font-size: 13px;
-  line-height: 1.3;
-  padding-right: 10px;
-}
-.sheet-val {
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-  white-space: nowrap;
-  padding-left: 8px;
-}
-.sheet-row-em td {
-  font-weight: 700;
-  border-top: 1px solid var(--ink);
-}
-.sheet-note {
-  display: block;
-  margin-top: 14px;
-  color: var(--muted);
+  cursor: pointer;
 }
 
 /* ---------- custom cursor ---------- */
@@ -737,11 +682,6 @@ a { color: inherit; }
   .detail-logo img { height: 28px; }
   .detail-title { font-size: 42px; }
   .detail-synopsis { font-size: 16px; }
-  .statements { padding: 4px 22px 56px; }
-  .statements-head { flex-wrap: wrap; margin-bottom: 18px; }
-  .statements-period { white-space: normal; text-align: left; }
-  .sheet-card { padding: 14px; }
-  .sheet-label, .sheet-val { font-size: 12px; }
 }
 
 @media (max-width: 400px) {
