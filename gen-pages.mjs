@@ -391,6 +391,95 @@ a { color: inherit; }
   appearance: none;
   -webkit-appearance: none;
 }
+.period-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 20px;
+  text-align: center;
+}
+.period-marker-logo { display: flex; align-items: center; height: 30px; }
+.period-marker-logo svg { display: block; height: 30px; width: 30px; }
+.period-marker-logo img { display: block; height: 26px; width: auto; max-width: 110px; }
+.period-marker-logo .page-logo-brk { font-size: 24px; }
+.period-marker-label {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 700;
+  font-size: 25px;
+  letter-spacing: .01em;
+  color: var(--ink);
+}
+.people { margin-top: 40px; }
+.people-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+@media (min-width: 768px) {
+  .people-grid { grid-template-columns: 1fr 1fr; }
+  .people-grid.people-single { grid-template-columns: 1fr; }
+}
+.person-card {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.person-photo {
+  aspect-ratio: 16 / 10;
+  background: #e8e2d5;
+  overflow: hidden;
+}
+.person-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+.person-mono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.person-mono span {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 84px;
+  line-height: 1;
+  color: var(--ink);
+  opacity: .55;
+}
+.person-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; }
+.person-role { color: var(--cobalt); }
+.person-name {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  margin: 0;
+}
+.person-meta { font-size: 13.5px; line-height: 1.55; color: var(--ink); margin: 0; }
+.person-note .person-body { justify-content: center; height: 100%; }
+.person-nw {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.person-nw-value {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.05;
+}
+.person-nw-src { font-size: 11px; color: var(--ink); opacity: .55; letter-spacing: .04em; }
 .sheet-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
 /* book-open entrance (panel injected by chart.js) */
@@ -406,6 +495,8 @@ a { color: inherit; }
   background: var(--sheet);
   color: var(--ink);
   transform-origin: left center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1020,6 +1111,8 @@ const CHART_JS = `/* ===========================================================
     });
     html += "</div>";
     document.getElementById("sheets").innerHTML = html;
+    var periodMarker = document.getElementById("periodMarker");
+    if (periodMarker) periodMarker.textContent = p.header;
     document.getElementById("derivedNote").hidden = !anyDerived;
   }
   var periodSelect = document.getElementById("periodSelect");
@@ -1072,13 +1165,44 @@ const CHART_JS = `/* ===========================================================
       if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
     }
     wrap.addEventListener("pointerdown", finish);
-    var anim = cover.animate([
-      { transform: "rotateY(0deg)", opacity: "1" },
-      { transform: "rotateY(-88deg)", opacity: "0.92", offset: 0.7 },
-      { transform: "rotateY(-100deg)", opacity: "0" }
-    ], { duration: 900, delay: 150, easing: "cubic-bezier(.76,0,.18,1)", fill: "both" });
-    anim.onfinish = finish;
-    window.setTimeout(finish, 1800);
+    window.setTimeout(finish, 3200);
+    /* Start the swing only after the page beneath has painted (double
+       rAF) and the fonts are in — starting earlier could reveal an
+       unpainted blank page mid-flip. A 500ms cap keeps the cover from
+       ever lingering if fonts stall. */
+    var started = false;
+    function start() {
+      if (started || done) return;
+      started = true;
+      try {
+        var anim = cover.animate([
+          { transform: "rotateY(0deg)", opacity: "1" },
+          { transform: "rotateY(-64deg)", opacity: "1", offset: 0.55 },
+          { transform: "rotateY(-103deg)", opacity: "0" }
+        ], { duration: 1150, delay: 120, easing: "cubic-bezier(.7,0,.2,1)", fill: "both" });
+        anim.onfinish = finish;
+      } catch (e) {
+        finish();
+      }
+    }
+    var startTimer = window.setTimeout(start, 500);
+    function kick() {
+      window.clearTimeout(startTimer);
+      start();
+    }
+    if (window.requestAnimationFrame) {
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () {
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(kick);
+          } else {
+            kick();
+          }
+        });
+      });
+    } else {
+      kick();
+    }
   })();
 
   /* ---------------- initial render (baked) ---------------- */
@@ -1113,6 +1237,322 @@ const CHART_JS = `/* ===========================================================
 
 /* ---------- page assembly ---------- */
 const FONTS_LINK = '<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter+Tight:wght@500;600&family=Noto+Serif+SC:wght@700&family=Noto+Sans+JP:wght@500;600&display=swap" rel="stylesheet">';
+
+/* Founder & CEO data — researched 2026-12-05 (Forbes Real-Time Billionaires
+   snapshots for net worth; Wikimedia Commons portraits, HTTP-verified).
+   null = no reliable published figure / no Commons portrait; never estimated.
+   Source detail: ~/workspace/bound-ledger-people.json */
+const PEOPLE = {
+ "AMZN": {
+  "founder": {
+   "name": "Jeff Bezos",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg",
+   "nw": 377400000000,
+   "nwAsOf": "2026-12-01"
+  },
+  "founderNote": "Founded Amazon in 1994 (Bellevue, Washington). Stepped down as CEO in 2021; remains executive chair.",
+  "ceo": {
+   "name": "Andy Jassy",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/0/07/Andy_Jassy.jpg",
+   "nw": null,
+   "nwAsOf": null,
+   "since": "2021-07-05"
+  }
+ },
+ "WMT": {
+  "founder": {
+   "name": "Sam Walton",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Sam_Walton_%281992_2%29_%28cropped%29.jpg",
+   "nw": null,
+   "nwAsOf": null
+  },
+  "founderNote": "Founded Walmart in 1962 (Rogers, Arkansas). Died 1992-04-05, so net worth is null (deceased).",
+  "ceo": {
+   "name": "John Furner",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/9/9b/John_Furner_headshot_2019.jpg",
+   "nw": null,
+   "nwAsOf": null,
+   "since": "2026-02-01"
+  }
+ },
+ "AAPL": {
+  "founder": {
+   "name": "Steve Jobs",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Steve_Jobs_Headshot_2010_%28cropped_6%29.jpg",
+   "nw": null,
+   "nwAsOf": null
+  },
+  "founderNote": "Co-founded Apple in 1976 with Steve Wozniak and Ronald Wayne. Jobs died 2011-10-05, so net worth is null (deceased).",
+  "ceo": {
+   "name": "John Ternus",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/3/38/John_Ternus_May_2026.jpg",
+   "nw": null,
+   "nwAsOf": null,
+   "since": "2026-09-01"
+  }
+ },
+ "GOOGL": {
+  "founder": {
+   "name": "Larry Page & Sergey Brin",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Larry_Page_in_the_European_Parliament%2C_17.06.2009_%28cropped_2%29.jpg",
+   "nw": 244000000000,
+   "nwAsOf": "2026-12-01"
+  },
+  "founderNote": "Co-founded Google in 1998. The netWorthUsd shown is Larry Page's figure; Sergey Brin's was $224.6B (Forbes Real-Time Billionaires, 2026-12-01). The photo shown is Page; a verified Commons portrait of Brin is at https://upload.wikimedia.org/wikipedia/commons/1/12/Sergey_Brin_DC_Summit_2026_%28cropped%29.jpg",
+  "ceo": {
+   "name": "Sundar Pichai",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Sundar_Pichai_-_2023_%28cropped%29.jpg",
+   "nw": 1600000000,
+   "nwAsOf": "2026-10-11",
+   "since": "2019-12-03"
+  }
+ },
+ "BRK.B": {
+  "founder": {
+   "name": "Warren Buffett",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit_%28cropped%29.jpg",
+   "nw": null,
+   "nwAsOf": null
+  },
+  "founderNote": "Berkshire Hathaway began as a textile manufacturer founded by Oliver Chace in 1839; Warren Buffett took control in 1965 and built the modern conglomerate, so he is the founder figure for the modern company. Buffett died 2026-12-01 (age 96), so net worth is null (deceased).",
+  "ceo": {
+   "name": "Greg Abel",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Greg_Abel.jpg",
+   "nw": null,
+   "nwAsOf": null,
+   "since": "2026-01-01"
+  }
+ },
+ "MSFT": {
+  "founder": {
+   "name": "Bill Gates",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Bill_Gates_at_the_European_Commission_-_P067383-987995_%28cropped%29_5.jpg",
+   "nw": 119600000000,
+   "nwAsOf": "2026-12-01"
+  },
+  "founderNote": "Co-founded Microsoft in 1975 with Paul Allen (died 2018-10-15).",
+  "ceo": {
+   "name": "Satya Nadella",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/7/78/MS-Exec-Nadella-Satya-2017-08-31-22_%28cropped%29.jpg",
+   "nw": 1400000000,
+   "nwAsOf": "2026-10-10",
+   "since": "2014-02-04"
+  }
+ },
+ "NVDA": {
+  "founder": {
+   "name": "Jensen Huang",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Jensen_Huang_Stanford_2026-04-30_010_%28cropped%29.jpg",
+   "nw": 133000000000,
+   "nwAsOf": "2026-12-01"
+  },
+  "founderNote": "Co-founded NVIDIA in 1993 with Chris Malachowsky and Curtis Priem; has been president & CEO since founding. Founder and CEO are the same person.",
+  "ceo": {
+   "name": "Jensen Huang",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Jensen_Huang_Stanford_2026-04-30_010_%28cropped%29.jpg",
+   "nw": 133000000000,
+   "nwAsOf": "2026-12-01",
+   "since": "1993-04-05"
+  }
+ },
+ "META": {
+  "founder": {
+   "name": "Mark Zuckerberg",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/1/12/P20260929DT-1655_%2855561811540%29_%28cropped_2%29.jpg",
+   "nw": 217600000000,
+   "nwAsOf": "2026-12-01"
+  },
+  "founderNote": "Co-founded Facebook in 2004 with Eduardo Saverin, Andrew McCollum, Dustin Moskovitz and Chris Hughes. Founder and CEO are the same person.",
+  "ceo": {
+   "name": "Mark Zuckerberg",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/1/12/P20260929DT-1655_%2855561811540%29_%28cropped_2%29.jpg",
+   "nw": 217600000000,
+   "nwAsOf": "2026-12-01",
+   "since": "2004-02-04"
+  }
+ },
+ "JPM": {
+  "founder": {
+   "name": "J.P. Morgan",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/d/d0/J.P._Morgan_%28cropped%29.jpg",
+   "nw": null,
+   "nwAsOf": null
+  },
+  "founderNote": "John Pierpont Morgan (1837–1913), founder figure per the brief: his banking house traces to Drexel, Morgan & Co. (1871), renamed J.P. Morgan & Co. in 1895. Today's JPMorgan Chase was formed through later mergers (incl. Chase Manhattan, 2000). Deceased, so net worth is null.",
+  "ceo": {
+   "name": "Jamie Dimon",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/0/00/Chancellor_Rachel_Reeves_meets_Jamie_Dimon_%2854838700663%29_%28cropped%29_%28cropped%29.jpg",
+   "nw": 3000000000,
+   "nwAsOf": "2026-12-02",
+   "since": "2006-01-01"
+  }
+ },
+ "TSLA": {
+  "founder": {
+   "name": "Martin Eberhard",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/6/61/Martin_Eberhard_%28cropped%29.jpg",
+   "nw": null,
+   "nwAsOf": null
+  },
+  "founderNote": "Co-founded Tesla in 2003 with Marc Tarpenning and was its first CEO. Elon Musk joined in 2004 as lead investor and chairman and is also recognized as a co-founder under a 2009 legal settlement. No Forbes/Bloomberg net worth published for Eberhard, so null.",
+  "ceo": {
+   "name": "Elon Musk",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/6/69/Elon_Musk_-_54820081119_%283x4_cropped%2C_Rule_of_thirds%29.jpg",
+   "nw": 890400000000,
+   "nwAsOf": "2026-12-01",
+   "since": "2008-10"
+  }
+ },
+ "ASII": {
+  "founder": {
+   "name": "William Soeryadjaya",
+   "photo": null,
+   "nw": null,
+   "nwAsOf": null
+  },
+  "founderNote": "William Soeryadjaya (Tjia Kian Liong) founded PT Astra International on 1957-02-20 with his brother Tjia Kian Tie. He died 2010-04-02, so net worth is null (deceased). No portrait of him exists on Wikimedia Commons (checked 2026-12-05), so photo is null.",
+  "ceo": {
+   "name": "Rudy",
+   "photo": null,
+   "nw": null,
+   "nwAsOf": null,
+   "since": "2026-04-23"
+  }
+ },
+ "TLKM": {
+  "founder": null,
+  "founderNote": "No single founder — state-owned enterprise. Origins in the colonial telegraph service (first electromagnetic telegraph line, 1856); the operating company was corporatized as PT Telekomunikasi Indonesia (Persero) in 1991 from the state Perumtel.",
+  "ceo": {
+   "name": "Dian Siswarini",
+   "photo": null,
+   "nw": null,
+   "nwAsOf": null,
+   "since": "2025-05-27"
+  }
+ },
+ "BMRI": {
+  "founder": null,
+  "founderNote": "No single founder — state-owned bank created on 1998-10-02 by merging four state banks (Bank Bumi Daya, Bank Dagang Negara, Bank Ekspor Impor Indonesia and Bapindo) during the Asian financial crisis restructuring.",
+  "ceo": {
+   "name": "Riduan",
+   "photo": null,
+   "nw": null,
+   "nwAsOf": null,
+   "since": "2025-08-04"
+  }
+ },
+ "BBRI": {
+  "founder": null,
+  "founderNote": "No single founder (state-owned bank). Origins in 1895 in Purwokerto, where Raden Bei Aria Wirjaatmadja founded De Poerwokertosche Hulp en Spaarbank der Inlandsche Hoofden, the savings bank that became BRI; the modern PT Bank Rakyat Indonesia (Persero) Tbk is a state-owned enterprise.",
+  "ceo": {
+   "name": "Hery Gunardi",
+   "photo": null,
+   "nw": null,
+   "nwAsOf": null,
+   "since": "2025-03-24"
+  }
+ },
+ "BBCA": {
+  "founder": {
+   "name": "Sudono Salim (Liem Sioe Liong)",
+   "photo": null,
+   "nw": null,
+   "nwAsOf": null
+  },
+  "founderNote": "Founder credit verified: Wikipedia's BCA infobox lists 'Liem Sioe Liong' (Sudono Salim) as founder. The entity began in 1955 as NV Perseroan Dagang dan Industrie Semarang Knitting Factory; banking operations began 1957-02-21 (BCA official milestones). Salim died 2012-06-10, so net worth is null (deceased). His portrait exists only as a local id.wikipedia upload, not on Wikimedia Commons, so photo is null.",
+  "ceo": {
+   "name": "Gregory Hendra Lembong",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/2/28/Gregory_Hendra_Lembong.jpg",
+   "nw": null,
+   "nwAsOf": null,
+   "since": "2025"
+  }
+ },
+ "BYAN": {
+  "founder": {
+   "name": "Low Tuck Kwong",
+   "photo": null,
+   "nw": 10200000000,
+   "nwAsOf": "2026-11-30"
+  },
+  "founderNote": "Founded PT Bayan Resources Tbk on 2004-10-07 to consolidate his Indonesian coal interests. He was president director until November 2026 (see CEO + flags). No portrait of him exists on Wikimedia Commons (checked 2026-12-05), so photo is null.",
+  "ceo": {
+   "name": "Ary Bastari",
+   "photo": null,
+   "nw": null,
+   "nwAsOf": null,
+   "since": "2026-11"
+  }
+ }
+};
+
+function fmtNw(usd) {
+  if (usd === null || usd === undefined) return null;
+  if (usd >= 1e12) return "$" + (usd / 1e12).toFixed(2).replace(/0$/, "") + "T";
+  var b = usd / 1e9;
+  return "$" + (b >= 100 ? b.toFixed(1) : b >= 10 ? b.toFixed(1) : b.toFixed(2)).replace(/\.0$/, "") + "B";
+}
+var MONTHS_EN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var MONTHS_ID = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+function fmtNwDate(iso, id) {
+  if (!iso) return "";
+  var p = iso.split("-");
+  var m = (id ? MONTHS_ID : MONTHS_EN)[parseInt(p[1], 10) - 1];
+  return m + " " + parseInt(p[2], 10) + ", " + p[0];
+}
+function fmtSince(since, id) {
+  if (!since) return "";
+  var p = since.split("-");
+  if (p.length === 1) return p[0];
+  var m = (id ? MONTHS_ID : MONTHS_EN)[parseInt(p[1], 10) - 1];
+  return m + " " + p[0];
+}
+function personPhoto(p, roleLabel) {
+  if (p.photo) {
+    return '<div class="person-photo"><img src="' + p.photo + '" alt="' + esc(p.name) + '" loading="lazy" referrerpolicy="no-referrer"></div>';
+  }
+  var initials = p.name.replace(/[^A-Za-z .]/g, "").split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0]; }).join("");
+  return '<div class="person-photo person-mono" aria-hidden="true"><span>' + esc(initials.toUpperCase()) + "</span></div>";
+}
+function personCard(p, roleLabel, metaLine, id) {
+  var nw = "";
+  if (p.nw !== null && p.nw !== undefined) {
+    nw = '<div class="person-nw"><span class="lbl muted">' + (id ? "KEKAYAAN BERSIH" : "NET WORTH") + '</span>' +
+      '<span class="person-nw-value">' + fmtNw(p.nw) + '</span>' +
+      '<span class="person-nw-src">Forbes &middot; ' + fmtNwDate(p.nwAsOf, id) + "</span></div>";
+  }
+  return '<article class="person-card">' + personPhoto(p) +
+    '<div class="person-body"><span class="lbl person-role">' + roleLabel + "</span>" +
+    '<h3 class="person-name">' + esc(p.name) + "</h3>" +
+    (metaLine ? '<p class="person-meta">' + metaLine + "</p>" : "") + nw + "</div></article>";
+}
+function peopleSection(st) {
+  var P = PEOPLE[st.ticker];
+  if (!P) return "";
+  var id = isID(st);
+  var cards = [];
+  var samePerson = P.founder && P.ceo && P.founder.name === P.ceo.name;
+  if (samePerson) {
+    cards.push(personCard(P.ceo, id ? "PENDIRI & CEO" : "FOUNDER & CEO",
+      esc(P.founderNote) + '<br><span class="muted">' + (id ? "CEO sejak " : "CEO since ") + fmtSince(P.ceo.since, id) + "</span>", id));
+  } else {
+    if (P.founder) {
+      cards.push(personCard(P.founder, id ? "PENDIRI" : "FOUNDER", esc(P.founderNote), id));
+    } else if (P.founderNote) {
+      cards.push('<article class="person-card person-note"><div class="person-body"><span class="lbl person-role">' +
+        (id ? "PENDIRI" : "FOUNDER") + '</span><p class="person-meta">' + esc(P.founderNote) + "</p></div></article>");
+    }
+    if (P.ceo) {
+      cards.push(personCard(P.ceo, "CEO",
+        '<span class="muted">' + (id ? "CEO sejak " : "CEO since ") + fmtSince(P.ceo.since, id) + "</span>", id));
+    }
+  }
+  return '\n  <section class="people" aria-label="' + (id ? "Pendiri dan CEO" : "Founder and CEO") + '">' +
+    '\n    <div class="statements-head"><span class="lbl muted">' + (id ? "PENDIRI & CEO" : "FOUNDER & CEO") + "</span>" +
+    '<span class="lbl muted statements-period">PORTRAITS &middot; WIKIMEDIA COMMONS</span></div>' +
+    '\n    <div class="people-grid' + (samePerson ? " people-single" : "") + '">' + cards.join("") + "</div>" +
+    "\n  </section>";
+}
 
 function buildPage(st, rank, mkt, annual, quarterly) {
   const id = isID(st);
@@ -1250,9 +1690,10 @@ ${FONTS_LINK}
       <label class="lbl muted" for="periodSelect">PERIOD</label>
       <select class="period-select" id="periodSelect" aria-label="Statement period"></select>
     </div>
+    <div class="period-marker" aria-live="polite"><span class="period-marker-logo">${headerLogo(st)}</span><span class="period-marker-label" id="periodMarker"></span></div>
     <div id="sheets"></div>
     <span class="derived-note lbl muted" id="derivedNote" hidden>&#8224; Derived from cumulative filings (full-year minus Q1&ndash;Q3); companies do not file a separate Q4 report.</span>${basisNote}
-  </section>
+  </section>${peopleSection(st)}
 </main>
 
 <footer class="page-foot">

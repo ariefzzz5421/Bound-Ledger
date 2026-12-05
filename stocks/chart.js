@@ -498,6 +498,8 @@
     });
     html += "</div>";
     document.getElementById("sheets").innerHTML = html;
+    var periodMarker = document.getElementById("periodMarker");
+    if (periodMarker) periodMarker.textContent = p.header;
     document.getElementById("derivedNote").hidden = !anyDerived;
   }
   var periodSelect = document.getElementById("periodSelect");
@@ -550,13 +552,44 @@
       if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
     }
     wrap.addEventListener("pointerdown", finish);
-    var anim = cover.animate([
-      { transform: "rotateY(0deg)", opacity: "1" },
-      { transform: "rotateY(-88deg)", opacity: "0.92", offset: 0.7 },
-      { transform: "rotateY(-100deg)", opacity: "0" }
-    ], { duration: 900, delay: 150, easing: "cubic-bezier(.76,0,.18,1)", fill: "both" });
-    anim.onfinish = finish;
-    window.setTimeout(finish, 1800);
+    window.setTimeout(finish, 3200);
+    /* Start the swing only after the page beneath has painted (double
+       rAF) and the fonts are in — starting earlier could reveal an
+       unpainted blank page mid-flip. A 500ms cap keeps the cover from
+       ever lingering if fonts stall. */
+    var started = false;
+    function start() {
+      if (started || done) return;
+      started = true;
+      try {
+        var anim = cover.animate([
+          { transform: "rotateY(0deg)", opacity: "1" },
+          { transform: "rotateY(-64deg)", opacity: "1", offset: 0.55 },
+          { transform: "rotateY(-103deg)", opacity: "0" }
+        ], { duration: 1150, delay: 120, easing: "cubic-bezier(.7,0,.2,1)", fill: "both" });
+        anim.onfinish = finish;
+      } catch (e) {
+        finish();
+      }
+    }
+    var startTimer = window.setTimeout(start, 500);
+    function kick() {
+      window.clearTimeout(startTimer);
+      start();
+    }
+    if (window.requestAnimationFrame) {
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () {
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(kick);
+          } else {
+            kick();
+          }
+        });
+      });
+    } else {
+      kick();
+    }
   })();
 
   /* ---------------- initial render (baked) ---------------- */

@@ -247,6 +247,95 @@ a { color: inherit; }
   appearance: none;
   -webkit-appearance: none;
 }
+.period-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 20px;
+  text-align: center;
+}
+.period-marker-logo { display: flex; align-items: center; height: 30px; }
+.period-marker-logo svg { display: block; height: 30px; width: 30px; }
+.period-marker-logo img { display: block; height: 26px; width: auto; max-width: 110px; }
+.period-marker-logo .page-logo-brk { font-size: 24px; }
+.period-marker-label {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 700;
+  font-size: 25px;
+  letter-spacing: .01em;
+  color: var(--ink);
+}
+.people { margin-top: 40px; }
+.people-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+@media (min-width: 768px) {
+  .people-grid { grid-template-columns: 1fr 1fr; }
+  .people-grid.people-single { grid-template-columns: 1fr; }
+}
+.person-card {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.person-photo {
+  aspect-ratio: 16 / 10;
+  background: #e8e2d5;
+  overflow: hidden;
+}
+.person-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+.person-mono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.person-mono span {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 84px;
+  line-height: 1;
+  color: var(--ink);
+  opacity: .55;
+}
+.person-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; }
+.person-role { color: var(--cobalt); }
+.person-name {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  margin: 0;
+}
+.person-meta { font-size: 13.5px; line-height: 1.55; color: var(--ink); margin: 0; }
+.person-note .person-body { justify-content: center; height: 100%; }
+.person-nw {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.person-nw-value {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.05;
+}
+.person-nw-src { font-size: 11px; color: var(--ink); opacity: .55; letter-spacing: .04em; }
 .sheet-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
 /* book-open entrance (panel injected by chart.js) */
@@ -262,6 +351,8 @@ a { color: inherit; }
   background: var(--sheet);
   color: var(--ink);
   transform-origin: left center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
