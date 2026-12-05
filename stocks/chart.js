@@ -552,11 +552,12 @@
       if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
     }
     wrap.addEventListener("pointerdown", finish);
-    window.setTimeout(finish, 3200);
-    /* Start the swing only after the page beneath has painted (double
-       rAF) and the fonts are in — starting earlier could reveal an
-       unpainted blank page mid-flip. A 500ms cap keeps the cover from
-       ever lingering if fonts stall. */
+    window.setTimeout(finish, 2600);
+    /* Start on the first frames after insertion: the page content is
+       baked HTML and the initial render runs synchronously in this same
+       script, so by the second frame the data beneath has painted and
+       the cover (logo centred) can swing straight to it. No font wait —
+       that made the cover hang, then jump. */
     var started = false;
     function start() {
       if (started || done) return;
@@ -564,28 +565,22 @@
       try {
         var anim = cover.animate([
           { transform: "rotateY(0deg)", opacity: "1" },
-          { transform: "rotateY(-64deg)", opacity: "1", offset: 0.55 },
-          { transform: "rotateY(-103deg)", opacity: "0" }
-        ], { duration: 1150, delay: 120, easing: "cubic-bezier(.7,0,.2,1)", fill: "both" });
+          { transform: "rotateY(-70deg)", opacity: "1", offset: 0.6 },
+          { transform: "rotateY(-102deg)", opacity: "0" }
+        ], { duration: 850, delay: 0, easing: "cubic-bezier(.65,0,.25,1)", fill: "both" });
         anim.onfinish = finish;
       } catch (e) {
         finish();
       }
     }
-    var startTimer = window.setTimeout(start, 500);
+    var startTimer = window.setTimeout(start, 200);
     function kick() {
       window.clearTimeout(startTimer);
       start();
     }
     if (window.requestAnimationFrame) {
       window.requestAnimationFrame(function () {
-        window.requestAnimationFrame(function () {
-          if (document.fonts && document.fonts.ready) {
-            document.fonts.ready.then(kick);
-          } else {
-            kick();
-          }
-        });
+        window.requestAnimationFrame(kick);
       });
     } else {
       kick();

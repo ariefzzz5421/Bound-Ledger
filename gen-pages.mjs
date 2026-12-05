@@ -497,14 +497,17 @@ a { color: inherit; }
   transform-origin: left center;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  justify-content: center;
+  gap: 34px;
+  padding-bottom: 5vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  box-shadow: 30px 0 60px -30px rgba(20, 16, 10, .45);
+  box-shadow: 12px 0 32px -18px rgba(20, 16, 10, .35);
   will-change: transform, opacity;
 }
 .book-cover-name {
-  margin-top: 11vh;
+  margin-top: 0;
   padding: 0 24px;
   font-family: "Newsreader", Georgia, serif;
   font-size: clamp(30px, 6vw, 54px);
@@ -513,11 +516,11 @@ a { color: inherit; }
   text-align: center;
 }
 .book-cover-logo {
-  flex: 1;
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-bottom: 8vh;
+  padding-bottom: 0;
 }
 .book-cover-logo svg { display: block; width: 132px; height: 132px; }
 .book-cover-logo img { display: block; height: 84px; width: auto; max-width: 78%; }
@@ -1165,11 +1168,12 @@ const CHART_JS = `/* ===========================================================
       if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
     }
     wrap.addEventListener("pointerdown", finish);
-    window.setTimeout(finish, 3200);
-    /* Start the swing only after the page beneath has painted (double
-       rAF) and the fonts are in — starting earlier could reveal an
-       unpainted blank page mid-flip. A 500ms cap keeps the cover from
-       ever lingering if fonts stall. */
+    window.setTimeout(finish, 2600);
+    /* Start on the first frames after insertion: the page content is
+       baked HTML and the initial render runs synchronously in this same
+       script, so by the second frame the data beneath has painted and
+       the cover (logo centred) can swing straight to it. No font wait —
+       that made the cover hang, then jump. */
     var started = false;
     function start() {
       if (started || done) return;
@@ -1177,28 +1181,22 @@ const CHART_JS = `/* ===========================================================
       try {
         var anim = cover.animate([
           { transform: "rotateY(0deg)", opacity: "1" },
-          { transform: "rotateY(-64deg)", opacity: "1", offset: 0.55 },
-          { transform: "rotateY(-103deg)", opacity: "0" }
-        ], { duration: 1150, delay: 120, easing: "cubic-bezier(.7,0,.2,1)", fill: "both" });
+          { transform: "rotateY(-70deg)", opacity: "1", offset: 0.6 },
+          { transform: "rotateY(-102deg)", opacity: "0" }
+        ], { duration: 850, delay: 0, easing: "cubic-bezier(.65,0,.25,1)", fill: "both" });
         anim.onfinish = finish;
       } catch (e) {
         finish();
       }
     }
-    var startTimer = window.setTimeout(start, 500);
+    var startTimer = window.setTimeout(start, 200);
     function kick() {
       window.clearTimeout(startTimer);
       start();
     }
     if (window.requestAnimationFrame) {
       window.requestAnimationFrame(function () {
-        window.requestAnimationFrame(function () {
-          if (document.fonts && document.fonts.ready) {
-            document.fonts.ready.then(kick);
-          } else {
-            kick();
-          }
-        });
+        window.requestAnimationFrame(kick);
       });
     } else {
       kick();
