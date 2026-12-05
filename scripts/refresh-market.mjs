@@ -31,6 +31,16 @@
    record and logs a warning. Exit 0 when at least one ticker
    refreshed; exit 1 only when every ticker failed.
 
+   Yahoo rate-limits datacenter IPs (GitHub Actions runners hit
+   429s): each host is retried up to 3 times with 20s/40s
+   backoff on 429 / 5xx / network errors, and tickers are
+   fetched 1.5s apart. The Dec 4 scheduled run failed in ~14s
+   with exit 1 — every ticker failing that fast means immediate
+   HTTP rejections, not timeouts — so retries are the fix most
+   likely to turn the next scheduled run green. Stooq was
+   checked as a fallback on 2026-12-05 and is NOT usable: it
+   returns a JS proof-of-work challenge page instead of CSV.
+
    Run: node scripts/refresh-market.mjs
    (Followed in CI by: node gen-data.mjs && node gen-pages.mjs)
    ============================================================ */
@@ -83,43 +93,58 @@ async function fetchWithTimeout(url, ms) {
   }
 }
 
-/* Daily [isoDate, rawClose] rows from 2019-12-01; null closes skipped. */
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* Daily [isoDate, rawClose] rows from 2019-12-01; null closes skipped.
+   Retries each host up to 3 times on 429 / 5xx / network errors only;
+   other 4xx responses fail that host immediately. */
 async function fetchDaily(symbol) {
   const period2 = Math.floor(Date.now() / 1000);
   let lastErr = null;
   for (const host of ["query1", "query2"]) {
-    try {
-      const url =
-        `https://${host}.finance.yahoo.com/v8/finance/chart/` +
-        `${encodeURIComponent(symbol)}?period1=${PERIOD1}` +
-        `&period2=${period2}&interval=1d`;
-      const r = await fetchWithTimeout(url, 15000);
-      if (!r.ok) throw new Error(`yahoo ${host} status ${r.status}`);
-      const json = await r.json();
-      const result =
-        json && json.chart && json.chart.result && json.chart.result[0];
-      const quote =
-        result &&
-        result.indicators &&
-        result.indicators.quote &&
-        result.indicators.quote[0];
-      const ts = result && result.timestamp;
-      const closes = quote && quote.close;
-      if (!ts || !closes) throw new Error(`yahoo ${host} payload`);
-      const rows = [];
-      for (let i = 0; i < ts.length; i++) {
-        if (closes[i] === null || closes[i] === undefined) continue;
-        rows.push([
-          new Date(ts[i] * 1000).toISOString().slice(0, 10),
-          closes[i],
-        ]);
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const url =
+          `https://${host}.finance.yahoo.com/v8/finance/chart/` +
+          `${encodeURIComponent(symbol)}?period1=${PERIOD1}` +
+          `&period2=${period2}&interval=1d`;
+        const r = await fetchWithTimeout(url, 15000);
+        if (!r.ok) throw new Error(`yahoo ${host} status ${r.status}`);
+        const json = await r.json();
+        const result =
+          json && json.chart && json.chart.result && json.chart.result[0];
+        const quote =
+          result &&
+          result.indicators &&
+          result.indicators.quote &&
+          result.indicators.quote[0];
+        const ts = result && result.timestamp;
+        const closes = quote && quote.close;
+        if (!ts || !closes) throw new Error(`yahoo ${host} payload`);
+        const rows = [];
+        for (let i = 0; i < ts.length; i++) {
+          if (closes[i] === null || closes[i] === undefined) continue;
+          rows.push([
+            new Date(ts[i] * 1000).toISOString().slice(0, 10),
+            closes[i],
+          ]);
+        }
+        if (rows.length < MIN_DAILY_ROWS)
+          throw new Error(`yahoo ${host} thin data (${rows.length} rows)`);
+        rows.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+        return rows;
+      } catch (e) {
+        lastErr = e;
+        const m = /status (\d+)/.exec(e.message);
+        const status = m ? Number(m[1]) : 0;
+        const retryable =
+          status === 429 || status >= 500 || status === 0;
+        if (!retryable || attempt === 3) break;
+        console.warn(
+          `${symbol}: yahoo ${host} attempt ${attempt} failed (${e.message}) — retrying in ${attempt * 20}s`
+        );
+        await sleep(attempt * 20000);
       }
-      if (rows.length < MIN_DAILY_ROWS)
-        throw new Error(`yahoo ${host} thin data (${rows.length} rows)`);
-      rows.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
-      return rows;
-    } catch (e) {
-      lastErr = e;
     }
   }
   throw lastErr || new Error("yahoo fetch failed");
@@ -268,6 +293,7 @@ for (const { name, jk } of FILES) {
       failed++;
       console.warn(`${ticker}: KEPT stored data (${e.message})`);
     }
+    await sleep(1500); // stagger tickers so Yahoo sees a trickle, not a burst
   }
 
   if (fileChanged) {

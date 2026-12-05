@@ -4,17 +4,17 @@
   "priceSource": "Yahoo Finance chart API (v8, daily split-adjusted closes for .JK tickers aggregated to ISO weeks).",
   "sharesSource": "Yahoo Finance quoteSummary defaultKeyStatistics.sharesOutstanding (most recent filing figure, retrieved 2026-12-03); sharesAsOf is null because Yahoo does not expose the as-of date for this field.",
   "marketCapMethod": "marketCap = latestClose x sharesOutstanding; marketCapWeekly = weekly close x sharesOutstanding (constant share count).",
-  "generatedAt": "2026-12-03",
+  "generatedAt": "2026-12-05",
   "historyNote": "Extended 2026-12-03: weekly series now spans the first ISO week of 2020 through latestDate; changePct5Y / min5Y / max5Y are computed over that full 2020->latest window (min/max over daily closes). performance block: yearlyReturns from last daily close of each calendar year (2020 based on the last 2019 close), periodReturns from the weekly series, cagrFull over the actual span."
  },
  "BBCA": {
-  "latestClose": 6125,
-  "latestDate": "2026-12-03",
+  "latestClose": 6100,
+  "latestDate": "2026-12-04",
   "sharesOutstanding": 122841751300,
   "sharesAsOf": null,
   "sharesSource": "Yahoo Finance quoteSummary defaultKeyStatistics",
-  "marketCap": 752405726712500,
-  "changePct5Y": -9.93,
+  "marketCap": 749334682930000,
+  "changePct5Y": -10.29,
   "min5Y": {
    "date": "2020-03-23",
    "close": 4430
@@ -1457,8 +1457,8 @@
     6000
    ],
    [
-    "2026-12-03",
-    6125
+    "2026-12-04",
+    6100
    ]
   ],
   "marketCapWeekly": [
@@ -2895,8 +2895,8 @@
     737050507800000
    ],
    [
-    "2026-12-03",
-    752405726712500
+    "2026-12-04",
+    749334682930000
    ]
   ],
   "performance": {
@@ -2935,28 +2935,28 @@
     },
     {
      "year": 2026,
-     "close": 6125,
-     "returnPct": -24.15,
+     "close": 6100,
+     "returnPct": -24.46,
      "ytd": true
     }
    ],
    "periodReturns": {
-    "y1": -26.2,
-    "y3": -31.56,
-    "y5": -16.95,
-    "full": -9.93
+    "y1": -26.51,
+    "y3": -31.84,
+    "y5": -17.29,
+    "full": -10.29
    },
-   "cagrFull": -1.5
+   "cagrFull": -1.56
   }
  },
  "BMRI": {
-  "latestClose": 4050,
-  "latestDate": "2026-12-03",
+  "latestClose": 4000,
+  "latestDate": "2026-12-04",
   "sharesOutstanding": 92847999999,
   "sharesAsOf": null,
   "sharesSource": "Yahoo Finance quoteSummary defaultKeyStatistics",
-  "marketCap": 376034399995950,
-  "changePct5Y": 4.85,
+  "marketCap": 371391999996000,
+  "changePct5Y": 3.56,
   "min5Y": {
    "date": "2020-05-18",
    "close": 1860
@@ -4399,8 +4399,8 @@
     4020
    ],
    [
-    "2026-12-03",
-    4050
+    "2026-12-04",
+    4000
    ]
   ],
   "marketCapWeekly": [
@@ -5837,8 +5837,8 @@
     373248959995980
    ],
    [
-    "2026-12-03",
-    376034399995950
+    "2026-12-04",
+    371391999996000
    ]
   ],
   "performance": {
@@ -5877,23 +5877,23 @@
     },
     {
      "year": 2026,
-     "close": 4050,
-     "returnPct": -20.59,
+     "close": 4000,
+     "returnPct": -21.57,
      "ytd": true
     }
    ],
    "periodReturns": {
-    "y1": -17.35,
-    "y3": -31.36,
-    "y5": 13.29,
-    "full": 4.85
+    "y1": -18.37,
+    "y3": -32.2,
+    "y5": 11.89,
+    "full": 3.56
    },
-   "cagrFull": 0.69
+   "cagrFull": 0.51
   }
  },
  "BBRI": {
   "latestClose": 3100,
-  "latestDate": "2026-12-03",
+  "latestDate": "2026-12-04",
   "sharesOutstanding": 149868025035,
   "sharesAsOf": null,
   "sharesSource": "Yahoo Finance quoteSummary defaultKeyStatistics",
@@ -7341,7 +7341,7 @@
     3100
    ],
    [
-    "2026-12-03",
+    "2026-12-04",
     3100
    ]
   ],
@@ -8779,7 +8779,7 @@
     464590877608500
    ],
    [
-    "2026-12-03",
+    "2026-12-04",
     464590877608500
    ]
   ],

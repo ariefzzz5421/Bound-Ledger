@@ -4,17 +4,17 @@
   "priceSource": "Yahoo Finance chart API (v8, daily split-adjusted closes for .JK tickers aggregated to ISO weeks).",
   "sharesSource": "Yahoo Finance quoteSummary defaultKeyStatistics.sharesOutstanding (most recent filing figure, retrieved 2026-12-03); sharesAsOf is null because Yahoo does not expose the as-of date for this field.",
   "marketCapMethod": "marketCap = latestClose x sharesOutstanding; marketCapWeekly = weekly close x sharesOutstanding (constant share count).",
-  "generatedAt": "2026-12-03",
+  "generatedAt": "2026-12-05",
   "historyNote": "Companion file to market-id.json for BYAN/TLKM/ASII (same construction): weekly series spans the first ISO week of 2020 through latestDate (last completed session, 2026-12-02); changePct5Y / min5Y / max5Y computed over that full 2020->latest window (min/max over daily closes). performance block: yearlyReturns use last weekly close of each calendar year vs the prior year-end (2020 vs last 2019 close; 2026 is YTD); periodReturns use the weekly close closest to the 1Y/3Y/5Y anniversary of latestDate."
  },
  "BYAN": {
-  "latestClose": 9700,
-  "latestDate": "2026-12-03",
+  "latestClose": 9350,
+  "latestDate": "2026-12-04",
   "sharesOutstanding": 33333335000,
   "sharesAsOf": null,
   "sharesSource": "Yahoo Finance quoteSummary defaultKeyStatistics",
-  "marketCap": 323333349500000,
-  "changePct5Y": 523.79,
+  "marketCap": 311666682250000,
+  "changePct5Y": 501.29,
   "min5Y": {
    "date": "2020-09-10",
    "close": 1117.5
@@ -1457,8 +1457,8 @@
     9650
    ],
    [
-    "2026-12-03",
-    9700
+    "2026-12-04",
+    9350
    ]
   ],
   "marketCapWeekly": [
@@ -2895,8 +2895,8 @@
     321666682750000
    ],
    [
-    "2026-12-03",
-    323333349500000
+    "2026-12-04",
+    311666682250000
    ]
   ],
   "performance": {
@@ -2935,28 +2935,28 @@
     },
     {
      "year": 2026,
-     "close": 9700,
-     "returnPct": -38.22,
+     "close": 9350,
+     "returnPct": -40.45,
      "ytd": true
     }
    ],
    "periodReturns": {
-    "y1": -45.43,
-    "y3": -49.61,
-    "y5": 256.62,
-    "full": 523.79
+    "y1": -47.4,
+    "y3": -51.43,
+    "y5": 243.75,
+    "full": 501.29
    },
-   "cagrFull": 30.3
+   "cagrFull": 29.6
   }
  },
  "TLKM": {
-  "latestClose": 2100,
-  "latestDate": "2026-12-03",
+  "latestClose": 2120,
+  "latestDate": "2026-12-04",
   "sharesOutstanding": 97951817264,
   "sharesAsOf": null,
   "sharesSource": "Yahoo Finance quoteSummary defaultKeyStatistics",
-  "marketCap": 205698816254400,
-  "changePct5Y": -47.24,
+  "marketCap": 207657852599680,
+  "changePct5Y": -46.73,
   "min5Y": {
    "date": "2026-10-19",
    "close": 1770
@@ -4399,8 +4399,8 @@
     2040
    ],
    [
-    "2026-12-03",
-    2100
+    "2026-12-04",
+    2120
    ]
   ],
   "marketCapWeekly": [
@@ -5837,8 +5837,8 @@
     199821707218560
    ],
    [
-    "2026-12-03",
-    205698816254400
+    "2026-12-04",
+    207657852599680
    ]
   ],
   "performance": {
@@ -5877,23 +5877,23 @@
     },
     {
      "year": 2026,
-     "close": 2100,
-     "returnPct": -39.66,
+     "close": 2120,
+     "returnPct": -39.08,
      "ytd": true
     }
    ],
    "periodReturns": {
-    "y1": -43.24,
-    "y3": -45.17,
-    "y5": -48.4,
-    "full": -47.24
+    "y1": -42.7,
+    "y3": -44.65,
+    "y5": -47.91,
+    "full": -46.73
    },
-   "cagrFull": -8.83
+   "cagrFull": -8.7
   }
  },
  "ASII": {
   "latestClose": 5700,
-  "latestDate": "2026-12-03",
+  "latestDate": "2026-12-04",
   "sharesOutstanding": 39687597040,
   "sharesAsOf": null,
   "sharesSource": "Yahoo Finance quoteSummary defaultKeyStatistics",
@@ -7341,7 +7341,7 @@
     5750
    ],
    [
-    "2026-12-03",
+    "2026-12-04",
     5700
    ]
   ],
@@ -8779,7 +8779,7 @@
     228203682980000
    ],
    [
-    "2026-12-03",
+    "2026-12-04",
     226219303128000
    ]
   ],
