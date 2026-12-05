@@ -1168,22 +1168,23 @@ const CHART_JS = `/* ===========================================================
       if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
     }
     wrap.addEventListener("pointerdown", finish);
-    window.setTimeout(finish, 2600);
-    /* Start on the first frames after insertion: the page content is
-       baked HTML and the initial render runs synchronously in this same
-       script, so by the second frame the data beneath has painted and
-       the cover (logo centred) can swing straight to it. No font wait —
-       that made the cover hang, then jump. */
+    window.setTimeout(finish, 1600);
+    /* Continuation of the shelf swing, not a second one: the homepage
+       poster already opened halfway and navigation started mid-swing,
+       so this cover begins at -58deg and simply finishes the motion
+       (480ms) straight onto the data. Starts on the first frames after
+       insertion — the initial render runs synchronously in this same
+       script, so the data beneath has painted by the second frame. */
     var started = false;
     function start() {
       if (started || done) return;
       started = true;
       try {
         var anim = cover.animate([
-          { transform: "rotateY(0deg)", opacity: "1" },
-          { transform: "rotateY(-70deg)", opacity: "1", offset: 0.6 },
+          { transform: "rotateY(-58deg)", opacity: "1" },
+          { transform: "rotateY(-84deg)", opacity: "0.95", offset: 0.55 },
           { transform: "rotateY(-102deg)", opacity: "0" }
-        ], { duration: 850, delay: 0, easing: "cubic-bezier(.65,0,.25,1)", fill: "both" });
+        ], { duration: 480, delay: 0, easing: "cubic-bezier(.65,0,.25,1)", fill: "both" });
         anim.onfinish = finish;
       } catch (e) {
         finish();

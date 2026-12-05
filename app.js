@@ -650,6 +650,7 @@
     var page = document.createElement("div");
     page.className = "poster-page";
     page.setAttribute("aria-hidden", "true");
+    page.innerHTML = '<span class="poster-page-logo">' + logoMarkup(st, st.logoFill) + "</span>";
     detailPoster.appendChild(page);
     detailPoster.appendChild(poster);
 
@@ -755,7 +756,7 @@
       var swing = poster.animate(
         [{ transform: "rotateY(0deg)", filter: "brightness(1)" },
          { transform: "rotateY(-105deg)", filter: "brightness(.8)" }],
-        { duration: 780, easing: "cubic-bezier(.76,0,.18,1)", fill: "both" }
+        { duration: 620, easing: "cubic-bezier(.65,0,.25,1)", fill: "both" }
       );
       swing.onfinish = navigate;
     }
@@ -764,9 +765,14 @@
      detail.querySelector(".detail-foot")].forEach(function (el) {
       if (!el) return;
       el.animate([{ opacity: "1" }, { opacity: "0" }],
-        { duration: 480, easing: "cubic-bezier(.2,.8,.2,1)", fill: "both" });
+        { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)", fill: "both" });
     });
-    window.setTimeout(navigate, 1000);
+    /* Navigate mid-swing (~half open): the stock page starts loading
+       while the cover finishes opening, and its entrance cover begins
+       already half-open, so the whole click-to-data path is ONE
+       continuous motion instead of swing -> blank page -> swing. */
+    window.setTimeout(navigate, 300);
+    window.setTimeout(navigate, 900);
   }
 
   detailPoster.addEventListener("click", function () { goArchive(); });

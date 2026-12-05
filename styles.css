@@ -618,7 +618,14 @@ a { color: inherit; }
   border: 1px solid rgba(20, 20, 20, .08);
   border-radius: 2px;
   box-shadow: 0 30px 60px -28px rgba(20, 16, 10, .35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+.poster-page-logo { display: flex; align-items: center; justify-content: center; width: 100%; }
+.poster-page-logo svg { display: block; width: 34%; height: auto; }
+.poster-page-logo img { display: block; width: 44%; height: auto; }
+.poster-page-logo .page-logo-brk, .poster-page-logo .spine-mono { font-size: 72px; }
 .poster {
   --u: 1.8987cqw;
   position: relative;
