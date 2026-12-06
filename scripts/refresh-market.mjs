@@ -41,6 +41,23 @@
    checked as a fallback on 2026-12-05 and is NOT usable: it
    returns a JS proof-of-work challenge page instead of CSV.
 
+   2026-12-06 UPDATE: the retry patch was tested by scheduled run
+   #3 (2026-12-05) and STILL failed — but that run took ~33 min,
+   i.e. every ticker burned its full retry budget on both hosts,
+   which means sustained 429 rejections, not a transient blip.
+   The missing piece is almost certainly the cookie + crumb
+   handshake: this script has been hitting the v8 chart endpoint
+   with a bare browser UA and no session cookie, while Yahoo now
+   gates chart data behind it. The same handshake already works
+   from datacenter IPs in this portfolio — IDX Stock Terminal's
+   lib/market-data/global.ts does fc.yahoo.com -> getcrumb and its
+   /global board fetches Yahoo live from Vercel. So this script
+   now performs that handshake once per run (20-min reuse) and
+   sends Cookie + crumb with every chart request; a 401 forces
+   one session refresh and a retry. If the handshake itself
+   fails, the script falls back to exactly the old bare requests,
+   so this patch cannot make a working setup worse.
+
    Run: node scripts/refresh-market.mjs
    (Followed in CI by: node gen-data.mjs && node gen-pages.mjs)
    ============================================================ */
@@ -80,12 +97,12 @@ function isoWeekKey(d) {
   return date.getUTCFullYear() * 100 + week;
 }
 
-async function fetchWithTimeout(url, ms) {
+async function fetchWithTimeout(url, ms, extraHeaders = {}) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), ms);
   try {
     return await fetch(url, {
-      headers: { "User-Agent": UA, Accept: "application/json, */*" },
+      headers: { "User-Agent": UA, Accept: "application/json, */*", ...extraHeaders },
       signal: ctl.signal,
     });
   } finally {
@@ -95,6 +112,51 @@ async function fetchWithTimeout(url, ms) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/* ------------------------- crumb handshake ------------------------
+   Same pattern as IDX Stock Terminal lib/market-data/global.ts:
+   fc.yahoo.com sets the session cookies the API demands, then
+   /v1/test/getcrumb exchanges them for a crumb. Cached 20 min
+   (crumbs live far longer). Returns null on any failure — the
+   caller then falls back to the old bare requests. */
+const CRUMB_TTL_MS = 20 * 60_000;
+let crumbSession = null;
+
+async function fetchCrumbSession() {
+  try {
+    const seed = await fetch("https://fc.yahoo.com", {
+      headers: { "User-Agent": UA },
+      redirect: "manual",
+      signal: AbortSignal.timeout(6000),
+    });
+    const cookies = (seed.headers.getSetCookie?.() ?? [])
+      .map((h) => h.split(";")[0])
+      .filter(Boolean);
+    if (!cookies.length) return null;
+    const cookie = cookies.join("; ");
+    const crumbResponse = await fetch(
+      "https://query1.finance.yahoo.com/v1/test/getcrumb",
+      {
+        headers: { "User-Agent": UA, Cookie: cookie },
+        signal: AbortSignal.timeout(6000),
+      }
+    );
+    if (!crumbResponse.ok) return null;
+    const crumb = (await crumbResponse.text()).trim();
+    if (!crumb || crumb.length > 64 || /[<>{}\s]/.test(crumb)) return null;
+    return { cookie, crumb, at: Date.now() };
+  } catch (e) {
+    console.warn(`yahoo crumb handshake failed (${e.message}) — continuing without crumb`);
+    return null;
+  }
+}
+
+async function getCrumbSession(force = false) {
+  if (!force && crumbSession && Date.now() - crumbSession.at < CRUMB_TTL_MS)
+    return crumbSession;
+  crumbSession = await fetchCrumbSession();
+  return crumbSession;
+}
+
 /* Daily [isoDate, rawClose] rows from 2019-12-01; null closes skipped.
    Retries each host up to 3 times on 429 / 5xx / network errors only;
    other 4xx responses fail that host immediately. */
@@ -102,13 +164,21 @@ async function fetchDaily(symbol) {
   const period2 = Math.floor(Date.now() / 1000);
   let lastErr = null;
   for (const host of ["query1", "query2"]) {
+    let crumbRefreshed = false;
     for (let attempt = 1; attempt <= 3; attempt++) {
+      let session = null;
       try {
+        session = await getCrumbSession();
         const url =
           `https://${host}.finance.yahoo.com/v8/finance/chart/` +
           `${encodeURIComponent(symbol)}?period1=${PERIOD1}` +
-          `&period2=${period2}&interval=1d`;
-        const r = await fetchWithTimeout(url, 15000);
+          `&period2=${period2}&interval=1d` +
+          (session ? `&crumb=${encodeURIComponent(session.crumb)}` : "");
+        const r = await fetchWithTimeout(
+          url,
+          15000,
+          session ? { Cookie: session.cookie } : {}
+        );
         if (!r.ok) throw new Error(`yahoo ${host} status ${r.status}`);
         const json = await r.json();
         const result =
@@ -137,6 +207,14 @@ async function fetchDaily(symbol) {
         lastErr = e;
         const m = /status (\d+)/.exec(e.message);
         const status = m ? Number(m[1]) : 0;
+        // A 401 with a session means the crumb went stale: refresh the
+        // session once per host and retry instead of failing the host.
+        if (status === 401 && session && !crumbRefreshed) {
+          crumbRefreshed = true;
+          console.warn(`${symbol}: yahoo ${host} 401 — refreshing crumb session and retrying`);
+          await getCrumbSession(true);
+          continue;
+        }
         const retryable =
           status === 429 || status >= 500 || status === 0;
         if (!retryable || attempt === 3) break;

@@ -4,17 +4,17 @@
   "priceSource": "Yahoo Finance chart API (v8, daily split-adjusted closes aggregated to ISO weeks). Stooq daily CSV was attempted first as specified but is unreachable from this sandbox: stooq.com serves a JavaScript proof-of-work challenge and, after solving it (POST /__verify returns 200 and sets an auth cookie), the /q/d/l/ download endpoint consistently returns 'Access denied' because the sandbox egress proxy rotates source IPs per connection, so Stooq's post-challenge authorization never carries to the download request. Yahoo closes are split-adjusted like Stooq's; neither is dividend-adjusted.",
   "sharesSource": "SEC EDGAR companyconcept API (dei/EntityCommonStockSharesOutstanding; GOOGL via us-gaap/CommonStockSharesOutstanding fallback because Alphabet files no dei share count; BRK.B combined from per-class dei facts on the 10-Q cover).",
   "marketCapMethod": "marketCap = latestClose x sharesOutstanding; marketCapWeekly = weekly close x sharesOutstanding (constant share count).",
-  "generatedAt": "2026-12-05",
+  "generatedAt": "2026-12-06",
   "historyNote": "Extended 2026-12-03: weekly series now spans the first ISO week of 2020 through latestDate; changePct5Y / min5Y / max5Y are computed over that full 2020->latest window (min/max over daily closes). performance block: yearlyReturns from last daily close of each calendar year (2020 based on the last 2019 close), periodReturns from the weekly series, cagrFull over the actual span."
  },
  "AMZN": {
-  "latestClose": 258.78,
-  "latestDate": "2026-12-03",
+  "latestClose": 254.52,
+  "latestDate": "2026-12-04",
   "sharesOutstanding": 10813138306,
   "sharesAsOf": "2026-10-21",
   "sharesSource": "dei/EntityCommonStockSharesOutstanding",
-  "marketCap": 2798223917627,
-  "changePct5Y": 176.03,
+  "marketCap": 2752160007842,
+  "changePct5Y": 171.49,
   "min5Y": {
    "date": "2022-12-28",
    "close": 81.82
@@ -1469,8 +1469,8 @@
     254.12
    ],
    [
-    "2026-12-03",
-    258.78
+    "2026-12-04",
+    254.52
    ]
   ],
   "marketCapWeekly": [
@@ -2919,8 +2919,8 @@
     2747834653522
    ],
    [
-    "2026-12-03",
-    2798223917627
+    "2026-12-04",
+    2752160007842
    ]
   ],
   "performance": {
@@ -2959,28 +2959,28 @@
     },
     {
      "year": 2026,
-     "close": 258.78,
-     "returnPct": 12.11,
+     "close": 254.52,
+     "returnPct": 10.27,
      "ytd": true
     }
    ],
    "periodReturns": {
-    "y1": 12.74,
-    "y3": 76,
-    "y5": 52.68,
-    "full": 176.03
+    "y1": 10.89,
+    "y3": 73.11,
+    "y5": 50.17,
+    "full": 171.49
    },
-   "cagrFull": 15.81
+   "cagrFull": 15.53
   }
  },
  "WMT": {
-  "latestClose": 126.04,
-  "latestDate": "2026-12-03",
+  "latestClose": 126.76,
+  "latestDate": "2026-12-04",
   "sharesOutstanding": 7918469898,
   "sharesAsOf": "2026-11-25",
   "sharesSource": "dei/EntityCommonStockSharesOutstanding",
-  "marketCap": 998043953193,
-  "changePct5Y": 220.71,
+  "marketCap": 1003745261186,
+  "changePct5Y": 222.54,
   "min5Y": {
    "date": "2020-03-12",
    "close": 34.68
@@ -4435,8 +4435,8 @@
     133.13
    ],
    [
-    "2026-12-03",
-    126.04
+    "2026-12-04",
+    126.76
    ]
   ],
   "marketCapWeekly": [
@@ -5885,8 +5885,8 @@
     1054185936185
    ],
    [
-    "2026-12-03",
-    998043953193
+    "2026-12-04",
+    1003745261186
    ]
   ],
   "performance": {
@@ -5925,28 +5925,28 @@
     },
     {
      "year": 2026,
-     "close": 126.04,
-     "returnPct": 13.13,
+     "close": 126.76,
+     "returnPct": 13.78,
      "ytd": true
     }
    ],
    "periodReturns": {
-    "y1": 9.5,
-    "y3": 144.98,
-    "y5": 174.96,
-    "full": 220.71
+    "y1": 10.12,
+    "y3": 146.38,
+    "y5": 176.53,
+    "full": 222.54
    },
-   "cagrFull": 18.35
+   "cagrFull": 18.44
   }
  },
  "AAPL": {
-  "latestClose": 346.85,
-  "latestDate": "2026-12-03",
+  "latestClose": 345.87,
+  "latestDate": "2026-12-04",
   "sharesOutstanding": 14532182000,
   "sharesAsOf": "2026-10-23",
   "sharesSource": "dei/EntityCommonStockSharesOutstanding",
-  "marketCap": 5040487415397,
-  "changePct5Y": 366.45,
+  "marketCap": 5026245717382,
+  "changePct5Y": 365.13,
   "min5Y": {
    "date": "2020-03-23",
    "close": 56.09
@@ -7401,8 +7401,8 @@
     358.54
    ],
    [
-    "2026-12-03",
-    346.85
+    "2026-12-04",
+    345.87
    ]
   ],
   "marketCapWeekly": [
@@ -8851,8 +8851,8 @@
     5210368658456
    ],
    [
-    "2026-12-03",
-    5040487415397
+    "2026-12-04",
+    5026245717382
    ]
   ],
   "performance": {
@@ -8891,28 +8891,28 @@
     },
     {
      "year": 2026,
-     "close": 346.85,
-     "returnPct": 27.58,
+     "close": 345.87,
+     "returnPct": 27.22,
      "ytd": true
     }
    ],
    "periodReturns": {
-    "y1": 24.42,
-    "y3": 81.37,
-    "y5": 114.32,
-    "full": 366.45
+    "y1": 24.07,
+    "y3": 80.86,
+    "y5": 113.71,
+    "full": 365.13
    },
-   "cagrFull": 24.94
+   "cagrFull": 24.88
   }
  },
  "GOOGL": {
-  "latestClose": 291.71,
-  "latestDate": "2026-12-03",
+  "latestClose": 285.39,
+  "latestDate": "2026-12-04",
   "sharesOutstanding": 12294000000,
   "sharesAsOf": "2026-09-30",
   "sharesSource": "us-gaap/CommonStockSharesOutstanding",
-  "marketCap": 3586282634949,
-  "changePct5Y": 328.48,
+  "marketCap": 3508584840088,
+  "changePct5Y": 319.2,
   "min5Y": {
    "date": "2020-03-23",
    "close": 52.71
@@ -10367,8 +10367,8 @@
     274.96
    ],
    [
-    "2026-12-03",
-    291.71
+    "2026-12-04",
+    285.39
    ]
   ],
   "marketCapWeekly": [
@@ -11817,8 +11817,8 @@
     3380358134949
    ],
    [
-    "2026-12-03",
-    3586282634949
+    "2026-12-04",
+    3508584840088
    ]
   ],
   "performance": {
@@ -11857,28 +11857,28 @@
     },
     {
      "year": 2026,
-     "close": 291.71,
-     "returnPct": -6.8,
+     "close": 285.39,
+     "returnPct": -8.82,
      "ytd": true
     }
    ],
    "periodReturns": {
-    "y1": -9.2,
-    "y3": 121.23,
-    "y5": 105.43,
-    "full": 328.48
+    "y1": -11.17,
+    "y3": 116.43,
+    "y5": 100.98,
+    "full": 319.2
    },
-   "cagrFull": 23.42
+   "cagrFull": 23.02
   }
  },
  "BRK.B": {
-  "latestClose": 574.46,
-  "latestDate": "2026-12-03",
+  "latestClose": 581.95,
+  "latestDate": "2026-12-04",
   "sharesOutstanding": 2124519594,
   "sharesAsOf": "2026-10-28",
   "sharesSource": "dei/EntityCommonStockSharesOutstanding (Class A + Class B from 10-Q cover, Class A converted at 1500:1 to Class B equivalents)",
-  "marketCap": 1220451572651,
-  "changePct5Y": 153.98,
+  "marketCap": 1236364203662,
+  "changePct5Y": 157.3,
   "min5Y": {
    "date": "2020-03-23",
    "close": 162.13
@@ -13333,8 +13333,8 @@
     580.79
    ],
    [
-    "2026-12-03",
-    574.46
+    "2026-12-04",
+    581.95
    ]
   ],
   "marketCapWeekly": [
@@ -14783,8 +14783,8 @@
     1233899688318
    ],
    [
-    "2026-12-03",
-    1220451572651
+    "2026-12-04",
+    1236364203662
    ]
   ],
   "performance": {
@@ -14823,28 +14823,28 @@
     },
     {
      "year": 2026,
-     "close": 574.46,
-     "returnPct": 14.29,
+     "close": 581.95,
+     "returnPct": 15.78,
      "ytd": true
     }
    ],
    "periodReturns": {
-    "y1": 13.9,
-    "y3": 60.88,
-    "y5": 107.06,
-    "full": 153.98
+    "y1": 15.39,
+    "y3": 62.98,
+    "y5": 109.76,
+    "full": 157.3
    },
-   "cagrFull": 14.43
+   "cagrFull": 14.64
   }
  },
  "MSFT": {
-  "latestClose": 467.11,
-  "latestDate": "2026-12-03",
+  "latestClose": 450,
+  "latestDate": "2026-12-04",
   "sharesOutstanding": 7426194552,
   "sharesAsOf": "2026-10-22",
   "sharesSource": "dei/EntityCommonStockSharesOutstanding",
-  "marketCap": 3468849628403,
-  "changePct5Y": 194.48,
+  "marketCap": 3341787548400,
+  "changePct5Y": 183.7,
   "min5Y": {
    "date": "2020-03-16",
    "close": 135.42
@@ -16299,8 +16299,8 @@
     492.85
    ],
    [
-    "2026-12-03",
-    467.11
+    "2026-12-04",
+    450
    ]
   ],
   "marketCapWeekly": [
@@ -17749,8 +17749,8 @@
     3660000030279
    ],
    [
-    "2026-12-03",
-    3468849628403
+    "2026-12-04",
+    3341787548400
    ]
   ],
   "performance": {
@@ -17789,28 +17789,28 @@
     },
     {
      "year": 2026,
-     "close": 467.11,
-     "returnPct": -3.41,
+     "close": 450,
+     "returnPct": -6.95,
      "ytd": true
     }
    ],
    "periodReturns": {
-    "y1": -3.32,
-    "y3": 24.73,
-    "y5": 44.61,
-    "full": 194.48
+    "y1": -6.86,
+    "y3": 20.16,
+    "y5": 39.31,
+    "full": 183.7
    },
-   "cagrFull": 16.9
+   "cagrFull": 16.27
   }
  },
  "NVDA": {
-  "latestClose": 150.57,
-  "latestDate": "2026-12-03",
+  "latestClose": 138.81,
+  "latestDate": "2026-12-04",
   "sharesOutstanding": 24100000000,
   "sharesAsOf": "2026-08-21",
   "sharesSource": "dei/EntityCommonStockSharesOutstanding",
-  "marketCap": 3628737176514,
-  "changePct5Y": 2452.03,
+  "marketCap": 3345320941162,
+  "changePct5Y": 2252.71,
   "min5Y": {
    "date": "2020-03-16",
    "close": 4.91
@@ -19265,8 +19265,8 @@
     150.49
    ],
    [
-    "2026-12-03",
-    150.57
+    "2026-12-04",
+    138.81
    ]
   ],
   "marketCapWeekly": [
@@ -20715,8 +20715,8 @@
     3626809132385
    ],
    [
-    "2026-12-03",
-    3628737176514
+    "2026-12-04",
+    3345320941162
    ]
   ],
   "performance": {
@@ -20755,28 +20755,28 @@
     },
     {
      "year": 2026,
-     "close": 150.57,
-     "returnPct": -19.27,
+     "close": 138.81,
+     "returnPct": -25.57,
      "ytd": true
     }
    ],
    "periodReturns": {
-    "y1": -17.46,
-    "y3": 222.01,
-    "y5": 390.62,
-    "full": 2452.03
+    "y1": -23.9,
+    "y3": 196.86,
+    "y5": 352.3,
+    "full": 2252.71
    },
-   "cagrFull": 59.75
+   "cagrFull": 57.85
   }
  },
  "META": {
-  "latestClose": 627.51,
-  "latestDate": "2026-12-03",
+  "latestClose": 625.7,
+  "latestDate": "2026-12-04",
   "sharesOutstanding": 2556241253,
   "sharesAsOf": "2026-10-16",
   "sharesSource": "dei/EntityCommonStockSharesOutstanding (Class A + Class B from 10-Q cover, summed)",
-  "marketCap": 1604066973633,
-  "changePct5Y": 200.72,
+  "marketCap": 1599440183206,
+  "changePct5Y": 199.85,
   "min5Y": {
    "date": "2022-11-03",
    "close": 88.91
@@ -22231,8 +22231,8 @@
     628.96
    ],
    [
-    "2026-12-03",
-    627.51
+    "2026-12-04",
+    625.7
    ]
   ],
   "marketCapWeekly": [
@@ -23681,8 +23681,8 @@
     1607773554654
    ],
    [
-    "2026-12-03",
-    1604066973633
+    "2026-12-04",
+    1599440183206
    ]
   ],
   "performance": {
@@ -23721,28 +23721,28 @@
     },
     {
      "year": 2026,
-     "close": 627.51,
-     "returnPct": -4.94,
+     "close": 625.7,
+     "returnPct": -5.21,
      "ytd": true
     }
    ],
    "periodReturns": {
-    "y1": -6.82,
-    "y3": 93.19,
-    "y5": 104.51,
-    "full": 200.72
+    "y1": -7.09,
+    "y3": 92.63,
+    "y5": 103.92,
+    "full": 199.85
    },
-   "cagrFull": 17.26
+   "cagrFull": 17.2
   }
  },
  "JPM": {
-  "latestClose": 320.91,
-  "latestDate": "2026-12-03",
+  "latestClose": 317.85,
+  "latestDate": "2026-12-04",
   "sharesOutstanding": 2655609509,
   "sharesAsOf": "2026-09-30",
   "sharesSource": "dei/EntityCommonStockSharesOutstanding",
-  "marketCap": 852211657258,
-  "changePct5Y": 131.97,
+  "marketCap": 844085498644,
+  "changePct5Y": 129.76,
   "min5Y": {
    "date": "2020-03-23",
    "close": 79.03
@@ -25197,8 +25197,8 @@
     322.96
    ],
    [
-    "2026-12-03",
-    320.91
+    "2026-12-04",
+    317.85
    ]
   ],
   "marketCapWeekly": [
@@ -26647,8 +26647,8 @@
     857655624335
    ],
    [
-    "2026-12-03",
-    852211657258
+    "2026-12-04",
+    844085498644
    ]
   ],
   "performance": {
@@ -26687,28 +26687,28 @@
     },
     {
      "year": 2026,
-     "close": 320.91,
-     "returnPct": -0.41,
+     "close": 317.85,
+     "returnPct": -1.36,
      "ytd": true
     }
    ],
    "periodReturns": {
-    "y1": 1.86,
-    "y3": 104.61,
-    "y5": 102.74,
-    "full": 131.97
+    "y1": 0.89,
+    "y3": 102.66,
+    "y5": 100.8,
+    "full": 129.76
    },
-   "cagrFull": 12.94
+   "cagrFull": 12.78
   }
  },
  "TSLA": {
-  "latestClose": 424.76,
-  "latestDate": "2026-12-03",
+  "latestClose": 410.65,
+  "latestDate": "2026-12-04",
   "sharesOutstanding": 3952757946,
   "sharesAsOf": "2026-10-15",
   "sharesSource": "dei/EntityCommonStockSharesOutstanding",
-  "marketCap": 1678973503744,
-  "changePct5Y": 1338.4,
+  "marketCap": 1623200026399,
+  "changePct5Y": 1290.62,
   "min5Y": {
    "date": "2020-03-18",
    "close": 24.08
@@ -28163,8 +28163,8 @@
     400
    ],
    [
-    "2026-12-03",
-    424.76
+    "2026-12-04",
+    410.65
    ]
   ],
   "marketCapWeekly": [
@@ -29613,8 +29613,8 @@
     1581103178400
    ],
    [
-    "2026-12-03",
-    1678973503744
+    "2026-12-04",
+    1623200026399
    ]
   ],
   "performance": {
@@ -29653,18 +29653,18 @@
     },
     {
      "year": 2026,
-     "close": 424.76,
-     "returnPct": -5.55,
+     "close": 410.65,
+     "returnPct": -8.69,
      "ytd": true
     }
    ],
    "periodReturns": {
-    "y1": -6.65,
-    "y3": 77.85,
-    "y5": 25.55,
-    "full": 1338.4
+    "y1": -9.75,
+    "y3": 71.94,
+    "y5": 21.38,
+    "full": 1290.62
    },
-   "cagrFull": 47.04
+   "cagrFull": 46.3
   }
  }
 }
