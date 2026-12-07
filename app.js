@@ -193,6 +193,7 @@
   var stage = document.getElementById("stage");
   var playBtn = document.getElementById("playBtn");
   var cursorEl = document.getElementById("cursor");
+  var cursorTrail = cursorEl ? cursorEl.querySelector(".cursor-trail") : null;
   var prevBtn = document.getElementById("prevBtn");
   var nextBtn = document.getElementById("nextBtn");
   var sectorNav = document.getElementById("sectorNav");
@@ -553,9 +554,45 @@
   shelf.addEventListener("pointerup", endDrag);
   shelf.addEventListener("pointercancel", endDrag);
 
+  /* Cover clicks: the centered book's cover face is rotated through
+     preserve-3d, and Chrome excludes that plane from hit testing —
+     real mouse clicks land on the shelf itself, never on the tape,
+     so the per-tape click listener never fires for the cover.
+     Resolve shelf clicks geometrically instead: the tape whose
+     projected cover/spine rect contains the point (topmost wins)
+     gets the same treatment as a direct tape click. Clicks that DO
+     land on a hit-testable tape face are left to its own listener. */
+  shelf.addEventListener("click", function (e) {
+    if (e.target && e.target.closest && e.target.closest(".tape")) return;
+    if (suppressClick) { suppressClick = false; return; }
+    if (isOpen) return;
+    var best = null, bestZ = -Infinity;
+    for (var i = 0; i < tapes.length; i++) {
+      var tp = tapes[i];
+      if (tp.el.style.visibility === "hidden") continue;
+      var faces = [tp.cv, tp.sp];
+      for (var k = 0; k < faces.length; k++) {
+        var rc = faces[k].getBoundingClientRect();
+        if (e.clientX >= rc.left && e.clientX <= rc.right &&
+            e.clientY >= rc.top && e.clientY <= rc.bottom) {
+          var z = parseInt(tp.el.style.zIndex, 10) || 0;
+          if (z > bestZ) { bestZ = z; best = tp; }
+          break;
+        }
+      }
+    }
+    if (!best) return;
+    var r = best.r;
+    if (Math.abs(r) < 0.5) openDetail();
+    else T = Math.round(T + r);
+  });
+
   window.addEventListener("pointermove", function (e) {
     mx = e.clientX;
     my = e.clientY;
+    /* The cursor dot rides the pointer exactly, set here on the event
+       itself — only the ring/label trail behind (see the frame loop). */
+    cursorEl.style.transform = "translate3d(" + mx + "px," + my + "px,0)";
   });
 
   /* ---------------- keyboard ---------------- */
@@ -856,11 +893,15 @@
     playBtn.style.transform = "scale(" + (isOpen ? 0 : p) + ")";
     playBtn.style.pointerEvents = (isOpen || p < 0.5) ? "none" : "auto";
 
-    /* custom cursor */
-    var cf = 1 - Math.exp(-16 * dt);
+    /* custom cursor: ring + label trail the pointer; the dot is exact
+       (positioned in the pointermove handler, not here). */
+    var cf = reduced ? 1 : 1 - Math.exp(-16 * dt);
     cx += (mx - cx) * cf;
     cy += (my - cy) * cf;
-    cursorEl.style.transform = "translate3d(" + cx + "px," + cy + "px,0)";
+    if (cursorTrail) {
+      cursorTrail.style.transform =
+        "translate3d(" + (cx - mx) + "px," + (cy - my) + "px,0)";
+    }
     var hit = document.elementFromPoint(mx, my);
     var btn = hit && hit.closest ? hit.closest("button, a") : null;
     var cls = "cursor" + (inCover ? " open"
@@ -882,6 +923,7 @@
     document.fonts.ready.then(updateIndicator);
   }
   setActive(0, 1, true);
+  cursorEl.style.transform = "translate3d(" + mx + "px," + my + "px,0)";
   window.requestAnimationFrame(function (now) {
     last = now;
     window.requestAnimationFrame(frame);

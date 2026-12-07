@@ -653,6 +653,11 @@ a { color: inherit; }
   display: none;
   will-change: transform;
 }
+.cursor-trail {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
 .cursor-ring {
   position: absolute;
   inset: 0;
