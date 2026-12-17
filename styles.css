@@ -376,7 +376,7 @@ a { color: inherit; }
 .ticker-item {
   flex: none;
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 7px;
   padding: 0 14px;
   border-right: 1px solid rgba(20, 20, 20, .14);
@@ -385,6 +385,7 @@ a { color: inherit; }
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+.ticker-logo{display:inline-flex;width:15px;height:15px;flex:none;align-items:center;justify-content:center}.ticker-logo svg,.ticker-logo img{width:15px;height:15px;object-fit:contain}.ticker-spx{color:var(--cobalt)}
 .ticker-sym { font-weight: 700; letter-spacing: .06em; color: var(--cobalt); }
 .ticker-px { font-weight: 600; color: var(--ink); }
 .ticker-chg { font-weight: 600; color: var(--muted); }

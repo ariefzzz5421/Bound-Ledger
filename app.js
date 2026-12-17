@@ -888,27 +888,51 @@
      Seamless dual-track marquee above the shelf: S&P 500 first,
      then every stock in the archive (U.S. + Indonesia). Prices
      are real weekly closes from the same /api/chart endpoint the
-     stock pages use; the % is vs the previous weekly close and
-     the strip is labelled with the latest close date. Items show
-     an em dash until (unless) their fetch answers. */
+     stock pages use; the % is vs the previous weekly close.
+     A dated snapshot from the repo market datasets renders
+     immediately, then live data replaces it when available. */
 
-  var TAPE_ITEMS = [{ ticker: "SPX", label: "S&P 500", cur: "" }]
-    .concat(STOCKS_US.map(function (s) { return { ticker: s.ticker, label: s.ticker, cur: "$" }; }))
-    .concat(STOCKS_ID.map(function (s) { return { ticker: s.ticker, label: s.ticker, cur: "Rp" }; }));
+  var TAPE_FALLBACK = {
+    "SPX":[7297.07,7297.49,"2026-12-04"],"AMZN":[254.52,254.12,"2026-12-04"],
+    "WMT":[126.76,133.13,"2026-12-04"],"AAPL":[345.87,358.54,"2026-12-04"],
+    "GOOGL":[285.39,274.96,"2026-12-04"],"BRK.B":[581.95,580.79,"2026-12-04"],
+    "MSFT":[450,492.85,"2026-12-04"],"NVDA":[138.81,150.49,"2026-12-04"],
+    "META":[625.7,628.96,"2026-12-04"],"JPM":[317.85,322.96,"2026-12-04"],
+    "TSLA":[410.65,400,"2026-12-04"],"ASII":[5650,5700,"2026-12-07"],
+    "TLKM":[2080,2120,"2026-12-07"],"BMRI":[3960,4000,"2026-12-07"],
+    "BBRI":[3080,3100,"2026-12-07"],"BBCA":[6050,6100,"2026-12-07"],
+    "BYAN":[9175,9350,"2026-12-07"]
+  };
+  var TAPE_ITEMS = [{ ticker: "SPX", label: "S&P 500", cur: "", stock: null }]
+    .concat(STOCKS_US.map(function (s) { return { ticker: s.ticker, label: s.ticker, cur: "$", stock: s }; }))
+    .concat(STOCKS_ID.map(function (s) { return { ticker: s.ticker, label: s.ticker, cur: "Rp", stock: s }; }));
 
+  function tapeIcon(it) {
+    if (!it.stock) return '<span class="ticker-logo ticker-spx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 6-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 6h4v4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    return '<span class="ticker-logo" aria-hidden="true">' + logoMarkup(it.stock, it.stock.logoFill || it.stock.brand) + '</span>';
+  }
+  function fmtTape(it, px, prev) {
+    var chg = (px / prev - 1) * 100;
+    return {
+      px: it.cur + px.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+      chg: (chg >= 0 ? "▲ +" : "▼ ") + chg.toFixed(2) + "%",
+      cls: chg >= 0 ? "is-up" : "is-down"
+    };
+  }
   function tapeItemHTML(it, dup) {
+    var f = TAPE_FALLBACK[it.ticker], v = fmtTape(it, f[0], f[1]);
     return '<span class="ticker-item"' + (dup ? ' aria-hidden="true"' : "") +
-      ' data-ticker="' + it.ticker + '">' +
+      ' data-ticker="' + it.ticker + '" title="Weekly close ' + f[2] + '">' + tapeIcon(it) +
       '<span class="ticker-sym">' + it.label + "</span>" +
-      '<span class="ticker-px">—</span>' +
-      '<span class="ticker-chg">—</span></span>';
+      '<span class="ticker-px">' + v.px + '</span>' +
+      '<span class="ticker-chg ' + v.cls + '">' + v.chg + '</span></span>';
   }
 
   function buildTape() {
     var track = document.getElementById("tickerTrack");
     if (!track) return;
     var lead = '<span class="ticker-item ticker-lead"><span class="ticker-sym">WEEKLY CLOSE</span>' +
-      '<span class="ticker-px" id="tickerDate">—</span></span>';
+      '<span class="ticker-px" id="tickerDate">2026-12-04/07</span></span>';
     var half = lead + TAPE_ITEMS.map(function (it) { return tapeItemHTML(it, false); }).join("");
     var halfDup = lead.replace('id="tickerDate"', "") +
       TAPE_ITEMS.map(function (it) { return tapeItemHTML(it, true); }).join("");
@@ -920,19 +944,19 @@
           if (!data || !data.weekly || data.weekly.length < 2) return;
           var last = data.weekly[data.weekly.length - 1];
           var prev = data.weekly[data.weekly.length - 2];
-          var px = last[1], chg = (px / prev[1] - 1) * 100;
+          var v = fmtTape(it, last[1], prev[1]);
           var dateEl = document.getElementById("tickerDate");
           if (dateEl && data.latestDate) dateEl.textContent = data.latestDate;
           document.querySelectorAll('.ticker-item[data-ticker="' + it.ticker + '"]')
             .forEach(function (el) {
-              el.querySelector(".ticker-px").textContent =
-                it.cur + px.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+              el.title = "Weekly close " + (data.latestDate || last[0]);
+              el.querySelector(".ticker-px").textContent = v.px;
               var c = el.querySelector(".ticker-chg");
-              c.textContent = (chg >= 0 ? "▲ +" : "▼ ") + chg.toFixed(2) + "%";
-              c.className = "ticker-chg " + (chg >= 0 ? "is-up" : "is-down");
+              c.textContent = v.chg;
+              c.className = "ticker-chg " + v.cls;
             });
         })
-        .catch(function () { /* keep em dashes */ });
+        .catch(function () { /* dated fallback stays visible */ });
     });
   }
 
