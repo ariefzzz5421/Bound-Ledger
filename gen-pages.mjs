@@ -438,8 +438,8 @@ a { color: inherit; }
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
+  object-fit: contain;
+  object-position: center center;
 }
 .person-mono {
   display: flex;
@@ -480,7 +480,35 @@ a { color: inherit; }
   line-height: 1.05;
 }
 .person-nw-src { font-size: 11px; color: var(--ink); opacity: .55; letter-spacing: .04em; }
-.sheet-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.sheet-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  cursor: grab;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cobalt) transparent;
+}
+.sheet-scroll:active { cursor: grabbing; }
+.sheet-scroll::-webkit-scrollbar { height: 4px; }
+.sheet-scroll::-webkit-scrollbar-thumb { background: var(--cobalt); border-radius: 2px; }
+.sheet-scroll .sheet-label, .sheet-scroll .perf-table th:first-child, .sheet-scroll .perf-table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--sheet);
+  box-shadow: 8px 0 10px -8px rgba(20, 16, 10, .35);
+}
+.swipe-hint {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: var(--cobalt);
+}
+.swipe-hint .swipe-arrow { animation: swipeNudge 1.8s ease-in-out infinite; }
+@keyframes swipeNudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) { .swipe-hint .swipe-arrow { animation: none; } }
 
 /* book-open entrance (panel injected by chart.js) */
 .book-open-wrap {
@@ -599,11 +627,8 @@ a { color: inherit; }
   .sheet-label, .sheet-val { font-size: 12px; }
   .period-control { flex-direction: column; align-items: stretch; gap: 8px; }
   .period-select { width: 100%; }
-  .sheet-scroll {
-    scrollbar-width: thin;
-    -webkit-mask-image: linear-gradient(to right, #000 93%, transparent);
-    mask-image: linear-gradient(to right, #000 93%, transparent);
-  }
+  .sheet-scroll { scrollbar-width: thin; }
+  .swipe-hint { display: flex; }
   .sheet-scroll .sheet-table { min-width: 520px; }
   .sheet-scroll .perf-table { min-width: 560px; }
   .book-cover-logo svg { width: 104px; height: 104px; }
@@ -1204,11 +1229,55 @@ const CHART_JS = `/* ===========================================================
     }
   })();
 
+
+  /* ---------------- swipeable tables + back-nav cleanup ----------------
+     Statement/performance tables scroll sideways on phones (native
+     touch swipe) and drag with a grab cursor on desktop; a small
+     hint sits under any table that actually overflows. On bfcache
+     back-navigation, remove any leftover book-open cover so no
+     ghost layer overlaps the page end. */
+  function initSwipeTables() {
+    document.querySelectorAll(".sheet-scroll").forEach(function (scroller) {
+      if (scroller.dataset.swipeReady) return;
+      scroller.dataset.swipeReady = "1";
+      var down = false, startX = 0, startScroll = 0, moved = false;
+      scroller.addEventListener("pointerdown", function (e) {
+        if (e.pointerType !== "mouse") return;
+        down = true; moved = false; startX = e.clientX; startScroll = scroller.scrollLeft;
+      });
+      scroller.addEventListener("pointermove", function (e) {
+        if (!down) return;
+        var dx = e.clientX - startX;
+        if (Math.abs(dx) > 4) moved = true;
+        scroller.scrollLeft = startScroll - dx;
+      });
+      ["pointerup", "pointercancel", "pointerleave"].forEach(function (type) {
+        scroller.addEventListener(type, function () { down = false; });
+      });
+      scroller.addEventListener("click", function (e) {
+        if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+      }, true);
+      if (scroller.scrollWidth > scroller.clientWidth + 8 &&
+          !scroller.parentNode.querySelector(".swipe-hint")) {
+        var hint = document.createElement("div");
+        hint.className = "swipe-hint lbl";
+        hint.innerHTML = '<span aria-hidden="true">&#8592;</span> SWIPE <span class="swipe-arrow" aria-hidden="true">&#8594;</span>';
+        scroller.parentNode.insertBefore(hint, scroller.nextSibling);
+      }
+    });
+  }
+  window.addEventListener("pageshow", function (event) {
+    if (!event.persisted) return;
+    document.querySelectorAll(".book-open-wrap").forEach(function (el) { el.remove(); });
+    initSwipeTables();
+  });
+
   /* ---------------- initial render (baked) ---------------- */
   renderCharts();
   renderStats();
   renderPerformance();
   renderPeriod(defaultPeriod);
+  initSwipeTables();
 
   /* ---------------- live refresh ---------------- */
   if (window.fetch) {

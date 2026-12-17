@@ -101,7 +101,7 @@ a { color: inherit; }
 .decades {
   position: fixed;
   left: 50%;
-  top: calc(50% - var(--H) / 2 - 86px);
+  top: calc(50% - var(--H) / 2 - 94px);
   transform: translateX(-50%);
   display: flex;
   z-index: 20;
@@ -132,7 +132,7 @@ a { color: inherit; }
 .markets {
   position: fixed;
   left: 50%;
-  top: calc(50% - var(--H) / 2 - 122px);
+  top: calc(50% - var(--H) / 2 - 130px);
   transform: translateX(-50%);
   display: flex;
   z-index: 20;
@@ -349,7 +349,7 @@ a { color: inherit; }
 .ticker {
   position: fixed;
   left: 0; right: 0;
-  top: calc(50% - var(--H) / 2 - 63px);
+  top: calc(50% - var(--H) / 2 - 64px);
   height: 21px;
   overflow: hidden;
   z-index: 18;
@@ -367,8 +367,7 @@ a { color: inherit; }
   will-change: transform;
   animation: ticker-loop 46s linear infinite;
 }
-.ticker:hover .ticker-track,
-.ticker:active .ticker-track { animation-play-state: paused; }
+/* Tape keeps running even when hovered/clicked (owner request). */
 @keyframes ticker-loop {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
@@ -391,7 +390,6 @@ a { color: inherit; }
 .ticker-chg { font-weight: 600; color: var(--muted); }
 .ticker-chg.is-up { color: #1E7A46; }
 .ticker-chg.is-down { color: #B3261E; }
-.ticker-lead .ticker-sym { color: var(--muted); }
 
 /* ---------- caption ---------- */
 

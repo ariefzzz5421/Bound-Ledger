@@ -588,11 +588,55 @@
     }
   })();
 
+
+  /* ---------------- swipeable tables + back-nav cleanup ----------------
+     Statement/performance tables scroll sideways on phones (native
+     touch swipe) and drag with a grab cursor on desktop; a small
+     hint sits under any table that actually overflows. On bfcache
+     back-navigation, remove any leftover book-open cover so no
+     ghost layer overlaps the page end. */
+  function initSwipeTables() {
+    document.querySelectorAll(".sheet-scroll").forEach(function (scroller) {
+      if (scroller.dataset.swipeReady) return;
+      scroller.dataset.swipeReady = "1";
+      var down = false, startX = 0, startScroll = 0, moved = false;
+      scroller.addEventListener("pointerdown", function (e) {
+        if (e.pointerType !== "mouse") return;
+        down = true; moved = false; startX = e.clientX; startScroll = scroller.scrollLeft;
+      });
+      scroller.addEventListener("pointermove", function (e) {
+        if (!down) return;
+        var dx = e.clientX - startX;
+        if (Math.abs(dx) > 4) moved = true;
+        scroller.scrollLeft = startScroll - dx;
+      });
+      ["pointerup", "pointercancel", "pointerleave"].forEach(function (type) {
+        scroller.addEventListener(type, function () { down = false; });
+      });
+      scroller.addEventListener("click", function (e) {
+        if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+      }, true);
+      if (scroller.scrollWidth > scroller.clientWidth + 8 &&
+          !scroller.parentNode.querySelector(".swipe-hint")) {
+        var hint = document.createElement("div");
+        hint.className = "swipe-hint lbl";
+        hint.innerHTML = '<span aria-hidden="true">&#8592;</span> SWIPE <span class="swipe-arrow" aria-hidden="true">&#8594;</span>';
+        scroller.parentNode.insertBefore(hint, scroller.nextSibling);
+      }
+    });
+  }
+  window.addEventListener("pageshow", function (event) {
+    if (!event.persisted) return;
+    document.querySelectorAll(".book-open-wrap").forEach(function (el) { el.remove(); });
+    initSwipeTables();
+  });
+
   /* ---------------- initial render (baked) ---------------- */
   renderCharts();
   renderStats();
   renderPerformance();
   renderPeriod(defaultPeriod);
+  initSwipeTables();
 
   /* ---------------- live refresh ---------------- */
   if (window.fetch) {

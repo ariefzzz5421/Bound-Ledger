@@ -931,11 +931,8 @@
   function buildTape() {
     var track = document.getElementById("tickerTrack");
     if (!track) return;
-    var lead = '<span class="ticker-item ticker-lead"><span class="ticker-sym">WEEKLY CLOSE</span>' +
-      '<span class="ticker-px" id="tickerDate">2026-12-04/07</span></span>';
-    var half = lead + TAPE_ITEMS.map(function (it) { return tapeItemHTML(it, false); }).join("");
-    var halfDup = lead.replace('id="tickerDate"', "") +
-      TAPE_ITEMS.map(function (it) { return tapeItemHTML(it, true); }).join("");
+    var half = TAPE_ITEMS.map(function (it) { return tapeItemHTML(it, false); }).join("");
+    var halfDup = TAPE_ITEMS.map(function (it) { return tapeItemHTML(it, true); }).join("");
     track.innerHTML = half + halfDup;
     TAPE_ITEMS.forEach(function (it) {
       fetch("/api/chart?t=" + encodeURIComponent(it.ticker))
@@ -945,8 +942,6 @@
           var last = data.weekly[data.weekly.length - 1];
           var prev = data.weekly[data.weekly.length - 2];
           var v = fmtTape(it, last[1], prev[1]);
-          var dateEl = document.getElementById("tickerDate");
-          if (dateEl && data.latestDate) dateEl.textContent = data.latestDate;
           document.querySelectorAll('.ticker-item[data-ticker="' + it.ticker + '"]')
             .forEach(function (el) {
               el.title = "Weekly close " + (data.latestDate || last[0]);
@@ -959,6 +954,40 @@
         .catch(function () { /* dated fallback stays visible */ });
     });
   }
+
+  /* Back-navigation (bfcache) restore: the archive swing faded the
+     detail chrome out with fill:"both" animations and swung the
+     poster open. Restored as-is, that left ghost/overlapping text
+     in the end section. Cancel every detail animation and reset
+     the detail to its fully-visible open state. */
+  window.addEventListener("pageshow", function (event) {
+    if (!event.persisted) return;
+    archiveNav = false;
+    closing = false;
+    if (detail.getAnimations) {
+      detail.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); });
+    }
+    detail.style.transform = "";
+    detail.style.clipPath = "";
+    [closeBtn, posterHint, detail.querySelector(".detail-top"),
+     detail.querySelector(".detail-copy"),
+     detail.querySelector(".detail-foot")].forEach(function (el) {
+      if (el) el.style.opacity = "";
+    });
+    var poster = detailPoster.querySelector(".poster");
+    if (poster) {
+      poster.style.transform = "";
+      poster.style.filter = "";
+      poster.style.clipPath = "none";
+      poster.style.opacity = "1";
+    }
+    if (isOpen) {
+      detail.style.visibility = "visible";
+      detail.setAttribute("aria-hidden", "false");
+      setShellInert(true);
+    }
+    measure();
+  });
 
   /* ---------------- init ---------------- */
 
