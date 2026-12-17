@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter+Tight:wght@500;600&family=Noto+Serif+SC:wght@700&family=Noto+Sans+JP:wght@500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#1F3FB0">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body data-market="us">
@@ -33,13 +35,13 @@
   <!-- sector tabs are built by app.js per active market -->
 </nav>
 
+<div class="ticker" id="ticker" aria-label="Market tape: weekly closes for every stock in the archive plus the S&amp;P 500 index">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
 <main class="shelf" id="shelf" tabindex="-1" aria-label="Stock archive shelf">
   <div class="stage" id="stage"><!-- tapes rendered by app.js --></div>
 </main>
-
-<button type="button" class="play" id="playBtn" aria-label="Open filing">
-  <svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true" focusable="false"><path d="M1 1.2v12.6L12 7.5z" fill="#1F3FB0"/></svg>
-</button>
 
 <div class="caption" id="caption" aria-live="polite" aria-atomic="true">
   <span class="caption-mask caption-title-mask" id="capTitleMask"><span class="slide"></span></span>
@@ -82,14 +84,6 @@
       <div class="reveal"><span class="detail-actions"><a class="watch lbl" id="filingLink" href="#" target="_blank" rel="noopener">SEC EDGAR FILING &#8599;</a></span></div>
     </div>
   </div>
-</div>
-
-<div class="cursor" id="cursor" aria-hidden="true">
-  <span class="cursor-trail">
-    <span class="cursor-ring"></span>
-    <span class="cursor-label"><span>OPEN</span><span lang="ja">開く</span></span>
-  </span>
-  <span class="cursor-dot"></span>
 </div>
 
 <div class="grain" aria-hidden="true"></div>

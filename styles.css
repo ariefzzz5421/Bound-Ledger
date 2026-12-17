@@ -344,24 +344,53 @@ a { color: inherit; }
   white-space: nowrap;
 }
 
-/* ---------- play button ---------- */
+/* ---------- market tape ---------- */
 
-.play {
+.ticker {
   position: fixed;
-  z-index: 22;
-  width: 42px; height: 42px;
-  border-radius: 50%;
-  border: 1px solid var(--cobalt);
-  background: rgba(237, 235, 230, .75);
-  left: calc(50% - var(--d) / 2 - 27px);
-  top: calc(50% + var(--H) * .36 - 21px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 0 0 2px;
-  cursor: pointer;
-  will-change: transform;
+  left: 0; right: 0;
+  top: calc(50% - var(--H) / 2 - 63px);
+  height: 21px;
+  overflow: hidden;
+  z-index: 18;
+  border-top: 1px solid rgba(20, 20, 20, .25);
+  border-bottom: 1px solid rgba(20, 20, 20, .25);
+  background: rgba(244, 242, 237, .65);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 36px, black calc(100% - 36px), transparent);
+  mask-image: linear-gradient(to right, transparent, black 36px, black calc(100% - 36px), transparent);
 }
+.ticker-track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  align-items: center;
+  will-change: transform;
+  animation: ticker-loop 46s linear infinite;
+}
+.ticker:hover .ticker-track,
+.ticker:active .ticker-track { animation-play-state: paused; }
+@keyframes ticker-loop {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-item {
+  flex: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 0 14px;
+  border-right: 1px solid rgba(20, 20, 20, .14);
+  font-family: "Inter Tight", sans-serif;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ticker-sym { font-weight: 700; letter-spacing: .06em; color: var(--cobalt); }
+.ticker-px { font-weight: 600; color: var(--ink); }
+.ticker-chg { font-weight: 600; color: var(--muted); }
+.ticker-chg.is-up { color: #1E7A46; }
+.ticker-chg.is-down { color: #B3261E; }
+.ticker-lead .ticker-sym { color: var(--muted); }
 
 /* ---------- caption ---------- */
 
@@ -642,69 +671,6 @@ a { color: inherit; }
   cursor: pointer;
 }
 
-/* ---------- custom cursor ---------- */
-
-.cursor {
-  position: fixed;
-  top: -29px; left: -29px;
-  width: 58px; height: 58px;
-  z-index: 100;
-  pointer-events: none;
-  display: none;
-  will-change: transform;
-}
-.cursor-trail {
-  position: absolute;
-  inset: 0;
-  will-change: transform;
-}
-.cursor-ring {
-  position: absolute;
-  inset: 0;
-  border: 1.5px solid var(--ink);
-  border-radius: 50%;
-  transform: scale(.72);
-  transition: transform .5s var(--ease), background-color .4s, border-color .4s;
-}
-.cursor-dot {
-  position: absolute;
-  top: 26px; left: 26px;
-  width: 6px; height: 6px;
-  background: var(--ink);
-  border-radius: 50%;
-  transition: transform .4s;
-}
-.cursor-label {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  color: #fff;
-  font-family: "Inter Tight", "Noto Sans JP", sans-serif;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: .1em;
-  transform: scale(0);
-  transition: transform .45s var(--ease);
-}
-.cursor.spine .cursor-ring { transform: scale(.55); }
-.cursor.btn .cursor-ring { transform: scale(.85); }
-.cursor.open .cursor-ring {
-  transform: scale(1.75);
-  background: var(--cobalt);
-  border-color: var(--cobalt);
-}
-.cursor.open .cursor-dot { transform: scale(0); }
-.cursor.open .cursor-label { transform: scale(1); }
-
-@media (pointer: fine) {
-  .cursor { display: block; }
-  body, a, button { cursor: none; }
-}
-
 /* ---------- grain ---------- */
 
 .grain {
@@ -725,6 +691,7 @@ a { color: inherit; }
   .logo .latin { font-size: 7.5px; }
   .topbar-right .lbl { font-size: 9px; }
   .decades { top: calc(50% - var(--H) / 2 - 70px); }
+  .ticker { top: 68px; }
   .markets { top: calc(50% - var(--H) / 2 - 114px); }
   .market-btn { padding: 0 7px; font-size: 9px; }
   .tab { padding: 0 7px; font-size: 9px; }
@@ -763,8 +730,6 @@ a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   .decades .indicator,
-  .market-btn,
-  .cursor-ring,
-  .cursor-dot,
-  .cursor-label { transition: none; }
+  .market-btn { transition: none; }
+  .ticker-track { animation: none; }
 }

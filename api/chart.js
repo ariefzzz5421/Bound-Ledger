@@ -21,6 +21,7 @@ function reg(input, yahoo, stooq, ticker) {
 ["AMZN", "WMT", "AAPL", "GOOGL", "MSFT", "NVDA", "META", "JPM", "TSLA"]
   .forEach(function (t) { reg(t, t, t.toLowerCase() + ".us", t); });
 reg("BRK.B", "BRK-B", "brkb.us", "BRK.B");
+reg("SPX", "^GSPC", "^spx", "SPX");
 reg("BRK-B", "BRK-B", "brkb.us", "BRK.B");
 ["BBCA", "BMRI", "BBRI", "BYAN", "TLKM", "ASII"].forEach(function (t) {
   reg(t, t + ".JK", t.toLowerCase() + ".jk", t);

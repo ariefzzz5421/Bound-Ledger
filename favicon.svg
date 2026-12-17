@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="13" fill="#EDEBE6"/>
+  <!-- ledger book, slightly tilted like the shelf cover -->
+  <g transform="rotate(-5 32 32)">
+    <rect x="15" y="9" width="34" height="46" rx="2.5" fill="#1F3FB0"/>
+    <rect x="15" y="9" width="7" height="46" rx="2.5" fill="#16296E"/>
+    <rect x="24.5" y="13" width="20.5" height="38" rx="1.5" fill="#F4F2ED"/>
+    <rect x="28" y="19" width="14" height="2.6" fill="#141414"/>
+    <rect x="28" y="25.5" width="14" height="1.7" fill="#6D6A63"/>
+    <rect x="28" y="30" width="10.5" height="1.7" fill="#6D6A63"/>
+    <path d="M28 41.5 L32.5 37 L36 39.5 L42 33.5" fill="none" stroke="#1F3FB0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="42" cy="33.5" r="1.9" fill="#C8A24A"/>
+    <rect x="38.5" y="44" width="6" height="6" rx="1" fill="#B3261E"/>
+  </g>
+</svg>

@@ -191,9 +191,6 @@
 
   var shelf = document.getElementById("shelf");
   var stage = document.getElementById("stage");
-  var playBtn = document.getElementById("playBtn");
-  var cursorEl = document.getElementById("cursor");
-  var cursorTrail = cursorEl ? cursorEl.querySelector(".cursor-trail") : null;
   var prevBtn = document.getElementById("prevBtn");
   var nextBtn = document.getElementById("nextBtn");
   var sectorNav = document.getElementById("sectorNav");
@@ -227,7 +224,6 @@
   var dragging = false;
   var hover = -1;
   var mx = window.innerWidth / 2, my = window.innerHeight / 2;
-  var cx = mx, cy = my;
   var tiltX = 0, tiltY = 0;
   var suppressClick = false;
   var dragState = null;
@@ -484,7 +480,6 @@
 
   prevBtn.addEventListener("click", function () { move(-1); });
   nextBtn.addEventListener("click", function () { move(1); });
-  playBtn.addEventListener("click", function () { openDetail(); });
 
   /* ---------------- market switch ----------------
      Swaps the active dataset: tapes and sector tabs are rebuilt
@@ -590,9 +585,6 @@
   window.addEventListener("pointermove", function (e) {
     mx = e.clientX;
     my = e.clientY;
-    /* The cursor dot rides the pointer exactly, set here on the event
-       itself — only the ring/label trail behind (see the frame loop). */
-    cursorEl.style.transform = "translate3d(" + mx + "px," + my + "px,0)";
   });
 
   /* ---------------- keyboard ---------------- */
@@ -633,7 +625,7 @@
 
   function setShellInert(on) {
     Array.prototype.slice.call(document.body.children).forEach(function (el) {
-      if (el === detail || el === cursorEl || el === probe) return;
+      if (el === detail || el === probe) return;
       if (el.classList && el.classList.contains("grain")) return;
       if (el.tagName === "SCRIPT") return;
       el.inert = on;
@@ -759,7 +751,7 @@
       setShellInert(false);
       isOpen = false;
       closing = false;
-      playBtn.focus();
+      shelf.focus();
     };
   }
 
@@ -888,34 +880,67 @@
       tp.el.tabIndex = Math.abs(r) < 7 ? 0 : -1;
     }
 
-    /* play button */
-    var p = smooth(clamp(1 - Math.abs(T - s) * 3, 0, 1));
-    playBtn.style.transform = "scale(" + (isOpen ? 0 : p) + ")";
-    playBtn.style.pointerEvents = (isOpen || p < 0.5) ? "none" : "auto";
-
-    /* custom cursor: ring + label trail the pointer; the dot is exact
-       (positioned in the pointermove handler, not here). */
-    var cf = reduced ? 1 : 1 - Math.exp(-16 * dt);
-    cx += (mx - cx) * cf;
-    cy += (my - cy) * cf;
-    if (cursorTrail) {
-      cursorTrail.style.transform =
-        "translate3d(" + (cx - mx) + "px," + (cy - my) + "px,0)";
-    }
-    var hit = document.elementFromPoint(mx, my);
-    var btn = hit && hit.closest ? hit.closest("button, a") : null;
-    var cls = "cursor" + (inCover ? " open"
-      : (!isOpen && hover >= 0) ? " spine"
-      : btn ? " btn" : "");
-    if (cursorEl.className !== cls) cursorEl.className = cls;
-
     window.requestAnimationFrame(frame);
+  }
+
+
+  /* ---------------- market tape ----------------
+     Seamless dual-track marquee above the shelf: S&P 500 first,
+     then every stock in the archive (U.S. + Indonesia). Prices
+     are real weekly closes from the same /api/chart endpoint the
+     stock pages use; the % is vs the previous weekly close and
+     the strip is labelled with the latest close date. Items show
+     an em dash until (unless) their fetch answers. */
+
+  var TAPE_ITEMS = [{ ticker: "SPX", label: "S&P 500", cur: "" }]
+    .concat(STOCKS_US.map(function (s) { return { ticker: s.ticker, label: s.ticker, cur: "$" }; }))
+    .concat(STOCKS_ID.map(function (s) { return { ticker: s.ticker, label: s.ticker, cur: "Rp" }; }));
+
+  function tapeItemHTML(it, dup) {
+    return '<span class="ticker-item"' + (dup ? ' aria-hidden="true"' : "") +
+      ' data-ticker="' + it.ticker + '">' +
+      '<span class="ticker-sym">' + it.label + "</span>" +
+      '<span class="ticker-px">—</span>' +
+      '<span class="ticker-chg">—</span></span>';
+  }
+
+  function buildTape() {
+    var track = document.getElementById("tickerTrack");
+    if (!track) return;
+    var lead = '<span class="ticker-item ticker-lead"><span class="ticker-sym">WEEKLY CLOSE</span>' +
+      '<span class="ticker-px" id="tickerDate">—</span></span>';
+    var half = lead + TAPE_ITEMS.map(function (it) { return tapeItemHTML(it, false); }).join("");
+    var halfDup = lead.replace('id="tickerDate"', "") +
+      TAPE_ITEMS.map(function (it) { return tapeItemHTML(it, true); }).join("");
+    track.innerHTML = half + halfDup;
+    TAPE_ITEMS.forEach(function (it) {
+      fetch("/api/chart?t=" + encodeURIComponent(it.ticker))
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data || !data.weekly || data.weekly.length < 2) return;
+          var last = data.weekly[data.weekly.length - 1];
+          var prev = data.weekly[data.weekly.length - 2];
+          var px = last[1], chg = (px / prev[1] - 1) * 100;
+          var dateEl = document.getElementById("tickerDate");
+          if (dateEl && data.latestDate) dateEl.textContent = data.latestDate;
+          document.querySelectorAll('.ticker-item[data-ticker="' + it.ticker + '"]')
+            .forEach(function (el) {
+              el.querySelector(".ticker-px").textContent =
+                it.cur + px.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+              var c = el.querySelector(".ticker-chg");
+              c.textContent = (chg >= 0 ? "▲ +" : "▼ ") + chg.toFixed(2) + "%";
+              c.className = "ticker-chg " + (chg >= 0 ? "is-up" : "is-down");
+            });
+        })
+        .catch(function () { /* keep em dashes */ });
+    });
   }
 
   /* ---------------- init ---------------- */
 
   buildTabs();
   buildTapes();
+  buildTape();
   measure();
   window.addEventListener("resize", measure);
   window.addEventListener("load", measure);
@@ -923,7 +948,6 @@
     document.fonts.ready.then(updateIndicator);
   }
   setActive(0, 1, true);
-  cursorEl.style.transform = "translate3d(" + mx + "px," + my + "px,0)";
   window.requestAnimationFrame(function (now) {
     last = now;
     window.requestAnimationFrame(frame);
